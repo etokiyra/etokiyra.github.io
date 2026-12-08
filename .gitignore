@@ -7,9 +7,11 @@ Thumbs.db
 # Local tooling and previews
 .venv/
 node_modules/
+dist/
 _site/
 _site-preview/
-site/_preview*
+.astro/
+.cache/
 
 # Local scratch files
 *.local
