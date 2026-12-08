@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XBPS, rei and the overlay — Kawori wiki</title>
+  <meta name="description" content="How Kawori packages work: Void's XBPS binary repositories, the small Kawori overlay, the local signed repo and the rei package helper.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171019" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("kawori-theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img class="brand-lockup" src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../install/">Install</a>
+        <a class="nav-link" href="index.html" aria-current="location">Wiki</a>
+        <a class="nav-link" href="../faq/">FAQ</a>
+        <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
+        <a class="nav-link" href="../download/">Download</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html">Wiki</a>
+          <span aria-hidden="true">/</span>
+          <span>Packages</span>
+        </nav>
+        <p class="eyebrow">Package management</p>
+        <h1>XBPS, rei and the overlay</h1>
+        <p class="page-lead">
+          Kawori uses Void's XBPS package manager and binary repositories, plus a
+          small overlay repository for the packages that actually need to
+          change. <code>rei</code> is a friendlier front end, not a replacement.
+        </p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#layers">Two package layers</a></li>
+          <li><a href="#overlay">The Kawori overlay</a></li>
+          <li><a href="#local-repo">Local signed repo</a></li>
+          <li><a href="#rei">The rei helper</a></li>
+          <li><a href="#source">Source packages</a></li>
+          <li><a href="#updates">Updates</a></li>
+          <li><a href="#remote">Remote repos</a></li>
+          <li><a href="#sources">Source docs</a></li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <h2 id="layers">Two package layers</h2>
+        <p>
+          The ISO and installed system consume Void's signed glibc
+          <code>current</code> repository. That provides the entire binary
+          package set — kernel, Mesa, Xorg, Plasma, XFCE, PipeWire, BlueZ and the
+          rest — without rebuilding it.
+        </p>
+        <p>
+          A small Kawori overlay sits on top. It contains only packages that need
+          to differ for OpenRC, branding, sessions or desktop profiles. If an
+          unmodified Void binary works, Kawori uses it.
+        </p>
+
+        <h2 id="overlay">The Kawori overlay</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Package</th>
+                <th scope="col">Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>openrc</code></td>
+                <td>OpenRC built for Void paths, with <code>openrc-init</code> as PID 1.</td>
+              </tr>
+              <tr>
+                <td><code>base-system</code></td>
+                <td>Replaces Void's runit-pulling metapackage and depends on <code>kawori-base</code>.</td>
+              </tr>
+              <tr>
+                <td><code>kawori-base</code></td>
+                <td>Base metapackage: OpenRC, services, NetworkManager, audio, Bluetooth and boot tools.</td>
+              </tr>
+              <tr>
+                <td><code>kawori-services</code></td>
+                <td>OpenRC init scripts and <code>conf.d</code> files not shipped by OpenRC itself.</td>
+              </tr>
+              <tr>
+                <td><code>kawori-branding</code></td>
+                <td><code>os-release</code>, issue, motd and release identity.</td>
+              </tr>
+              <tr>
+                <td><code>kawori-session</code></td>
+                <td>Starts D-Bus, PipeWire and WirePlumber before a desktop or window manager.</td>
+              </tr>
+              <tr>
+                <td><code>kawori-desktop-*</code></td>
+                <td>Desktop and WM metapackages and their profile dependencies.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          The overlay uses XBPS <code>INSTALL</code> hooks for files that conflict
+          with <code>base-files</code> or <code>openrc</code>. XBPS
+          <code>replaces</code> means whole-package replacement, so it is not
+          used for per-file overrides.
+        </p>
+
+        <h2 id="local-repo">Local signed repo</h2>
+        <p>
+          Kawori does not need a remote package server today. The ISO carries the
+          signed overlay at <code>/var/db/kawori/repo</code>. The installer
+          copies that repo and its public key into the target, and configures
+          <code>/etc/xbps.d/10-kawori.conf</code> to use the local directory.
+        </p>
+        <p>
+          This means Kawori overlay packages install and reinstall offline. Void's
+          own packages still come from Void mirrors, so a network connection is
+          needed for the initial desktop install. The local repo is a snapshot;
+          rebuild the ISO to carry newer Kawori packages.
+        </p>
+
+        <div class="callout warn">
+          <span class="callout-title">No public package repository</span>
+          <p>
+            There is no public remote Kawori package repository yet. Do not add
+            or trust an unofficial mirror. The only advertised source of Kawori
+            packages is the signed repo inside a Kawori image.
+          </p>
+        </div>
+
+        <h2 id="rei">The rei helper</h2>
+        <p>
+          <code>rei</code> is a small XBPS helper installed by the common
+          profile. Every operation maps to an XBPS command, and <code>rei</code>
+          prints the command it is about to run. It is not a second package
+          manager.
+        </p>
+
+        <pre><code>rei install firefox
+rei remove firefox
+rei update
+rei search editor
+rei info neovim
+rei list
+rei autoremove
+rei clean
+rei hold linux
+rei unhold linux</code></pre>
+
+        <p>
+          System-changing commands use <code>sudo</code> when <code>rei</code>
+          runs as a normal user. You can always use XBPS directly; both operate
+          on the same package database.
+        </p>
+
+        <h2 id="source">Source packages</h2>
+        <p>
+          <code>rei</code> also provides an opt-in bridge to Void source
+          templates. This is community and third-party code: it is not tested by
+          Kawori, may download and execute arbitrary upstream code, may fail and
+          can take a long time to compile.
+        </p>
+
+        <pre><code>rei install-src example2
+rei build-src example2
+rei src-init
+rei src-update</code></pre>
+
+        <p>
+          <code>rei install-src</code> finds or clones a local
+          <code>void-packages</code> tree, bootstraps <code>xbps-src</code> if
+          needed, checks the package template, builds it with
+          <code>xbps-src pkg</code> and installs the resulting package. The build
+          runs as your normal user; <code>sudo</code> is used only for the final
+          <code>xbps-install</code>. It refuses to run as root.
+        </p>
+
+        <div class="callout danger">
+          <span class="callout-title">Source builds are opt-in</span>
+          <p>
+            <code>rei</code> warns before every source build and asks for
+            confirmation unless <code>--yes</code> is supplied. Read the warning.
+            A source template can fetch and execute code you have not reviewed.
+          </p>
+        </div>
+
+        <h2 id="updates">Updates</h2>
+        <p>
+          Kawori is a rolling release because Void's repositories are rolling.
+          Update with <code>rei update</code> or the equivalent XBPS command. The
+          pre-alpha status still applies: there is no stable support policy and
+          breaking changes are expected.
+        </p>
+
+        <pre><code><span class="dim"># friendly XBPS wrapper</span>
+rei update
+
+<span class="dim"># or use XBPS directly</span>
+sudo xbps-install -Su</code></pre>
+
+        <p>
+          Re-applying branding or OpenRC defaults after a package upgrade can be
+          done with <code>sudo xbps-reconfigure -f kawori-branding kawori-base</code>.
+        </p>
+
+        <h2 id="remote">Remote repos</h2>
+        <p>
+          A remote repo is optional and is just static files. If one is hosted
+          later, it is another <code>repository=</code> line. Kawori does not
+          advertise one before it exists.
+        </p>
+
+        <h2 id="sources">Source docs</h2>
+        <ul>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/packaging.md">docs/packaging.md</a> — overlay templates, signing and <code>kawori-src</code>.</li>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/rei.md">docs/rei.md</a> — full <code>rei</code> workflow.</li>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/architecture.md">docs/architecture.md</a> — package layers and the local repo model.</li>
+        </ul>
+
+        <nav class="prev-next" aria-label="Wiki navigation">
+          <a href="openrc.html">← OpenRC at the core</a>
+          <a class="next" href="services.html">Service layer →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../install/">Install</a>
+        <a href="../wiki/">Wiki</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../download/">Download</a>
+        <a href="https://github.com/etokiyra/kawori-linux">Source</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
+      <p>Independent project. Not affiliated with Void Linux.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

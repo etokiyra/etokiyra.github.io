@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kawori Linux — a pre-alpha Linux distribution</title>
+  <meta name="description" content="Kawori is a pre-alpha x86_64 Linux distribution with its own OpenRC service layer, guided installer, session handling, branding and desktop profiles. It uses Void as its package base.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("kawori-theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-brand" href="index.html" aria-label="Kawori Linux home">
+        <img class="brand-lockup" src="assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="index.html" aria-current="page">Home</a>
+        <a class="nav-link" href="install/">Install</a>
+        <a class="nav-link" href="wiki/">Wiki</a>
+        <a class="nav-link" href="faq/">FAQ</a>
+        <a class="nav-link" href="troubleshooting/">Troubleshooting</a>
+        <a class="nav-link" href="download/">Download</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="masthead">
+      <div class="container masthead-grid">
+        <div class="hero-brand">
+          <a href="index.html" aria-label="Kawori Linux home">
+            <img src="assets/logo/kawori-logo.svg" alt="Kawori Linux" width="280" height="280">
+          </a>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">Pre-alpha</p>
+          <h1 class="hero-title">A simple and practical distribution</h1>
+          <p class="hero-lead">
+            Kawori has its own service layer, guided installer, session
+            handling, branding and desktop profiles. OpenRC is one part, not the
+            whole distro.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-solid" href="install/">Installation guide</a>
+            <a class="button button-outline" href="download/">Download status</a>
+          </div>
+          <p class="hero-note">No public ISO yet. It'll show up here when it's ready.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro-inner">
+        <p class="intro-kicker">What it is</p>
+        <h2 id="intro-title" class="visually-hidden">What Kawori is</h2>
+        <p class="intro-lede">
+          Kawori is a pre-alpha Linux distribution with its own service layer,
+          installer, sessions, branding and desktop profiles. It starts from a
+          Void package base.
+        </p>
+        <div class="intro-cols">
+          <p>
+            It's pre-alpha. The live ISO boots under OpenRC and the core
+            services work, but the installed system is still being tested.
+            There's no public ISO and no release date yet.
+            <a href="download/">Read the download status</a>.
+          </p>
+          <p>
+            The wiki covers <a href="wiki/openrc.html">OpenRC</a>,
+            <a href="wiki/packages.html">the package overlay</a> and
+            <a href="wiki/services.html">the service layer</a>. Source code is
+            on <a href="https://github.com/etokiyra/kawori-linux">GitHub</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-section" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Why Kawori</p>
+          <h2 id="features-title">What Kawori adds</h2>
+          <p class="lead">
+            The init setup, service layer, installer and desktop profiles are
+            all Kawori's. If an unmodified package works, we leave it alone.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <a class="feature feature-large tile-purple" href="wiki/">
+            <span class="feature-kicker">01 / System</span>
+            <h3>Built as one system.</h3>
+            <p>
+              The pieces are designed to work together: one init setup, one
+              service model, one installer and one place to choose a desktop.
+            </p>
+            <span class="feature-more">Read more &gt;</span>
+          </a>
+
+          <a class="feature tile-red" href="wiki/openrc.html">
+            <span class="feature-kicker">02 / Init</span>
+            <h3>OpenRC at PID 1.</h3>
+            <p>
+              Dependency-ordered services and familiar runlevels. No runit, no
+              systemd, no committee meeting about it.
+            </p>
+            <span class="feature-more">Read more &gt;</span>
+          </a>
+
+          <a class="feature tile-magenta" href="install/#choices">
+            <span class="feature-kicker">03 / Desktop</span>
+            <h3>Your desktop, your call.</h3>
+            <p>
+              XFCE by default. Plasma, Cinnamon, MATE, LXQt, niri and dwm if you
+              must. Hyprland and dwl are experimental.
+            </p>
+            <span class="feature-more">Read more &gt;</span>
+          </a>
+        </div>
+
+        <a class="prealpha-strip" href="download/">
+          <span class="strip-label">04 / Status</span>
+          <strong>Pre-alpha, honestly.</strong>
+          <span class="strip-text">No public ISO, no invented checksums, no release date.</span>
+          <span class="strip-arrow">Read the download status &gt;</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="status-section" aria-labelledby="status-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Project status</p>
+          <h2 id="status-title">Where the work is</h2>
+        </div>
+
+        <div class="status-columns">
+          <div class="status-col status-now">
+            <p class="status-kicker">Now</p>
+            <h3>Pre-alpha, no public ISO</h3>
+            <p>
+              The first image is coming soon. We won't link it until the
+              install, first boot, shutdown and release signing all pass.
+            </p>
+            <a href="download/">Download status</a>
+          </div>
+
+          <div class="status-col status-working">
+            <p class="status-kicker">Working</p>
+            <h3>The live image boots</h3>
+            <p>
+              OpenRC is PID 1. D-Bus, elogind, NetworkManager, BlueZ, chrony,
+              cronie and udev start in the live environment.
+            </p>
+            <a href="wiki/openrc.html">How OpenRC fits</a>
+          </div>
+
+          <div class="status-col status-next">
+            <p class="status-kicker">Next</p>
+            <h3>The installer needs a real test</h3>
+            <p>
+              Full UEFI and BIOS installs, first boot, desktop sessions, real
+              hardware and storage paths are still open work.
+            </p>
+            <a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/roadmap.md">Read the roadmap</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap-section" aria-labelledby="roadmap-title">
+      <div class="container">
+        <div class="roadmap-head">
+          <p class="eyebrow">What's next</p>
+          <h2 id="roadmap-title">Five things between here and an ISO</h2>
+          <p class="more"><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/roadmap.md">Full roadmap &gt;</a></p>
+        </div>
+
+        <ol class="roadmap-list">
+          <li><span class="roadmap-num">01</span><span>Validate the installer and first boot on UEFI and BIOS.</span></li>
+          <li><span class="roadmap-num">02</span><span>Check desktop sessions, audio, Bluetooth, networking and shutdown.</span></li>
+          <li><span class="roadmap-num">03</span><span>Validate ext4, XFS, Btrfs, manual partitioning and the experimental LUKS2 path.</span></li>
+          <li><span class="roadmap-num">04</span><span>Move to real hardware: Wi-Fi, Bluetooth, audio and graphics.</span></li>
+          <li><span class="roadmap-num">05</span><span>Publish a signed ISO, checksums, a signing key and a package repository.</span></li>
+        </ol>
+
+        <p class="faq-teaser">
+          <a href="faq/">Have a question? The FAQ is honest, occasionally funny. →</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="index.html" aria-label="Kawori Linux home">
+        <img src="assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="install/">Install</a>
+        <a href="wiki/">Wiki</a>
+        <a href="faq/">FAQ</a>
+        <a href="download/">Download</a>
+        <a href="https://github.com/etokiyra/kawori-linux">Source</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
+      <p>Independent project. Not affiliated with Void Linux.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,13 +1,16 @@
 # Kawori website
 
-This repository is the future official website and documentation hub for
-**Kawori Linux**. It is intentionally a blank slate: the previous kiyra.lol
-portfolio and its tooling were archived and removed.
+This repository is the official website and documentation hub for
+**Kawori Linux**. The previous kiyra.lol portfolio and its tooling were
+archived and removed.
 
 ## Status
 
-- **No production site has been built yet.**
-- **No public Kawori ISO has been released.** The site must say "coming soon"
+- **The static Kawori site now lives in `site/`** and is published by GitHub
+  Pages. It uses a flat, block-based layout, the Hanami logo and palette,
+  self-hosted Space Grotesk/Noto Sans fonts, a system-aware light/dark theme,
+  and no analytics or third-party scripts.
+- **No public Kawori ISO has been released.** The site says "coming soon"
   until the maintainer provides an actual download URL, checksum and signature.
 - Do not restore the old portfolio, its visual identity or its project data
   unless the maintainer explicitly asks for it.
@@ -76,19 +79,29 @@ encryption, LVM, Btrfs, Secure Boot, musl, aarch64, GNOME, or a stable release.
 - If a page is unfinished, say so plainly rather than filling it with
   placeholder claims.
 
-## Suggested structure
+## Structure
 
-A simple static layout is enough to start:
+The site is a set of static pages under `site/`:
 
 ```text
 site/
 ├── index.html
+├── install/index.html
 ├── wiki/
-├── install/
-├── faq/
-├── troubleshooting/
-├── download/
+│   ├── index.html
+│   ├── openrc.html
+│   ├── packages.html
+│   └── services.html
+├── faq/index.html
+├── troubleshooting/index.html
+├── download/index.html
 ├── assets/
+│   ├── css/style.css
+│   ├── js/site.js
+│   ├── fonts/
+│   ├── favicon.svg
+│   └── logo/
+├── .nojekyll
 └── 404.html
 ```
 
@@ -96,25 +109,40 @@ If a static-site generator is introduced, keep the publishable output in a
 dedicated directory and do not commit generated build artifacts. The previous
 site used `site/` as the Pages artifact; that convention is optional.
 
+The fonts in `site/assets/fonts/` are Space Grotesk and Noto Sans under the SIL
+Open Font License 1.1; the license texts are included.
+
+The current site is plain HTML, CSS and JavaScript with no build step. Preview
+it locally with:
+
+```sh
+cd site
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000>. The site follows the system light/dark
+preference by default and remembers an explicit choice from the theme button.
+
 ## Deployment
 
-This repository is `etokiyra.github.io`, so it is intended for GitHub Pages.
-Before deploying, confirm with the maintainer:
+The site is published by GitHub Pages through
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push to
+`main` that changes `site/`. The workflow uploads `site/` as the Pages artifact
+and can also be run manually from the Actions tab.
+
+The expected URL is <https://etokiyra.github.io/>. No custom domain or `CNAME`
+is configured.
+
+Before changing the domain, confirm with the maintainer:
 
 - whether the site keeps `kiyra.lol`, moves to a Kawori-specific domain, or uses
   both;
-- whether GitHub Actions should publish `site/` or the repository root;
 - whether a custom domain should be configured at all.
 
-There is currently no Pages workflow after the reset. Add one only when there is
-a site ready to publish.
-
-## Ask the maintainer before building
+## Open questions
 
 1. Which domain should the Kawori site use?
-2. Is "Kawori wiki" a page on this site or a separate wiki product?
+2. Should a custom domain be configured?
 3. When will the first public ISO exist, and what are its URL, checksum and
    signature?
-4. Should the site link to a public package repository yet?
-5. What visual direction should Kawori use? Do not assume the old portfolio's
-   design.
+4. Should the site link to a public package repository once one exists?

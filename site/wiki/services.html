@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service layer — Kawori wiki</title>
+  <meta name="description" content="Kawori's OpenRC service matrix: core services, optional services, VM guest services and runlevels.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171019" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("kawori-theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img class="brand-lockup" src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../install/">Install</a>
+        <a class="nav-link" href="index.html" aria-current="location">Wiki</a>
+        <a class="nav-link" href="../faq/">FAQ</a>
+        <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
+        <a class="nav-link" href="../download/">Download</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html">Wiki</a>
+          <span aria-hidden="true">/</span>
+          <span>Services</span>
+        </nav>
+        <p class="eyebrow">Reference</p>
+        <h1>Service layer</h1>
+        <p class="page-lead">
+          Kawori uses OpenRC as PID 1. A service works only when Kawori ships an
+          OpenRC unit for it — leftover runit directories from Void packages are
+          not used.
+        </p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#model">Service model</a></li>
+          <li><a href="#core">Core services</a></li>
+          <li><a href="#optional">Optional services</a></li>
+          <li><a href="#vm">VM guest services</a></li>
+          <li><a href="#commands">Commands</a></li>
+          <li><a href="#elsewhere">Handled elsewhere</a></li>
+          <li><a href="#sources">Source docs</a></li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <h2 id="model">Service model</h2>
+        <p>
+          Void binary packages may ship runit service directories under
+          <code>/etc/sv</code>. Kawori does not use them, and their presence does
+          not make a service available. The installer and live-image post-setup
+          scan <code>/etc/sv</code> before removing runit leftovers and warn about
+          any service that has no matching OpenRC unit.
+        </p>
+        <p>
+          Service scripts are not translated mechanically from runit
+          <code>run</code> files. Prefer an existing OpenRC unit from Artix,
+          Gentoo or Alpine, adapt it to Void paths and test it. The
+          <a href="openrc.html">OpenRC page</a> explains the boot chain and
+          ordering rules.
+        </p>
+
+        <h2 id="core">Core services</h2>
+        <p>These are part of the supported base system.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Service</th>
+                <th scope="col">Package</th>
+                <th scope="col">Runlevel</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>udev</code></td>
+                <td><code>eudev</code></td>
+                <td>sysinit</td>
+                <td>Includes <code>udev-trigger</code> and <code>udev-settle</code>.</td>
+              </tr>
+              <tr>
+                <td><code>dbus</code></td>
+                <td><code>dbus</code></td>
+                <td>default</td>
+                <td>System bus.</td>
+              </tr>
+              <tr>
+                <td><code>elogind</code></td>
+                <td><code>elogind</code></td>
+                <td>default</td>
+                <td>Session and seat management.</td>
+              </tr>
+              <tr>
+                <td><code>NetworkManager</code></td>
+                <td><code>NetworkManager</code></td>
+                <td>default</td>
+                <td>Wired, Wi-Fi and DHCP.</td>
+              </tr>
+              <tr>
+                <td><code>bluetoothd</code></td>
+                <td><code>bluez</code></td>
+                <td>default</td>
+                <td>Enabled unless Bluetooth is disabled during install.</td>
+              </tr>
+              <tr>
+                <td><code>chronyd</code></td>
+                <td><code>chrony</code></td>
+                <td>default</td>
+                <td>NTP.</td>
+              </tr>
+              <tr>
+                <td><code>cronie</code></td>
+                <td><code>cronie</code></td>
+                <td>default</td>
+                <td>Schedule jobs.</td>
+              </tr>
+              <tr>
+                <td><code>acpid</code></td>
+                <td><code>acpid</code></td>
+                <td>default</td>
+                <td>ACPI events.</td>
+              </tr>
+              <tr>
+                <td><code>agetty.tty1</code> … <code>agetty.tty6</code></td>
+                <td><code>openrc</code>/<code>kawori-services</code></td>
+                <td>default</td>
+                <td>Text consoles.</td>
+              </tr>
+              <tr>
+                <td><code>lightdm</code></td>
+                <td><code>lightdm</code></td>
+                <td>default</td>
+                <td>XFCE, Cinnamon, MATE, LXQt and dwm.</td>
+              </tr>
+              <tr>
+                <td><code>sddm</code></td>
+                <td><code>sddm</code></td>
+                <td>default</td>
+                <td>Plasma.</td>
+              </tr>
+              <tr>
+                <td><code>greetd</code></td>
+                <td><code>greetd</code></td>
+                <td>default</td>
+                <td>niri, Hyprland and dwl.</td>
+              </tr>
+              <tr>
+                <td><code>seatd</code></td>
+                <td><code>seatd</code></td>
+                <td>default</td>
+                <td>Wayland seat management.</td>
+              </tr>
+              <tr>
+                <td><code>sshd</code></td>
+                <td><code>openssh</code></td>
+                <td>optional</td>
+                <td>Installed but not enabled by default.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          <code>polkitd</code> is D-Bus-activated in normal desktop use. Kawori
+          also ships an explicit <code>polkitd</code> unit for users who prefer to
+          start it as a service.
+        </p>
+
+        <h2 id="optional">Optional services</h2>
+        <p>
+          These are installed only when the matching package is present. They are
+          not enabled by default.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Service</th>
+                <th scope="col">Package</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>smartd</code></td>
+                <td><code>smartmontools</code></td>
+                <td>Requires a smartd configuration to do useful work.</td>
+              </tr>
+              <tr>
+                <td><code>rsyncd</code></td>
+                <td><code>rsync</code></td>
+                <td>Fails unless <code>/etc/rsyncd.conf</code> exists.</td>
+              </tr>
+              <tr>
+                <td><code>fancontrol</code></td>
+                <td><code>lm_sensors</code></td>
+                <td>Fails unless <code>/etc/fancontrol</code> exists.</td>
+              </tr>
+              <tr>
+                <td><code>dmeventd</code></td>
+                <td><code>device-mapper</code></td>
+                <td>For LVM event monitoring.</td>
+              </tr>
+              <tr>
+                <td><code>uuidd</code></td>
+                <td><code>util-linux</code></td>
+                <td>UUID generation daemon.</td>
+              </tr>
+              <tr>
+                <td><code>cupsd</code></td>
+                <td><code>cups</code></td>
+                <td>Printing.</td>
+              </tr>
+              <tr>
+                <td><code>avahi-daemon</code></td>
+                <td><code>avahi</code></td>
+                <td>mDNS/DNS-SD discovery.</td>
+              </tr>
+              <tr>
+                <td><code>polkitd</code></td>
+                <td><code>polkit</code></td>
+                <td>Optional explicit polkit daemon.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="vm">VM guest services</h2>
+        <p>
+          Useful when Kawori runs under QEMU/KVM, but not enabled by default.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Service</th>
+                <th scope="col">Package</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>spice-vdagentd</code></td>
+                <td><code>spice-vdagent</code></td>
+                <td>Host/guest clipboard and display integration.</td>
+              </tr>
+              <tr>
+                <td><code>qemu-ga</code></td>
+                <td><code>qemu-ga</code></td>
+                <td>QEMU guest agent.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="commands">Commands</h2>
+        <pre><code><span class="dim"># current runlevel and service state</span>
+rc-status
+rc-status default
+
+<span class="dim"># inspect and control a unit</span>
+rc-service dbus status
+sudo rc-service NetworkManager restart
+
+<span class="dim"># enable or disable a service</span>
+sudo rc-update add sshd default
+sudo rc-update del sshd default
+
+<span class="dim"># list available units and runlevel membership</span>
+rc-service --list
+rc-update show</code></pre>
+
+        <p>
+          For failures, also check <code>dmesg</code> and
+          <code>/var/log/rc.log</code> when <code>rc_logger=YES</code> is set in
+          <code>/etc/rc.conf</code>. The
+          <a href="../troubleshooting/">troubleshooting guide</a> covers the
+          common cases.
+        </p>
+
+        <h2 id="elsewhere">Handled elsewhere</h2>
+        <ul>
+          <li><code>wpa_supplicant</code> — NetworkManager starts it as needed for Wi-Fi.</li>
+          <li><code>alsa</code> — PipeWire owns audio in user sessions.</li>
+          <li><code>udevd</code> — Kawori uses its own <code>udev</code> OpenRC unit.</li>
+          <li><code>iptables</code> / <code>ip6tables</code> — no firewall policy has been chosen yet.</li>
+        </ul>
+
+        <h2 id="sources">Source docs</h2>
+        <ul>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/services.md">docs/services.md</a> — the full service matrix and contribution rules.</li>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/architecture.md">docs/architecture.md</a> — service ordering and the boot chain.</li>
+        </ul>
+
+        <nav class="prev-next" aria-label="Wiki navigation">
+          <a href="packages.html">← Packages and rei</a>
+          <a class="next" href="index.html">Wiki home →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../install/">Install</a>
+        <a href="../wiki/">Wiki</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../download/">Download</a>
+        <a href="https://github.com/etokiyra/kawori-linux">Source</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
+      <p>Independent project. Not affiliated with Void Linux.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

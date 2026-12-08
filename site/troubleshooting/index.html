@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Troubleshooting — Kawori Linux</title>
+  <meta name="description" content="Kawori troubleshooting: boot failures, graphics, networking, audio, Bluetooth, display-manager and installer problems.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171019" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("kawori-theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img class="brand-lockup" src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../install/">Install</a>
+        <a class="nav-link" href="../wiki/">Wiki</a>
+        <a class="nav-link" href="../faq/">FAQ</a>
+        <a class="nav-link" href="../troubleshooting/" aria-current="page">Troubleshooting</a>
+        <a class="nav-link" href="../download/">Download</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Troubleshooting</span>
+        </nav>
+        <p class="eyebrow">Support</p>
+        <h1>Troubleshooting</h1>
+        <p class="page-lead">
+          Diagnostics for boot, graphics, networking, audio, Bluetooth,
+          display-manager and installer problems — written for a pre-alpha
+          distribution that is still under validation.
+        </p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#first">First checks</a></li>
+          <li><a href="#boot">Boot failures</a></li>
+          <li><a href="#graphics">Graphics</a></li>
+          <li><a href="#network">Networking</a></li>
+          <li><a href="#audio">Audio</a></li>
+          <li><a href="#bluetooth">Bluetooth</a></li>
+          <li><a href="#display-manager">Display manager</a></li>
+          <li><a href="#installer">Installer</a></li>
+          <li><a href="#leftovers">Runit leftovers</a></li>
+          <li><a href="#report">Reporting a bug</a></li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <div class="callout danger">
+          <span class="callout-title">Pre-alpha warning</span>
+          <p>
+            These steps assume a test system. Do not troubleshoot by
+            re-installing onto a disk that holds data you need. If the installer
+            or boot path fails, collect logs before changing anything.
+          </p>
+        </div>
+
+        <h2 id="first">First checks</h2>
+        <p>
+          Start with OpenRC's state. <code>rc-status</code> shows the active
+          runlevel and which services are started, stopped or crashed. Then check
+          the kernel log and the OpenRC log.
+        </p>
+
+        <pre><code>rc-status
+rc-service --list
+dmesg | tail -n 50
+
+<span class="dim"># if rc_logger=YES is set in /etc/rc.conf</span>
+cat /var/log/rc.log</code></pre>
+
+        <p>
+          For boot problems, a serial console is the most useful view. OpenRC's
+          output is much easier to diagnose there than on a graphical console.
+          The build and VM docs describe the serial options used during testing.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Symptom</th>
+                <th scope="col">Start with</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>No boot menu or USB not seen</td>
+                <td>Firmware boot order, Secure Boot, image written to the whole device.</td>
+              </tr>
+              <tr>
+                <td>Kernel panic after <code>switch_root</code></td>
+                <td><code>/sbin/init</code>, <code>openrc-init</code>, initramfs and root filesystem.</td>
+              </tr>
+              <tr>
+                <td>No getty or no login</td>
+                <td><code>rc-status</code>, <code>agetty.tty1</code> and the display-manager unit.</td>
+              </tr>
+              <tr>
+                <td>Service crashed</td>
+                <td><code>rc-service &lt;name&gt; status</code>, <code>dmesg</code>, <code>/var/log/rc.log</code>.</td>
+              </tr>
+              <tr>
+                <td>Installer failed</td>
+                <td>Dry-run plan, target disk, network, local repo and installer output.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="boot">Boot failures</h2>
+        <h3>The firmware does not see the USB</h3>
+        <ul>
+          <li>Confirm the image was written to the whole device, not a partition.</li>
+          <li>Open the firmware boot menu; on UEFI the device may appear as a removable drive.</li>
+          <li>Kawori does not support Secure Boot. Try disabling it for testing.</li>
+          <li>On BIOS systems, check whether USB boot or legacy/CSM support is disabled.</li>
+        </ul>
+
+        <h3>Kernel panic after switch_root</h3>
+        <p>
+          The root filesystem is mounted but the init handoff failed. Check that
+          <code>/sbin/init</code> is the OpenRC entry point and that
+          <code>/usr/bin/openrc-init</code> exists in the rootfs. On Void,
+          <code>/sbin</code> is a symlink to <code>/usr/bin</code>. Confirm the
+          initramfs contains the tools dracut needs and that the root device is
+          correct.
+        </p>
+
+        <h3>No getty appears</h3>
+        <p>
+          Check <code>rc-status</code> and the <code>agetty.tty1</code> service.
+          The unit needs a symlink in the default runlevel and a
+          <code>/etc/conf.d/agetty.tty1</code> file. Autologin is a
+          <code>conf.d</code> change, not an inittab edit.
+        </p>
+
+        <h3>Boot stalls around udev, D-Bus or NetworkManager</h3>
+        <ul>
+          <li><code>udev</code> belongs in <code>sysinit</code>, before <code>fsck</code> and <code>localmount</code>.</li>
+          <li><code>dbus</code> must start before <code>elogind</code>, <code>NetworkManager</code> and <code>bluetoothd</code>.</li>
+          <li>Check <code>/run/dbus</code> permissions and <code>/etc/machine-id</code>.</li>
+          <li>NetworkManager may look inactive until a connection exists; <code>nmcli</code> should still work.</li>
+        </ul>
+
+        <h2 id="graphics">Graphics</h2>
+        <p>
+          If the graphical session does not start, switch to a text console
+          (usually <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F2</kbd>) and check
+          the display manager and session logs. The exact log location depends on
+          the desktop and whether it uses X11 or Wayland.
+        </p>
+
+        <pre><code>rc-service lightdm status
+rc-service sddm status
+rc-service greetd status
+rc-status default
+
+<span class="dim"># kernel and GPU messages</span>
+dmesg | grep -iE 'drm|gpu|firmware|i915|amdgpu|nouveau'</code></pre>
+
+        <ul>
+          <li>Make sure the correct GPU firmware packages are installed; modern GPU firmware is deliberately not in the base.</li>
+          <li>In a VM, install and enable <code>spice-vdagent</code> if you need clipboard and display integration.</li>
+          <li>Try a different desktop profile or a text-console boot to separate graphics from the rest of the system.</li>
+          <li>Hyprland and dwl are experimental and depend on overlay packages that may not be built.</li>
+        </ul>
+
+        <h2 id="network">Networking</h2>
+        <p>
+          NetworkManager is the only user-facing network manager. DHCP is handled
+          internally; <code>dhcpcd</code> is not installed or enabled. Wi-Fi uses
+          NetworkManager's default <code>wpa_supplicant</code> backend in v1.
+          <code>iwd</code> is optional and is not the default.
+        </p>
+
+        <pre><code>rc-service NetworkManager status
+nmcli general status
+nmcli device status
+nmcli connection show
+rfkill list</code></pre>
+
+        <ul>
+          <li>If no Wi-Fi device appears, check <code>rfkill</code> and whether firmware is installed.</li>
+          <li>Do not start <code>wpa_supplicant</code> as a separate service; NetworkManager drives it.</li>
+          <li>If NetworkManager looks inactive, check whether a connection profile exists.</li>
+        </ul>
+
+        <h2 id="audio">Audio</h2>
+        <p>
+          PipeWire and WirePlumber are user-session services. They are not system
+          OpenRC units. Sessions should go through <code>kawori-session</code>,
+          which ensures a D-Bus session and starts PipeWire and WirePlumber before
+          the desktop or window manager.
+        </p>
+
+        <pre><code>pgrep -a pipewire
+pgrep -a wireplumber
+wpctl status
+alsamixer</code></pre>
+
+        <ul>
+          <li>If neither process exists, check that the session was started through <code>kawori-session</code> or the XDG autostart entries.</li>
+          <li>Use <code>wpctl status</code> to check sinks, sources and the default device.</li>
+          <li>Check <code>pavucontrol</code> if the profile installs it.</li>
+        </ul>
+
+        <h2 id="bluetooth">Bluetooth</h2>
+        <p>
+          <code>bluetoothd</code> is a system OpenRC service. BlueZ is enabled by
+          default unless Bluetooth was disabled during installation. Blueman is
+          the graphical applet in the full desktops.
+        </p>
+
+        <pre><code>rc-service bluetoothd status
+bluetoothctl show
+bluetoothctl list
+rfkill list
+dmesg | grep -i bluetooth</code></pre>
+
+        <ul>
+          <li>If no controller is listed, check <code>rfkill</code>, USB/PCI detection and firmware.</li>
+          <li>In a VM there may be no Bluetooth adapter; that is expected.</li>
+          <li>Start <code>bluetoothd</code> with <code>sudo rc-service bluetoothd start</code> if it is stopped.</li>
+        </ul>
+
+        <h2 id="display-manager">Display manager</h2>
+        <p>
+          Each display manager provides <code>display-manager</code>. LightDM is
+          used for XFCE, Cinnamon, MATE, LXQt and dwm; SDDM for Plasma; greetd
+          for niri, Hyprland and dwl. Wayland sessions may also need
+          <code>seatd</code>.
+        </p>
+
+        <pre><code>rc-service lightdm status
+rc-service sddm status
+rc-service greetd status
+rc-service seatd status
+rc-status default</code></pre>
+
+        <p>
+          If the login screen appears but the session fails, check the user's
+          session logs and whether the session command runs through
+          <code>kawori-session</code>. Polkit authentication problems usually
+          point at D-Bus or <code>polkitd</code>, not the desktop itself.
+        </p>
+
+        <h2 id="installer">Installer</h2>
+        <p>
+          Run the plan first, every time. It prints the target disk, layout,
+          filesystem, profile and bootloader plan without changing anything.
+        </p>
+
+        <pre><code>sudo kawori-install --dry-run
+sudo kawori-install</code></pre>
+
+        <p>If the install fails, check these in order:</p>
+        <ul>
+          <li>The target device is the whole disk, not a partition.</li>
+          <li>The firmware mode matches the layout: UEFI needs an ESP; BIOS needs a BIOS boot partition.</li>
+          <li>The network is up if the selected desktop needs Void packages.</li>
+          <li>The local Kawori repo and key were found on the ISO.</li>
+          <li>For LUKS, <code>/boot</code> is on a separate unencrypted partition.</li>
+          <li>Passwords were actually stored. A valid hash starts with <code>$6$</code>; <code>!</code>, <code>x</code>, <code>*</code> or an empty field means login will fail.</li>
+        </ul>
+
+        <p>
+          After a failed install, the target may be partially written. Boot the
+          live image again and inspect the plan and logs before retrying. Do not
+          reuse a disk with data you need.
+        </p>
+
+        <h2 id="leftovers">Runit leftovers</h2>
+        <p>
+          Kawori should not have <code>/etc/sv</code>, <code>/etc/runit</code> or
+          <code>/var/service</code> in the installed rootfs. Check with:
+        </p>
+
+        <pre><code>test ! -d /etc/sv &amp;&amp; echo "no /etc/sv"
+test ! -d /etc/runit &amp;&amp; echo "no /etc/runit"
+test ! -d /var/service &amp;&amp; echo "no /var/service"
+ls -l /sbin/init /usr/bin/openrc-init</code></pre>
+
+        <p>
+          The intentionally ignored runit service names are <code>alsa</code>,
+          <code>udevd</code>, <code>wpa_supplicant</code>, <code>iptables</code>
+          and <code>ip6tables</code>.
+        </p>
+
+        <h2 id="report">Reporting a bug</h2>
+        <p>Include enough information to reproduce the failure:</p>
+        <ul>
+          <li>ISO filename and SHA-256.</li>
+          <li>QEMU command line, or hardware details for a real machine.</li>
+          <li><code>rc-status</code> output and any failed service.</li>
+          <li><code>dmesg</code> and the OpenRC log if available.</li>
+          <li><code>xbps-query -l</code> output.</li>
+          <li>Whether the system was live or installed.</li>
+        </ul>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/etokiyra/kawori-linux/issues">Report an issue</a>
+          <a class="btn btn-secondary" href="../wiki/openrc.html">OpenRC reference</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../install/">Install</a>
+        <a href="../wiki/">Wiki</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../download/">Download</a>
+        <a href="https://github.com/etokiyra/kawori-linux">Source</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
+      <p>Independent project. Not affiliated with Void Linux.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation guide — Kawori Linux</title>
+  <meta name="description" content="The intended Kawori Linux installation flow: requirements, USB writing, live boot, installer choices and first boot. Kawori is pre-alpha with no public ISO yet.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171019" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("kawori-theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img class="brand-lockup" src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../install/" aria-current="page">Install</a>
+        <a class="nav-link" href="../wiki/">Wiki</a>
+        <a class="nav-link" href="../faq/">FAQ</a>
+        <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
+        <a class="nav-link" href="../download/">Download</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Installation</span>
+        </nav>
+        <p class="eyebrow">Installation guide</p>
+        <h1>Install Kawori</h1>
+        <p class="page-lead">
+          This is the intended installation flow for Kawori. There is no public
+          ISO yet, and the installer is still being validated, so treat this as
+          pre-alpha documentation rather than a supported installation path.
+        </p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#status">Before you start</a></li>
+          <li><a href="#requirements">Target hardware</a></li>
+          <li><a href="#download">Download and verify</a></li>
+          <li><a href="#usb">Write the USB</a></li>
+          <li><a href="#boot">Boot the live image</a></li>
+          <li><a href="#installer">Run the installer</a></li>
+          <li><a href="#choices">Installer choices</a></li>
+          <li><a href="#first-boot">First boot</a></li>
+          <li><a href="#limits">Storage and limits</a></li>
+        </ul>
+      </aside>
+
+      <div class="prose">
+        <h2 id="status">Before you start</h2>
+        <div class="callout danger">
+          <span class="callout-title">No public ISO yet</span>
+          <p>
+            Kawori is pre-alpha. The first public image is coming soon. Until it
+            exists, do not install Kawori on hardware or disks you care about,
+            and do not follow this guide as if it described a released product.
+          </p>
+        </div>
+
+        <p>
+          The live ISO boots under OpenRC and the core services are working. The
+          installer can plan and perform installs, but full UEFI and BIOS
+          validation, first boot, shutdown and real-hardware testing are still
+          open work. Test in a disposable virtual machine first.
+        </p>
+
+        <h2 id="requirements">Target hardware</h2>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr>
+                <th scope="row">Architecture</th>
+                <td>x86_64 only</td>
+              </tr>
+              <tr>
+                <th scope="row">Firmware</th>
+                <td>UEFI or BIOS</td>
+              </tr>
+              <tr>
+                <th scope="row">libc</th>
+                <td>glibc. There is no musl edition.</td>
+              </tr>
+              <tr>
+                <th scope="row">Init</th>
+                <td>OpenRC (<code>openrc-init</code>), not runit or systemd</td>
+              </tr>
+              <tr>
+                <th scope="row">Packages</th>
+                <td>XBPS with Void's rolling glibc repositories</td>
+              </tr>
+              <tr>
+                <th scope="row">Desktops</th>
+                <td>XFCE default; Plasma, Cinnamon, MATE, LXQt, niri, dwm; Hyprland and dwl experimental</td>
+              </tr>
+              <tr>
+                <th scope="row">Status</th>
+                <td>Pre-alpha; no public ISO</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Exact RAM, disk and firmware requirements will be published with the
+          first ISO. The installer currently expects a whole disk and will erase
+          it after confirmation. A virtual machine is the safe way to try the
+          current builds.
+        </p>
+
+        <h2 id="download">Download and verify</h2>
+        <p>
+          No download is available yet. When a release exists, the
+          <a href="../download/">download page</a> will list the exact image,
+          SHA-256 checksum and signing key. Do not trust a Kawori image from a
+          mirror that does not publish those values.
+        </p>
+        <p>
+          The verification commands will be published with the first release.
+          The shape will be a checksum comparison and a signature check against
+          the release key — not a link without provenance.
+        </p>
+
+        <h2 id="usb">Write the USB</h2>
+        <div class="callout warn">
+          <span class="callout-title">This erases a device</span>
+          <p>
+            Writing an image to the wrong device destroys its contents. Check the
+            device name with <code>lsblk</code> and read the command twice before
+            running it. Do not point the command at a partition such as
+            <code>/dev/sda1</code>; use the whole device.
+          </p>
+        </div>
+
+        <p>
+          The example below is a placeholder. There is no ISO to substitute yet.
+          Use a known image writer if you prefer a graphical tool, provided it
+          writes the image exactly and verifies it.
+        </p>
+
+        <pre><code><span class="dim"># find the target device — this is the destructive step</span>
+lsblk
+
+<span class="dim"># example only: replace both placeholders</span>
+sudo dd if=<span class="accent">&lt;path-to-kawori.iso&gt;</span> of=<span class="accent">/dev/sdX</span> bs=4M status=progress conv=fsync</code></pre>
+
+        <p>
+          After writing, eject the device cleanly. If the machine cannot see the
+          USB, check the firmware boot menu and whether the image was written to
+          the whole device rather than a partition.
+        </p>
+
+        <h2 id="boot">Boot the live image</h2>
+        <p>
+          Open the firmware boot menu and select the USB device. On UEFI systems
+          it may appear as a removable drive; on BIOS systems it may require
+          enabling USB boot or legacy/CSM support. Kawori does not support
+          Secure Boot, so firmware may need Secure Boot disabled to boot an
+          unsigned image.
+        </p>
+        <p>
+          The live image is a full live environment, not just an installer. It
+          starts D-Bus, elogind, NetworkManager, BlueZ, udev and OpenRC gettys.
+          If the graphical session does not start, switch to a text console and
+          check <code>rc-status</code>.
+        </p>
+
+        <h2 id="installer">Run the installer</h2>
+        <p>
+          In the live session, run a dry run first. It prints the plan without
+          changing anything. Then run the interactive install.
+        </p>
+
+        <pre><code><span class="dim"># show the plan, change nothing</span>
+sudo kawori-install --dry-run
+
+<span class="dim"># interactive install; confirms before erasing the disk</span>
+sudo kawori-install</code></pre>
+
+        <p>
+          The installer asks for the target disk, hostname, user, timezone,
+          locale, keymap, desktop profile, kernel, swap size, audio and Bluetooth
+          toggles, non-free and multilib repositories, and whether to install the
+          recommended CLI toolkit. It installs the selected profile from the
+          local Kawori repository plus Void mirrors, so the initial desktop
+          install needs a network connection.
+        </p>
+
+        <div class="callout info">
+          <span class="callout-title">Use the plan mode</span>
+          <p>
+            The installer is pre-alpha and should be treated as destructive
+            software. Run <code>--dry-run</code> every time, especially when
+            reusing partitions or testing a new profile.
+          </p>
+        </div>
+
+        <h2 id="choices">Installer choices</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Choice</th>
+                <th scope="col">Options</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Desktop / WM</td>
+                <td><code>xfce</code> (default), <code>plasma</code>, <code>cinnamon</code>, <code>mate</code>, <code>lxqt</code>, <code>niri</code>, <code>hyprland</code>, <code>dwm</code>, <code>dwl</code></td>
+              </tr>
+              <tr>
+                <td>Kernel</td>
+                <td>Stable (<code>linux</code>) or LTS (<code>linux-lts</code>)</td>
+              </tr>
+              <tr>
+                <td>Repositories</td>
+                <td>Void non-free and multilib enabled by default</td>
+              </tr>
+              <tr>
+                <td>Services</td>
+                <td>Audio and Bluetooth toggles</td>
+              </tr>
+              <tr>
+                <td>Extras</td>
+                <td>Recommended CLI toolkit (git, curl, ripgrep, fzf, btop, fastfetch and similar)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Hyprland and dwl are experimental profiles and depend on overlay
+          packages. They are not a supported daily-driver path. GNOME is not a
+          planned v1 profile because its user-session assumptions are too
+          systemd-shaped for this base.
+        </p>
+
+        <h2 id="first-boot">First boot</h2>
+        <p>
+          Remove the USB, reboot and select the installed disk. The display
+          manager depends on the profile: LightDM for XFCE, Cinnamon, MATE, LXQt
+          and dwm; SDDM for Plasma; greetd for niri, Hyprland and dwl.
+        </p>
+        <p>After logging in, these checks are a good start:</p>
+        <pre><code>rc-status
+rc-service dbus status
+rc-service elogind status
+rc-service NetworkManager status
+nmcli general status
+wpctl status
+sudo -l
+findmnt /</code></pre>
+
+        <p>
+          D-Bus, elogind, NetworkManager, BlueZ, chrony, cronie and the gettys
+          should be running. PipeWire and WirePlumber are user-session services;
+          check them with <code>wpctl status</code>, not as system OpenRC units.
+        </p>
+
+        <h2 id="limits">Storage and limits</h2>
+        <p>
+          The installer backend contains experimental paths for GPT full-disk
+          and manual partition layouts, ext4/XFS/Btrfs roots, a swapfile and
+          optional LUKS2 root encryption with a separate unencrypted
+          <code>/boot</code>. These paths are pre-alpha, unvalidated and not
+          supported for real use.
+        </p>
+        <p>The following are not implemented or not ready:</p>
+        <ul>
+          <li>LVM and RAID.</li>
+          <li>Encrypted <code>/boot</code>.</li>
+          <li>TPM or keyfile unlock.</li>
+          <li>Secure Boot.</li>
+          <li>Documented dual-boot procedures.</li>
+          <li>A stable support policy.</li>
+        </ul>
+
+        <div class="callout warn">
+          <span class="callout-title">If something fails</span>
+          <p>
+            Boot the live image again, run <code>rc-status</code> and collect the
+            installer log before changing the disk. The
+            <a href="../troubleshooting/">troubleshooting guide</a> covers boot,
+            graphics, networking, audio, Bluetooth, display-manager and installer
+            problems.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../install/">Install</a>
+        <a href="../wiki/">Wiki</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../download/">Download</a>
+        <a href="https://github.com/etokiyra/kawori-linux">Source</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
+      <p>Independent project. Not affiliated with Void Linux.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>
