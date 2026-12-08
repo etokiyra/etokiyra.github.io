@@ -7,9 +7,9 @@ archived and removed.
 ## Status
 
 - **The static Kawori site now lives in `site/`** and is published by GitHub
-  Pages. It uses a flat, block-based layout, the Hanami logo and palette,
-  self-hosted Space Grotesk/Noto Sans fonts, a system-aware light/dark theme,
-  and no analytics or third-party scripts.
+  Pages at `kaworilinux.org`. It uses a flat, block-based layout, the Hanami
+  logo and palette, self-hosted Space Grotesk/Noto Sans fonts, a system-aware
+  light/dark theme, and no analytics or third-party scripts.
 - **No public Kawori ISO has been released.** The site says "coming soon"
   until the maintainer provides an actual download URL, checksum and signature.
 - Do not restore the old portfolio, its visual identity or its project data
@@ -102,7 +102,6 @@ site/
 │   ├── favicon.svg
 │   └── logo/
 ├── .nojekyll
-├── CNAME
 └── 404.html
 ```
 
@@ -131,18 +130,37 @@ The site is published by GitHub Pages through
 `main` that changes `site/`. The workflow uploads `site/` as the Pages artifact
 and can also be run manually from the Actions tab.
 
-The site is live at <https://kiyra.lol/>. The existing GitHub Pages custom
-domain redirects `etokiyra.github.io` there, and `site/CNAME` keeps that domain
-in the published artifact.
+The Pages custom domain is set to `kaworilinux.org` in the repository's
+**Settings → Pages** panel. Because the site is published with a custom Actions
+workflow, a `CNAME` file is ignored; the custom domain must stay configured in
+Pages settings.
 
-Before moving the site, confirm with the maintainer:
+### DNS at Porkbun
 
-- whether the site stays on `kiyra.lol`, moves to a Kawori-specific domain, or
-  uses both.
+Create these records for `kaworilinux.org`, replacing any Porkbun parking
+records for the apex or `www`:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| AAAA | `@` | `2606:50c0:8000::153` |
+| AAAA | `@` | `2606:50c0:8001::153` |
+| AAAA | `@` | `2606:50c0:8002::153` |
+| AAAA | `@` | `2606:50c0:8003::153` |
+| CNAME | `www` | `etokiyra.github.io` |
+
+Once DNS resolves, GitHub issues the HTTPS certificate. Enable **Enforce
+HTTPS** in Pages settings when it becomes available. `www.kaworilinux.org` and
+`etokiyra.github.io` redirect to `kaworilinux.org`.
+
+`kiyra.lol` is no longer the canonical domain. If it should keep working, set
+up a 301 redirect at its registrar or DNS provider.
 
 ## Open questions
 
-1. Should the site stay on `kiyra.lol` or move to a Kawori-specific domain?
-2. When will the first public ISO exist, and what are its URL, checksum and
+1. When will the first public ISO exist, and what are its URL, checksum and
    signature?
-3. Should the site link to a public package repository once one exists?
+2. Should the site link to a public package repository once one exists?
