@@ -15,6 +15,19 @@ portfolio and its tooling were archived and removed.
   `~/Projects/etokiyra.github.io-pre-kawori-2026-12-08.tar.gz` (outside this
   repository). The Git history is also still available.
 
+## Brand assets
+
+The final Hanami logo is already in the repository:
+
+```text
+site/assets/logo/
+site/assets/favicon.svg
+```
+
+Use `kawori-lockup.svg` for the header/hero, `kawori-logo.svg` for compact
+marks, and the dark variants when the page background is dark. The palette and
+usage notes are in `site/assets/logo/README.md`.
+
 ## What this site should cover
 
 1. **Home / Kawori** — what Kawori is, its current status, and clear links to
