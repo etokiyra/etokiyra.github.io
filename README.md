@@ -102,6 +102,7 @@ site/
 │   ├── favicon.svg
 │   └── logo/
 ├── .nojekyll
+├── CNAME
 └── 404.html
 ```
 
@@ -130,19 +131,18 @@ The site is published by GitHub Pages through
 `main` that changes `site/`. The workflow uploads `site/` as the Pages artifact
 and can also be run manually from the Actions tab.
 
-The expected URL is <https://etokiyra.github.io/>. No custom domain or `CNAME`
-is configured.
+The site is live at <https://kiyra.lol/>. The existing GitHub Pages custom
+domain redirects `etokiyra.github.io` there, and `site/CNAME` keeps that domain
+in the published artifact.
 
-Before changing the domain, confirm with the maintainer:
+Before moving the site, confirm with the maintainer:
 
-- whether the site keeps `kiyra.lol`, moves to a Kawori-specific domain, or uses
-  both;
-- whether a custom domain should be configured at all.
+- whether the site stays on `kiyra.lol`, moves to a Kawori-specific domain, or
+  uses both.
 
 ## Open questions
 
-1. Which domain should the Kawori site use?
-2. Should a custom domain be configured?
-3. When will the first public ISO exist, and what are its URL, checksum and
+1. Should the site stay on `kiyra.lol` or move to a Kawori-specific domain?
+2. When will the first public ISO exist, and what are its URL, checksum and
    signature?
-4. Should the site link to a public package repository once one exists?
+3. Should the site link to a public package repository once one exists?
