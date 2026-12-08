@@ -57,7 +57,7 @@ usage notes are in `site/assets/logo/README.md`.
 
 Core facts the site may state once confirmed by the maintainer:
 
-- Kawori is a glibc, x86_64 Linux distribution built on Void Linux.
+- Kawori is a glibc, x86_64 GNU/Linux distribution built on Void Linux.
 - It uses XBPS and Void's binary package repositories.
 - It uses OpenRC as PID 1 instead of runit.
 - It uses NetworkManager, PipeWire/WirePlumber, BlueZ, elogind, polkit and udev.
@@ -164,3 +164,9 @@ up a 301 redirect at its registrar or DNS provider.
 1. When will the first public ISO exist, and what are its URL, checksum and
    signature?
 2. Should the site link to a public package repository once one exists?
+
+## Trademarks
+
+Linux® is the registered trademark of Linus Torvalds in the U.S. and other
+countries. Kawori is an independent project and is not affiliated with the
+Linux Foundation or the Void Linux project.
