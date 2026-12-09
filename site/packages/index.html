@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Packages — Kawori Linux</title>
-  <meta name="description" content="The signed Kawori pacman repository: URL, public key fingerprint, package versions and caveats. The ISOs are still private development builds.">
+  <meta name="description" content="The signed Kawori pacman repository: URL, public key fingerprint, package versions and caveats. Testing ISOs are public; there is no stable release.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
@@ -62,7 +62,7 @@
       <div class="container">
         <p class="eyebrow">Packages</p>
         <h1>Packages</h1>
-        <p class="page-lead">The signed Kawori pacman repository is live. There are still no public ISOs or release checksums.</p>
+        <p class="page-lead">The signed Kawori pacman repository is live, and testing ISOs are public. There is no stable release yet.</p>
       </div>
     </section>
 
@@ -81,10 +81,11 @@
       <article class="prose">
 
         <div class="callout info">
-          <span class="callout-title">The repo is public; the ISO is not</span>
+          <span class="callout-title">Repo and testing images are public</span>
           <p>
-            The signed Kawori pacman repository is live. There are still no
-            public ISOs or release checksums.
+            The signed Kawori pacman repository is live. The
+            <a href="../download/">testing ISOs</a> are also public, but they are
+            development builds, not a signed release.
           </p>
         </div>
 
@@ -115,9 +116,9 @@ sudo pacman -S kawori-rice
 rei -su
 rei -i kawori-rice</code></pre>
         <p>
-          The installer writes the local ISO snapshot and the remote server into
-          the target's <code>pacman.conf</code>. You normally do not need to add
-          the stanza by hand after a Kawori install.
+          The installer writes the remote server before the local ISO snapshot
+          into the target's <code>pacman.conf</code>. You normally do not need to
+          add the stanza by hand after a Kawori install.
         </p>
 
         <h2 id="contents">What is in the repo</h2>
@@ -127,11 +128,11 @@ rei -i kawori-rice</code></pre>
             <tbody>
               <tr><td><code>kawori-base</code></td><td>0.1.0-2</td><td>Base metapackage</td></tr>
               <tr><td><code>kawori-branding</code></td><td>0.1.0-1</td><td>Identity and branding</td></tr>
-              <tr><td><code>kawori-session</code></td><td>0.1.0-2</td><td>Session and audio wrappers</td></tr>
+              <tr><td><code>kawori-session</code></td><td>0.1.0-3</td><td>Session and audio wrappers</td></tr>
               <tr><td><code>kawori-rice</code></td><td>0.1.0-10</td><td>Wallpapers, themes and first-login setup</td></tr>
               <tr><td><code>kawori-desktop-common</code></td><td>0.1.0-1</td><td>Shared desktop dependencies</td></tr>
               <tr><td><code>kawori-desktop-*</code></td><td>0.1.0-1</td><td>XFCE, Plasma, Cinnamon, MATE, LXQt, none</td></tr>
-              <tr><td><code>kawori-installer</code></td><td>0.1.0-9</td><td>Installer and live tools</td></tr>
+              <tr><td><code>kawori-installer</code></td><td>0.1.0-12</td><td>Installer and live tools</td></tr>
               <tr><td><code>rei</code></td><td>0.2.0-5</td><td>libalpm package manager</td></tr>
             </tbody>
           </table>

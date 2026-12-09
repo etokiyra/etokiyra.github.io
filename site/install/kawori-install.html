@@ -155,7 +155,7 @@ sudo kawori-install --yes --profile plasma --disk /dev/vda</code></pre>
               <tr><td><code>--format-esp</code></td><td>Format the selected ESP; otherwise it is kept</td></tr>
               <tr><td><code>--multilib</code> / <code>--no-multilib</code></td><td>Keep or disable Artix lib32; enabled by default</td></tr>
               <tr><td><code>--arch-repos</code> / <code>--no-arch-repos</code></td><td>Enable Arch extra/multilib; enabled by default</td></tr>
-              <tr><td><code>--audio</code> / <code>--no-audio</code></td><td>Enable or disable PipeWire/WirePlumber user sessions</td></tr>
+              <tr><td><code>--audio</code> / <code>--no-audio</code></td><td>Enable or disable PipeWire (with pipewire-pulse) and WirePlumber user sessions</td></tr>
               <tr><td><code>--bluetooth</code> / <code>--no-bluetooth</code></td><td>Enable or disable the Bluetooth service</td></tr>
               <tr><td><code>--firmware</code> / <code>--no-firmware</code></td><td>Install <code>linux-firmware</code>; auto-detected (on bare metal, off in VMs)</td></tr>
               <tr><td><code>--recommended</code> / <code>--no-recommended</code></td><td>Install or skip the recommended CLI toolkit</td></tr>
@@ -279,12 +279,12 @@ sudo kawori-install --layout manual --root-part /dev/vda2</code></pre>
           <li>Partitions GPT or validates the manual partitions.</li>
           <li>Formats the root filesystem, creates the swapfile and opens LUKS if requested.</li>
           <li>Copies the Artix keyring, mirrorlists and the Kawori public key into the target.</li>
-          <li>Writes <code>[kawori]</code> with the local ISO snapshot and the remote repo.</li>
+          <li>Writes <code>[kawori]</code> with the remote repo first and the local ISO snapshot as a fallback.</li>
           <li>Installs <code>base</code>, the OpenRC providers, <code>kawori-base</code>, the kernel and the profile with pacman.</li>
           <li>Copies the signed Kawori repo into <code>/var/db/kawori/repo</code>; offline mode also copies the offline snapshot.</li>
           <li>Configures fstab, crypttab, hostname, locale, keymap, timezone and users.</li>
           <li>Enables OpenRC services and the profile's display manager.</li>
-          <li>Configures <code>mkinitcpio</code>, GRUB and the Kawori splash.</li>
+          <li>Configures <code>mkinitcpio</code>, GRUB and the Kawori splash. Optional GRUB scripts that abort inside a chroot are disabled for the first <code>grub-mkconfig</code> and restored afterwards.</li>
         </ol>
 
         <h2 id="logs">Logs</h2>

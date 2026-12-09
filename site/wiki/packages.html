@@ -123,10 +123,11 @@
         </p>
         <pre><code>[kawori]
 SigLevel = Required DatabaseOptional
-Server = file:///var/db/kawori/repo
-Server = https://kaworilinux.org/repo</code></pre>
+Server = https://kaworilinux.org/repo
+Server = file:///var/db/kawori/repo</code></pre>
         <p>
-          The remote repository is live at
+          The remote server comes first so updates are visible; the ISO snapshot
+          is the offline fallback. The remote repository is live at
           <a href="https://kaworilinux.org/repo/">https://kaworilinux.org/repo/</a>.
           See the <a href="repository.html">repository guide</a> for key import
           and package versions.

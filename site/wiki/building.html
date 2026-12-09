@@ -111,7 +111,7 @@ sudo usermod -aG libvirt,kvm "$USER"</code></pre>
               <tr><td><code>make verify-repo</code></td><td>Check package and repository signatures.</td></tr>
               <tr><td><code>make iso-offline</code></td><td>Build the main offline ISO.</td></tr>
               <tr><td><code>make iso-online</code></td><td>Build the network-only ISO.</td></tr>
-              <tr><td><code>make vm</code></td><td>Boot the newest ISO in QEMU/KVM.</td></tr>
+              <tr><td><code>make vm</code></td><td>Boot the newest offline ISO in QEMU/KVM.</td></tr>
               <tr><td><code>make publish</code></td><td>Copy the signed repo into the website tree.</td></tr>
             </tbody>
           </table>
@@ -148,6 +148,11 @@ sudo make iso-online</code></pre>
           rootfs, writes the Kawori GRUB menu and rebuilds the ISO with the
           original BIOS/UEFI El Torito images.
         </p>
+        <p>Boot a build without hunting for the path:</p>
+        <pre><code>./scripts/vm/run-vm.sh --iso          <span class="dim"># newest offline ISO</span>
+./scripts/vm/run-vm.sh --iso online   <span class="dim"># newest online ISO</span>
+./scripts/vm/run-vm.sh --iso out/kawori-offline-x86_64-YYYYMMDD.iso
+./scripts/vm/run-vm.sh --disk-only    <span class="dim"># installed disk, no ISO</span></code></pre>
 
         <h2 id="env">Build variables</h2>
         <div class="table-wrap">
@@ -171,8 +176,9 @@ make publish</code></pre>
         <p>
           <code>make publish</code> verifies <code>build/repo</code>, copies it to
           <code>~/Projects/etokiyra.github.io/site/repo</code> and writes an
-          <code>index.html</code>. Review and push the website repository
-          separately.
+          <code>index.html</code> through the website's
+          <code>scripts/build-repo-page.py</code>. Review and push the website
+          repository separately.
         </p>
 
         <h2 id="troubleshooting">Build troubleshooting</h2>

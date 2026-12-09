@@ -91,9 +91,11 @@ make verify-repo  <span class="dim"># verify signatures</span>
 make pkgs         <span class="dim"># list Kawori packages</span></code></pre>
 
         <h2 id="iso">ISO and VM</h2>
-        <pre><code>./scripts/vm/run-vm.sh              <span class="dim"># newest ISO, UEFI, GUI</span>
-./scripts/vm/run-vm.sh --bios       <span class="dim"># BIOS instead of UEFI</span>
-./scripts/vm/run-vm.sh --disk-only  <span class="dim"># boot the installed disk</span>
+        <pre><code>./scripts/vm/run-vm.sh --iso          <span class="dim"># newest offline ISO</span>
+./scripts/vm/run-vm.sh --iso online   <span class="dim"># newest online ISO</span>
+./scripts/vm/run-vm.sh --iso out/kawori-offline-x86_64-YYYYMMDD.iso
+./scripts/vm/run-vm.sh --bios         <span class="dim"># BIOS instead of UEFI</span>
+./scripts/vm/run-vm.sh --disk-only    <span class="dim"># boot the installed disk</span>
 KAWORI_SERIAL=1 sudo ./iso/build-iso.sh
 ./scripts/vm/run-vm.sh --serial
 
@@ -145,7 +147,9 @@ tail -f /var/log/rc.log
 dmesg -w</code></pre>
 
         <h2 id="ssh">SSH into the test VM</h2>
-        <pre><code>ssh -p 2222 user@127.0.0.1</code></pre>
+        <pre><code>ssh -p 2222 user@127.0.0.1
+ssh -t -p 2222 user@127.0.0.1 'bash -s' &lt; scripts/vm/smoke-test.sh</code></pre>
+        <p>The second command runs the read-only installed-system smoke test.</p>
         <p>Enable sshd in the guest first:</p>
         <pre><code>sudo rc-update add sshd default
 sudo rc-service sshd start</code></pre>

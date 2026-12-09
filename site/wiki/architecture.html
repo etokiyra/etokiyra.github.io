@@ -139,9 +139,9 @@
           <code>/var/db/kawori/repo</code>. The offline ISO also carries a
           self-contained no-desktop bundle at
           <code>/var/db/kawori/offline</code>. The installer copies the overlay and
-          key into the target and writes both the local snapshot and
-          <code>https://kaworilinux.org/repo</code> into
-          <code>/etc/pacman.conf</code>.
+          key into the target and writes <code>https://kaworilinux.org/repo</code>
+          before the local snapshot in <code>/etc/pacman.conf</code>, so updates
+          win over the ISO's copy.
         </p>
 
         <h2 id="iso">ISO build</h2>
@@ -156,7 +156,8 @@
         <p>
           The offline ISO contains the signed no-desktop bundle and supports both
           install modes. The online ISO has the Kawori repo only and supports
-          online mode.
+          online mode. Current builds are published as unsigned testing images at
+          <a href="https://dl.kaworilinux.org/">dl.kaworilinux.org</a>.
         </p>
         <div class="table-wrap">
           <table>

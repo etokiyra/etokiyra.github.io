@@ -98,10 +98,11 @@
         <div class="callout danger">
           <span class="callout-title">Pre-alpha, destructive commands</span>
           <p>
-            There is no public ISO and the installed-system flow is still being
-            validated. Work in a disposable VM, check every device name twice and
-            keep backups. The partitioning and formatting commands below destroy
-            data.
+            There is no stable release, and the installed-system flow is still
+            being validated. The <a href="../download/">testing ISOs</a> are
+            development builds. Work in a disposable VM, check every device name
+            twice and keep backups. The partitioning and formatting commands below
+            destroy data.
           </p>
         </div>
 
@@ -125,7 +126,7 @@
               <tr><th scope="row">Disk</th><td>20 GiB recommended; 8 GiB is the installer's hard warning line</td></tr>
               <tr><th scope="row">Live RAM</th><td>4 GiB for the live image</td></tr>
               <tr><th scope="row">Network</th><td>Required: the Artix base, kernel and desktops come from the repositories</td></tr>
-              <tr><th scope="row">Media</th><td>A Kawori development ISO on USB or attached to a VM</td></tr>
+              <tr><th scope="row">Media</th><td>A current testing ISO on USB or attached to a VM</td></tr>
             </tbody>
           </table>
         </div>
@@ -387,14 +388,24 @@ cp -a /etc/pacman.d/gnupg /mnt/etc/pacman.d/
 mkdir -p /mnt/var/db/kawori/repo /mnt/usr/share/kawori
 cp -a /var/db/kawori/repo/. /mnt/var/db/kawori/repo/
 cp /usr/share/kawori/kawori.gpg /usr/share/kawori/kawori-keyid \
-  /mnt/usr/share/kawori/</code></pre>
+  /mnt/usr/share/kawori/
+
+<span class="dim"># the remote repo goes first, so pacman -Syu sees new packages</span>
+sed -i '/^\[kawori\]/,/^$/d' /mnt/etc/pacman.conf
+cat &gt;&gt; /mnt/etc/pacman.conf &lt;&lt;'EOF'
+
+[kawori]
+SigLevel = Required DatabaseOptional
+Server = https://kaworilinux.org/repo
+Server = file:///var/db/kawori/repo
+EOF</code></pre>
         <p>
-          The copied <code>pacman.conf</code> already contains
-          <code>[kawori]</code> with the local snapshot and
-          <code>https://kaworilinux.org/repo</code>, and the Arch
-          <code>extra</code>/<code>multilib</code> repositories when the live
-          image has <code>mirrorlist-arch</code>. If you are starting from a
-          plain Artix image instead, add the stanza yourself:
+          The copied <code>pacman.conf</code> keeps the Artix repositories and
+          the Arch <code>extra</code>/<code>multilib</code> stanzas when the live
+          image has <code>mirrorlist-arch</code>. The rewrite above replaces the
+          ISO's local-first <code>[kawori]</code> stanza with one that tries the
+          remote server first and keeps the snapshot as a fallback. If you are
+          starting from a plain Artix image, the same block adds the stanza.
         </p>
         <pre><code>[kawori]
 SigLevel = Required DatabaseOptional
@@ -604,6 +615,24 @@ grub-install --target=i386-pc --recheck /dev/vda</code></pre>
         </p>
         <pre><code>grub-mkconfig -o /boot/grub/grub.cfg</code></pre>
         <p>
+          Artix ships optional GRUB scripts such as
+          <code>/etc/grub.d/31_efi_bootnext</code>, which can abort
+          <code>grub-mkconfig</code> inside a chroot. If that happens, disable
+          the optional scripts for one run, regenerate, then restore them:
+        </p>
+        <pre><code>disabled=""
+for s in /etc/grub.d/*; do
+  case "${s##*/}" in
+    00_header|10_linux|20_linux_xen) continue ;;
+  esac
+  if [ -x "$s" ]; then
+    chmod -x "$s"
+    disabled="$disabled $s"
+  fi
+done
+grub-mkconfig -o /boot/grub/grub.cfg
+for s in $disabled; do chmod +x "$s"; done</code></pre>
+        <p>
           Dual boot is not a tested Kawori feature. GRUB can see other systems,
           but <code>os-prober</code> is not enabled by default and bootloader
           coexistence is untested. Back up the other system's bootloader before
@@ -637,8 +666,8 @@ rc-update add chrony default</code></pre>
 rc-update add spice-vdagentd default
 rc-update add qemu-guest-agent default</code></pre>
         <p>
-          PipeWire and WirePlumber are user-session services, not system
-          services. Full desktops start them from
+          PipeWire, pipewire-pulse and WirePlumber are user-session services,
+          not system services. Full desktops start them from
           <code>/etc/xdg/autostart/kawori-audio.desktop</code>. To disable audio
           for every user, create <code>/etc/kawori/no-audio</code>.
         </p>
@@ -674,8 +703,8 @@ rc-update add sddm default</code></pre>
         <p>
           Window managers are not installer profiles in v1. If you install
           Hyprland, niri, sway, dwm or dwl yourself, start the session through
-          <code>kawori-session &lt;command&gt;</code> so D-Bus, PipeWire and
-          WirePlumber come up. There is no tested Kawori rice or display-manager
+          <code>kawori-session &lt;command&gt;</code> so D-Bus, PipeWire,
+          pipewire-pulse and WirePlumber come up. There is no tested Kawori rice or display-manager
           configuration for them.
         </p>
 

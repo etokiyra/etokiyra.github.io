@@ -74,6 +74,7 @@
           <li><a href="#live">Live image</a></li>
           <li><a href="#installer">Installer</a></li>
           <li><a href="#first-boot">First boot</a></li>
+          <li><a href="#smoke">Installed-system smoke test</a></li>
           <li><a href="#variants">ISO variants</a></li>
           <li><a href="#repo">Package and repository</a></li>
           <li><a href="#report">Reporting</a></li>
@@ -136,9 +137,22 @@
           <li>LightDM or SDDM accepts the user and starts the correct session.</li>
           <li>The Hanami wallpaper and theme apply on first login.</li>
           <li><code>DBUS_SESSION_BUS_ADDRESS</code> is non-empty and <code>dbus-send --session</code> succeeds.</li>
-          <li>Audio works with <code>wpctl status</code>; Bluetooth works with <code>bluetoothctl</code>.</li>
+          <li>Audio works with <code>wpctl status</code> and <code>pipewire-pulse</code> is running; Bluetooth works with <code>bluetoothctl</code>.</li>
           <li>Shutdown and reboot complete cleanly.</li>
         </ul>
+
+        <h2 id="smoke">Installed-system smoke test</h2>
+        <p>
+          With the VM running and SSH forwarded to host port 2222, run the
+          read-only smoke test from the host:
+        </p>
+        <pre><code>ssh -t -p 2222 test@127.0.0.1 'bash -s' &lt; scripts/vm/smoke-test.sh</code></pre>
+        <p>
+          Replace <code>test</code> with the user you created. The script checks
+          base packages, <code>rei</code>, network, OpenRC services, the desktop
+          session, audio, hardware, boot files and recent kernel errors, then
+          prints a pass, warn or fail summary.
+        </p>
 
         <h2 id="variants">ISO variants</h2>
         <ul>
@@ -146,6 +160,7 @@
           <li>Offline mode installs <code>none</code> with the network disconnected.</li>
           <li>The online ISO exposes online mode only.</li>
           <li>An offline install boots to a working NetworkManager/base system.</li>
+          <li>The current testing images are the 2026-12-09 offline and online builds.</li>
         </ul>
 
         <h2 id="repo">Package and repository</h2>

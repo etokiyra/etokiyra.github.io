@@ -13,10 +13,11 @@ archived and removed.
 - **The signed Kawori package repository is public** at
   <https://kaworilinux.org/repo/>. It is pre-alpha and uses a development
   signing key.
-- **No public Kawori ISO has been released.** Two development ISO variants
-  exist: an offline main image and an online network image. The site says
-  "coming soon" until the maintainer provides actual download URLs, checksums
-  and signatures.
+- **Testing-only Kawori ISOs are public** at <https://dl.kaworilinux.org/>:
+  an offline main image and an online network image. They are unsigned
+  pre-alpha snapshots, not releases. The site lists the current filenames,
+  sizes, build date and SHA-256 checksums; do not describe them as a stable
+  release.
 - Do not restore the old portfolio, its visual identity or its project data
   unless the maintainer explicitly asks for it.
 - A local archive of the old site was created before the reset at
@@ -53,8 +54,8 @@ usage notes are in `site/assets/logo/README.md`.
    and project status.
 6. **Troubleshooting** — live boot, installer, pacman, GRUB, LUKS, OpenRC,
    D-Bus, audio, Bluetooth and VM problems.
-7. **ISO download** — a clear "coming soon" page until a public release exists.
-   When it does, include the version, SHA-256 checksum and signing key.
+7. **ISO download** — the current testing images, build dates, sizes and
+   SHA-256 checksums, plus what a signed release still needs.
 8. **Packages** — the public signed pacman repository, key import and current
    package versions.
 
@@ -62,9 +63,9 @@ usage notes are in `site/assets/logo/README.md`.
 
 - Distribution source: <https://github.com/etokiyra/kawori-linux>
 - Architecture and build docs: `docs/` in the distribution repository
-- Current status: **pre-alpha**. The live ISO and installer exist as
-  development builds, but the installed-system flow is still being validated
-  and there is no public release.
+- Current status: **pre-alpha**. Testing ISOs are published, but the
+  installed-system flow is still being validated and there is no signed,
+  supported release.
 
 Core facts the site may state:
 
@@ -83,9 +84,11 @@ Core facts the site may state:
 
 ## Content rules
 
-- Accuracy over hype. Label the project **pre-alpha** and the ISO **coming
-  soon** until the maintainer says otherwise.
-- Never invent ISO download links, checksums, signatures or release dates.
+- Accuracy over hype. Label the project **pre-alpha** and the images
+  **testing-only** until the maintainer says otherwise.
+- Link only the current files under <https://dl.kaworilinux.org/>. Never invent
+  ISO download links, checksums, signatures or release dates, and never present
+  a testing image as a signed release.
 - The public package repository may be linked; it is pre-alpha and signed with
   a development key. Do not describe it as a stable release repository.
 - LUKS2 root, XFS, Btrfs and manual partition layouts are implemented but still
@@ -204,8 +207,8 @@ up a 301 redirect at its registrar or DNS provider.
 
 ## Open questions
 
-1. When will the first public ISO exist, and what are its URL, checksum and
-   signature?
+1. When will the first signed release exist, and what release key and notes
+   will accompany it?
 
 ## Trademarks
 

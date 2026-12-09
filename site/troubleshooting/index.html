@@ -204,6 +204,24 @@ sudo rm -f /var/lib/pacman/db.lck</code></pre>
           <li>Check <code>/boot/vmlinuz-*</code> and <code>/boot/initramfs-*.img</code> exist in the target.</li>
           <li>If <code>grub-mkconfig</code> failed, the installer prints the error; regenerate from the live image after chrooting.</li>
         </ul>
+        <p>
+          Artix's optional GRUB scripts, especially
+          <code>/etc/grub.d/31_efi_bootnext</code>, can abort
+          <code>grub-mkconfig</code> inside a chroot. Disable the optional
+          scripts, regenerate, then restore them:
+        </p>
+        <pre><code>disabled=""
+for s in /etc/grub.d/*; do
+  case "${s##*/}" in
+    00_header|10_linux|20_linux_xen) continue ;;
+  esac
+  if [ -x "$s" ]; then
+    chmod -x "$s"
+    disabled="$disabled $s"
+  fi
+done
+grub-mkconfig -o /boot/grub/grub.cfg
+for s in $disabled; do chmod +x "$s"; done</code></pre>
         <h3>LUKS does not prompt</h3>
         <p>
           LUKS installs need the <code>encrypt</code> mkinitcpio hook, an
@@ -247,11 +265,13 @@ cat /etc/sddm.conf.d/10-kawori.conf</code></pre>
 
         <h2 id="audio">Audio</h2>
         <pre><code>pgrep -a pipewire
+pgrep -a pipewire-pulse
 pgrep -a wireplumber
 wpctl status
 pavucontrol</code></pre>
         <p>
-          PipeWire and WirePlumber are user-session services. Check that the
+          PipeWire, pipewire-pulse and WirePlumber are user-session services.
+          Check that the
           session goes through <code>kawori-session</code> or the
           <code>kawori-audio</code> XDG autostart entry. Remove
           <code>/etc/kawori/no-audio</code> if audio was disabled at install time.

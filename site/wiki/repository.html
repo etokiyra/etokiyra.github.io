@@ -86,7 +86,8 @@
           <p>
             The signed Kawori repo is live at
             <a href="https://kaworilinux.org/repo/">https://kaworilinux.org/repo/</a>.
-            The ISOs are not.
+            The <a href="../download/">testing ISOs</a> are public too; there is
+            no signed release yet.
           </p>
         </div>
 
@@ -112,11 +113,11 @@ sudo pacman-key --lsign-key EFFF6BFC0257FE8FC2670FC623D9277E6787F606</code></pre
             <tbody>
               <tr><td><code>kawori-base</code></td><td>0.1.0-2</td><td>Base metapackage</td></tr>
               <tr><td><code>kawori-branding</code></td><td>0.1.0-1</td><td>Branding and identity</td></tr>
-              <tr><td><code>kawori-session</code></td><td>0.1.0-2</td><td>Session and audio wrappers</td></tr>
+              <tr><td><code>kawori-session</code></td><td>0.1.0-3</td><td>Session and audio wrappers</td></tr>
               <tr><td><code>kawori-rice</code></td><td>0.1.0-10</td><td>Wallpapers, themes and first-login setup</td></tr>
               <tr><td><code>kawori-desktop-common</code></td><td>0.1.0-1</td><td>Shared desktop dependencies</td></tr>
               <tr><td><code>kawori-desktop-xfce</code>, <code>-plasma</code>, <code>-cinnamon</code>, <code>-mate</code>, <code>-lxqt</code>, <code>-none</code></td><td>0.1.0-1</td><td>Desktop and no-desktop profiles</td></tr>
-              <tr><td><code>kawori-installer</code></td><td>0.1.0-9</td><td>Installer and live tools</td></tr>
+              <tr><td><code>kawori-installer</code></td><td>0.1.0-12</td><td>Installer and live tools</td></tr>
               <tr><td><code>rei</code></td><td>0.2.0-5</td><td>libalpm package manager</td></tr>
             </tbody>
           </table>
@@ -127,9 +128,10 @@ sudo pacman-key --lsign-key EFFF6BFC0257FE8FC2670FC623D9277E6787F606</code></pre
         <p>
           Every ISO carries the same signed repo at
           <code>/var/db/kawori/repo</code>. The installer copies it into the
-          target and writes both a <code>file:///var/db/kawori/repo</code> server
-          and the remote HTTPS server. This makes the overlay installable offline
-          if the ISO is available.
+          target and writes the remote HTTPS server before the
+          <code>file:///var/db/kawori/repo</code> snapshot, so
+          <code>pacman -Syu</code> sees new packages instead of stopping at the
+          ISO's copy. The snapshot remains as a local fallback.
         </p>
 
         <h2 id="signing">Signing</h2>

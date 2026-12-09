@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Download — Kawori Linux</title>
-  <meta name="description" content="There is no public Kawori ISO yet. Two development variants exist: an offline main image and an online network image. The signed package repository is public.">
+  <meta name="description" content="Pre-alpha Kawori testing ISOs: offline and online images, sizes, build dates, SHA-256 checksums and the signed package repository. No stable release yet.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
@@ -60,9 +60,9 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <p class="eyebrow">Release status</p>
+        <p class="eyebrow">Testing builds</p>
         <h1>Download Kawori</h1>
-        <p class="page-lead">There are no public Kawori ISOs yet. Two development variants exist; neither is a release.</p>
+        <p class="page-lead">Testing-only Kawori images are available now. They are pre-alpha development builds, not a release, and they are not signed yet.</p>
       </div>
     </section>
 
@@ -74,7 +74,7 @@
           <li><a href="#variants">ISO variants</a></li>
           <li><a href="#gates">Release gates</a></li>
           <li><a href="#packages">Package repository</a></li>
-          <li><a href="#published">What will be published</a></li>
+          <li><a href="#published">What is still missing</a></li>
           <li><a href="#development">Development images</a></li>
           <li><a href="#source">Source code</a></li>
         </ul>
@@ -83,32 +83,57 @@
 
         <h2 id="availability">Availability</h2>
         <div class="callout warn">
-          <span class="callout-title">Pre-alpha test ISOs are available</span>
+          <span class="callout-title">Testing images, not a release</span>
           <p>
-            These are development images, not a stable release. Test them in a
-            disposable VM. Do not install Kawori on hardware or disks you care
-            about.
+            The offline and online images below are pre-alpha development builds.
+            Install them only in a disposable VM or on a disk you can erase.
+            Expect breakage, and re-download a newer build when one appears.
           </p>
         </div>
 
         <div class="btn-row">
           <a class="btn" href="https://dl.kaworilinux.org/kawori-offline-x86_64-20261209.iso">
-            Download offline ISO (2.2 GB)
+            Download offline ISO (2.1 GiB)
           </a>
           <a class="btn btn-secondary" href="https://dl.kaworilinux.org/kawori-online-x86_64-20261209.iso">
-            Download online ISO (1.3 GB)
+            Download online ISO (1.2 GiB)
           </a>
         </div>
 
         <p>
           Checksums: <a href="https://dl.kaworilinux.org/SHA256SUMS">SHA256SUMS</a>.
-          The images are not GPG-signed yet; verify the SHA-256 before booting.
+          The images are not GPG-signed yet, so the SHA-256 is the only integrity
+          check. Verify it before booting.
         </p>
 
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Image</th><th>Size</th><th>Built</th><th>SHA-256</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><a href="https://dl.kaworilinux.org/kawori-offline-x86_64-20261209.iso"><code>kawori-offline-x86_64-20261209.iso</code></a></td>
+                <td>2.1 GiB</td>
+                <td>2026-12-09</td>
+                <td><code>d9ac6e3a8d3ad65a9aa4750b840c6b0c510a5038a9f17c84a95d196823556f8b</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://dl.kaworilinux.org/kawori-online-x86_64-20261209.iso"><code>kawori-online-x86_64-20261209.iso</code></a></td>
+                <td>1.2 GiB</td>
+                <td>2026-12-09</td>
+                <td><code>a8abea1eced010db7b31396624f2c8aea2ff6f011156650cc926bb1d00b867b9</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Verify a downloaded file from its directory:</p>
+        <pre><code>curl -LO https://dl.kaworilinux.org/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing</code></pre>
+
         <p>
-          Both variants are available above. They are test builds: the install,
+          Both variants are test builds dated 2026-12-09. The install,
           first-boot, service, desktop and release-signing gates are still being
-          worked through.
+          worked through; a booting image is not a release.
         </p>
 
         <h2 id="variants">ISO variants</h2>
@@ -134,13 +159,17 @@
           <li>ext4, XFS, Btrfs, manual layouts and LUKS2 root validated.</li>
           <li>Network, audio, Bluetooth and every desktop profile checked.</li>
           <li>Clean shutdown and reboot.</li>
-          <li>Published SHA-256 checksums, package signatures and release notes.</li>
+          <li>GPG-signed images, release notes and a documented support statement.</li>
         </ul>
+        <p>
+          SHA-256 checksums are already published for the test images. Signatures
+          and release notes are not.
+        </p>
 
         <h2 id="packages">Package repository</h2>
         <p>
-          Unlike the ISOs, the signed Kawori package repository is already
-          public: <a href="https://kaworilinux.org/repo/">https://kaworilinux.org/repo/</a>.
+          The signed Kawori package repository is public as well:
+          <a href="https://kaworilinux.org/repo/">https://kaworilinux.org/repo/</a>.
           It is a pre-alpha repository for Artix OpenRC systems.
         </p>
         <pre><code>[kawori]
@@ -158,33 +187,33 @@ sudo pacman-key --lsign-key EFFF6BFC0257FE8FC2670FC623D9277E6787F606</code></pre
           repository; packages are pre-alpha and may change.
         </p>
 
-        <h2 id="published">What will be published</h2>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Item</th><th>Contents</th></tr></thead>
-            <tbody>
-              <tr><td>Image</td><td>Exact x86_64 ISO filename and size.</td></tr>
-              <tr><td>Version</td><td>Release name and date.</td></tr>
-              <tr><td>SHA-256</td><td>Checksum to verify the download.</td></tr>
-              <tr><td>Signing key</td><td>Public release key and verification steps.</td></tr>
-              <tr><td>Release notes</td><td>Known issues, supported hardware notes and changes.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>There is no release date. The roadmap is ordered by verification work, not a calendar.</p>
+        <h2 id="published">What is still missing</h2>
+        <ul>
+          <li>GPG signatures for the images and a published release key.</li>
+          <li>Release notes and a known-issues list for each build.</li>
+          <li>A support policy and a tested hardware baseline.</li>
+          <li>A versioned, stable release instead of a testing snapshot.</li>
+        </ul>
+        <p>
+          There is no release date. A signed release needs the validation matrix
+          to pass first; the roadmap is ordered by verification work, not a
+          calendar.
+        </p>
 
         <h2 id="development">Development images</h2>
         <p>
-          Development ISOs are not public releases, are not supported and may
-          change or break without notice. Test them in a disposable VM and include
-          the ISO name, SHA-256, QEMU line and installer or serial log in reports.
+          These snapshots are not releases, are not supported and may change or
+          break without notice. The directory is a testing channel: only the
+          files listed above are guaranteed, and older builds may disappear.
+          Test them in a disposable VM and include the ISO name, SHA-256, QEMU
+          line and installer or serial log in reports.
         </p>
 
         <h2 id="source">Source code</h2>
         <p>
-          The distribution source is public while the image is not. Build
-          scripts, installer code, PKGBUILDs and documentation live in the
-          Kawori repository.
+          The distribution source and the test images are public. Build scripts,
+          installer code, PKGBUILDs and documentation live in the Kawori
+          repository.
         </p>
         <div class="btn-row">
           <a class="btn" href="https://github.com/etokiyra/kawori-linux">Browse the source</a>
