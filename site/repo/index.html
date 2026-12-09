@@ -3,9 +3,12 @@
 <head><meta charset="utf-8"><title>Kawori package repository</title></head>
 <body>
 <h1>Kawori package repository</h1>
-<p>Signed XBPS repository for Kawori Linux.</p>
-<pre>repository=https://kaworilinux.org/repo</pre>
-<p>32 packages, 54M.</p>
-<p>Public key: <code>ec:5f:c3:dc:a8:89:1f:7d:ee:ff:33:9d:b6:f9:59:c6.plist</code></p>
+<p>Signed pacman repository for Kawori Linux, built for Artix OpenRC.</p>
+<pre>[kawori]
+SigLevel = Required DatabaseOptional
+Server = https://kaworilinux.org/repo</pre>
+<p>13 packages, 5,2M.</p>
+<p>Public key: <a href="kawori.asc">kawori.asc</a></p>
+<p>Import it with <code>sudo pacman-key --add kawori.asc &amp;&amp; sudo pacman-key --lsign-key &lt;fingerprint&gt;</code>.</p>
 </body>
 </html>
