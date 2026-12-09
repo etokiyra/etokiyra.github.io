@@ -1886,3 +1886,82 @@ td code {
     grid-template-columns: 1fr;
   }
 }
+
+/* Package list (repository index) -------------------------------------- */
+
+.package-summary {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.package-list {
+  border-top: 1px solid var(--border);
+  list-style: none;
+  margin: 16px 0 24px;
+  padding: 0;
+}
+
+.package-item {
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0;
+}
+
+.package-head {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.package-name {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.package-name a {
+  text-decoration: none;
+}
+
+.package-name a:hover {
+  color: var(--link);
+}
+
+.package-version {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 1px 6px;
+}
+
+.package-desc {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 6px 0 10px;
+}
+
+.package-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+}
+
+.package-meta div {
+  display: flex;
+  font-size: 13px;
+  gap: 6px;
+}
+
+.package-meta dt {
+  color: var(--muted);
+}
+
+.package-meta dd {
+  font-family: var(--font-mono);
+  margin: 0;
+}
