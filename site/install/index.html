@@ -75,8 +75,9 @@
           <li><a href="#variants">Choose an ISO</a></li>
           <li><a href="#live">Boot the live image</a></li>
           <li><a href="#guided">Guided install</a></li>
+          <li><a href="manual.html">Manual installation</a></li>
           <li><a href="#choices">Common choices</a></li>
-          <li><a href="#manual">Manual partitioning</a></li>
+          <li><a href="#manual">Your own partitions</a></li>
           <li><a href="#first-boot">First boot</a></li>
           <li><a href="#limits">Storage and limits</a></li>
         </ul>
@@ -163,6 +164,18 @@ sudo kawori-install</code></pre>
           option, the exact disk layouts and what happens under the hood.
         </p>
 
+        <div class="callout info">
+          <span class="callout-title">Want to do it by hand?</span>
+          <p>
+            The <a href="manual.html">manual installation guide</a> walks through
+            <code>cfdisk</code>/<code>fdisk</code>, <code>mkfs</code>, LUKS2,
+            <code>basestrap</code>, <code>artix-chroot</code>, pacman,
+            <code>mkinitcpio</code>, GRUB and the OpenRC services. Use it if you
+            want control over every step or are installing next to another
+            system.
+          </p>
+        </div>
+
         <h2 id="choices">Common choices</h2>
         <div class="table-wrap">
           <table>
@@ -178,17 +191,33 @@ sudo kawori-install</code></pre>
           </table>
         </div>
 
-        <h2 id="manual">Manual partitioning</h2>
+        <h2 id="manual">Your own partitions</h2>
         <p>
           <code>--layout manual</code> reuses partitions you prepared yourself.
-          The installer formats the selected root and, for LUKS, the
-          unencrypted <code>/boot</code> partition. It keeps the ESP unless
-          <code>--format-esp</code> is given. Manual partitioning is an advanced
-          path; read the <a href="partitioning.html">partitioning guide</a> before
-          using it.
+          The installer does not partition anything: it validates the devices,
+          formats root and, with LUKS, the unencrypted <code>/boot</code>, and
+          keeps the ESP unless <code>--format-esp</code> is given or the ESP is
+          blank. It then installs and configures the system exactly like a
+          full-disk install.
         </p>
-        <pre><code>sudo kawori-install --layout manual \
-  --root-part /dev/vda2 --esp-part /dev/vda1</code></pre>
+        <pre><code><span class="dim"># UEFI, unencrypted root</span>
+sudo kawori-install --layout manual \
+  --root-part /dev/vda2 --esp-part /dev/vda1
+
+<span class="dim"># LUKS2 root with a separate /boot</span>
+sudo kawori-install --layout manual --luks \
+  --root-part /dev/vda3 --boot-part /dev/vda2 --esp-part /dev/vda1</code></pre>
+        <p>
+          Root is always formatted, so do not point it at a partition whose data
+          you want to keep. A blank ESP is formatted automatically; formatting an
+          existing ESP erases every bootloader on it. The installer's fstab only
+          contains root, boot, ESP and its swapfile, and BIOS installs need an
+          existing BIOS boot partition. The
+          <a href="kawori-install.html#manual-layout">installer reference</a>
+          lists every validation and edge case, and the
+          <a href="manual.html#own-partitions">manual guide</a> shows how to
+          prepare the partitions.
+        </p>
 
         <h2 id="first-boot">First boot</h2>
         <pre><code>rc-status

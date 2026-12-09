@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual installation — Kawori Linux</title>
+  <meta name="description" content="Install Kawori by hand from the Artix OpenRC live image: cfdisk or fdisk partitioning, mkfs, LUKS2, basestrap, chroot, pacman, mkinitcpio, GRUB, OpenRC services, NetworkManager and Bluetooth.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("kawori-theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img class="brand-lockup" src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../install/" aria-current="page">Install</a>
+        <a class="nav-link" href="../wiki/">Wiki</a>
+        <a class="nav-link" href="../faq/">FAQ</a>
+        <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
+        <a class="nav-link" href="../download/">Download</a>
+        <a class="nav-link" href="../packages/">Packages</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Installation guide</p>
+        <h1>Manual installation</h1>
+        <p class="page-lead">Partition, format, bootstrap and configure the system yourself. This is the same sequence <code>kawori-install</code> automates, written out step by step.</p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="toc toc-long" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#before">Before you start</a></li>
+          <li><a href="#live">Boot the live image</a></li>
+          <li><a href="#network">Network</a></li>
+          <li><a href="#partition">Partition the disk</a></li>
+          <li><a href="#format">Format and encrypt</a></li>
+          <li><a href="#mount">Mount the target</a></li>
+          <li><a href="#swap">Swapfile</a></li>
+          <li><a href="#bootstrap">Bootstrap Artix</a></li>
+          <li><a href="#chroot">Chroot and repositories</a></li>
+          <li><a href="#packages">Kernel and Kawori packages</a></li>
+          <li><a href="#fstab">fstab and crypttab</a></li>
+          <li><a href="#base-config">Hostname, locale, time</a></li>
+          <li><a href="#users">Users and sudo</a></li>
+          <li><a href="#initramfs">Initramfs</a></li>
+          <li><a href="#grub">GRUB</a></li>
+          <li><a href="#services">OpenRC services</a></li>
+          <li><a href="#desktop">Display manager and D-Bus</a></li>
+          <li><a href="#network-bluetooth">NetworkManager and Bluetooth</a></li>
+          <li><a href="#first-boot">First boot</a></li>
+          <li><a href="#own-partitions">Your partitions, installer</a></li>
+          <li><a href="#sources">Read more</a></li>
+        </ul>
+      </aside>
+      <article class="prose">
+
+        <div class="callout danger">
+          <span class="callout-title">Pre-alpha, destructive commands</span>
+          <p>
+            There is no public ISO and the installed-system flow is still being
+            validated. Work in a disposable VM, check every device name twice and
+            keep backups. The partitioning and formatting commands below destroy
+            data.
+          </p>
+        </div>
+
+        <p>
+          The normal way to install Kawori is the
+          <a href="kawori-install.html">guided installer</a>. Use this page when
+          you want control over the partitioning, are installing next to another
+          system, or want to understand what the installer does. It follows
+          Artix's installation flow — <code>basestrap</code>,
+          <code>fstabgen</code> and <code>artix-chroot</code> — then adds the
+          Kawori packages and configuration. Where Artix and Arch differ, the
+          Artix instructions win.
+        </p>
+
+        <h2 id="before">Before you start</h2>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><th scope="row">Architecture</th><td>x86_64, glibc</td></tr>
+              <tr><th scope="row">Firmware</th><td>UEFI or BIOS (the commands differ)</td></tr>
+              <tr><th scope="row">Disk</th><td>20 GiB recommended; 8 GiB is the installer's hard warning line</td></tr>
+              <tr><th scope="row">Live RAM</th><td>4 GiB for the live image</td></tr>
+              <tr><th scope="row">Network</th><td>Required: the Artix base, kernel and desktops come from the repositories</td></tr>
+              <tr><th scope="row">Media</th><td>A Kawori development ISO on USB or attached to a VM</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          A manual install is an <em>online</em> install. The offline ISO's
+          package bundle is built for the installer's no-desktop profile, not for
+          a hand-built system. Boot the offline ISO with a network if that is the
+          image you have; the live <code>pacman.conf</code> already carries the
+          Kawori repository.
+        </p>
+        <p>
+          This page uses <code>/dev/vda</code> with <code>vda1</code>,
+          <code>vda2</code> and so on. NVMe and MMC devices use
+          <code>/dev/nvme0n1p1</code> and <code>/dev/mmcblk0p1</code>. Run
+          <code>lsblk</code> before every destructive command and substitute the
+          names you actually have.
+        </p>
+        <p>The live image is an Artix OpenRC remaster, so it already has the tools used here:</p>
+        <pre><code>command -v basestrap fstabgen artix-chroot cfdisk fdisk cryptsetup
+lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT,MODEL</code></pre>
+        <p>
+          If <code>basestrap</code> or <code>fstabgen</code> is missing, install
+          <code>artix-install-scripts</code> from the live repositories:
+          <code>pacman -S artix-install-scripts</code>.
+        </p>
+
+        <h2 id="live">Boot the live image</h2>
+        <p>
+          Boot the ISO in the firmware mode you intend to install. The live image
+          logs in as <code>root</code> with password <code>kawori</code> when
+          prompted, or drops straight into a root shell if autologin is
+          configured.
+        </p>
+        <pre><code><span class="dim"># UEFI prints 64; BIOS has no such file</span>
+cat /sys/firmware/efi/fw_platform_size 2&gt;/dev/null || echo BIOS
+
+<span class="dim"># optional: console keymap for the live session</span>
+loadkeys de-latin1</code></pre>
+        <p>
+          The firmware mode decides the partition table and the GRUB target. Do
+          not mix them: a UEFI install needs an ESP and <code>grub-install
+          --target=x86_64-efi</code>; a BIOS install needs a BIOS boot partition
+          (GPT) and <code>--target=i386-pc</code>.
+        </p>
+
+        <h2 id="network">Network</h2>
+        <p>
+          NetworkManager is installed in the live image. Check it, start it if
+          needed, then connect. <code>nmtui</code> is the simplest path for
+          Wi-Fi; <code>nmcli</code> is scriptable.
+        </p>
+        <pre><code>rc-service NetworkManager status
+rc-service NetworkManager start   <span class="dim"># only if it is not running</span>
+
+nmcli device status
+nmtui
+
+<span class="dim"># or directly</span>
+nmcli radio wifi on
+nmcli device wifi list
+nmcli device wifi connect "SSID" password "passphrase"
+ping -c1 artixlinux.org</code></pre>
+        <p>
+          Ethernet normally comes up by itself. If it does not, check
+          <code>nmcli device status</code> and <code>ip link</code>. Fix DNS or
+          routing before continuing; <code>basestrap</code> cannot install
+          anything without a working mirror connection.
+        </p>
+
+        <h2 id="partition">Partition the disk</h2>
+        <p>
+          Choose a layout first. Kawori's installer uses GPT in every case, keeps
+          <code>/boot</code> inside the root filesystem unless LUKS is used, and
+          always puts the ESP at <code>/boot/efi</code>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Firmware</th><th>LUKS</th><th>Partitions</th></tr></thead>
+            <tbody>
+              <tr><td>UEFI</td><td>No</td><td><code>p1</code> 512M ESP (FAT32); <code>p2</code> rest, root</td></tr>
+              <tr><td>UEFI</td><td>Yes</td><td><code>p1</code> 512M ESP; <code>p2</code> 1G ext4 <code>/boot</code>; <code>p3</code> rest, LUKS2 root</td></tr>
+              <tr><td>BIOS</td><td>No</td><td><code>p1</code> 1M BIOS boot; <code>p2</code> rest, root</td></tr>
+              <tr><td>BIOS</td><td>Yes</td><td><code>p1</code> 1M BIOS boot; <code>p2</code> 1G ext4 <code>/boot</code>; <code>p3</code> rest, LUKS2 root</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>With cfdisk</h3>
+        <p>
+          <code>cfdisk</code> is the friendliest option. Select <strong>gpt</strong>
+          when asked for a label, create the partitions below, set their types,
+          then <strong>Write</strong> and <strong>Quit</strong>.
+        </p>
+        <pre><code>cfdisk /dev/vda</code></pre>
+        <ul>
+          <li><strong>UEFI:</strong> New → 512M → Type → <em>EFI System</em>; New → rest → Type → <em>Linux filesystem</em>.</li>
+          <li><strong>BIOS:</strong> New → 1M → Type → <em>BIOS boot</em>; New → rest → <em>Linux filesystem</em>.</li>
+          <li><strong>LUKS:</strong> add the 1G <em>Linux filesystem</em> <code>/boot</code> partition between the ESP/BIOS partition and the rest.</li>
+        </ul>
+
+        <h3>With fdisk</h3>
+        <p>
+          <code>fdisk</code> is interactive too. The sequence for a UEFI disk
+          looks like this; comments explain each keystroke rather than showing
+          them as input.
+        </p>
+        <pre><code>fdisk /dev/vda
+
+g        <span class="dim"># create a new GPT partition table</span>
+n        <span class="dim"># new partition; press Enter for 1, then type +512M</span>
+t        <span class="dim"># change the type of partition 1 to EFI System (type 1)</span>
+n        <span class="dim"># new partition; press Enter for 2, then Enter for the rest</span>
+w        <span class="dim"># write and exit</span></code></pre>
+        <p>
+          For BIOS, create the first partition as <code>+1M</code> and give it
+          type <strong>4</strong> (<em>BIOS boot</em>) instead of EFI System. For
+          LUKS, create three partitions: 512M ESP, 1G boot and the remainder.
+          Then re-read the table:
+        </p>
+        <pre><code>partprobe /dev/vda
+udevadm settle
+lsblk -f /dev/vda</code></pre>
+        <p>
+          On a reused disk, <code>wipefs -a /dev/vda</code> before partitioning
+          removes old signatures that can confuse firmware and
+          <code>blkid</code>. It erases the disk, so only do it deliberately.
+        </p>
+
+        <h2 id="format">Format and encrypt</h2>
+        <p>
+          Format the ESP first. The label is optional, but the installer uses
+          these names and they make the layout easier to read.
+        </p>
+        <pre><code>mkfs.fat -F32 -n KAWORI_ESP /dev/vda1</code></pre>
+        <p>Then format the root filesystem, or the LUKS container.</p>
+
+        <h3>ext4 (default)</h3>
+        <pre><code>mkfs.ext4 -F -L KAWORI_ROOT /dev/vda2</code></pre>
+
+        <h3>XFS</h3>
+        <pre><code>mkfs.xfs -f -L KAWORI_ROOT \
+  -i exchange=0 -m metadir=0 -n parent=0 /dev/vda2</code></pre>
+        <p>
+          GRUB 2.12 cannot read XFS's <code>exchange</code>, <code>parent</code> or
+          <code>metadir</code> features. Newer <code>xfsprogs</code> enables some
+          of them by default, so disable the options your local
+          <code>mkfs.xfs</code> knows about. If it rejects one, drop that flag;
+          the installer probes the local <code>mkfs.xfs</code> and does the same.
+        </p>
+
+        <h3>Btrfs</h3>
+        <pre><code>mkfs.btrfs -f -L KAWORI_ROOT /dev/vda2</code></pre>
+        <p>
+          Kawori uses a flat Btrfs layout: the root filesystem is mounted
+          directly, with no subvolume scheme. Subvolumes and snapshots are
+          possible, but then you must mount with <code>subvol=</code> and write
+          the matching fstab by hand.
+        </p>
+
+        <h3>LUKS2 root</h3>
+        <p>
+          LUKS installs need a separate unencrypted <code>/boot</code>. The ESP
+          stays unencrypted as well. The installer names the mapper device
+          <code>kawori-root</code> and passes
+          <code>cryptdevice=UUID=...:kawori-root</code> to the kernel.
+        </p>
+        <pre><code>mkfs.ext4 -F -L KAWORI_BOOT /dev/vda2
+
+cryptsetup luksFormat --type luks2 --label KAWORI_ROOT /dev/vda3
+cryptsetup open /dev/vda3 kawori-root
+mkfs.ext4 -F -L KAWORI_ROOT /dev/mapper/kawori-root
+
+<span class="dim"># note this for crypttab and GRUB</span>
+cryptsetup luksUUID /dev/vda3</code></pre>
+        <p>
+          Use XFS or Btrfs on the mapper device instead if you prefer; the
+          commands are the same with the filesystem swapped. Do not put
+          <code>/boot</code> inside the encrypted root unless you know how to
+          configure GRUB's <code>cryptodisk</code> support. Kawori does not
+          support or test that.
+        </p>
+
+        <h2 id="mount">Mount the target</h2>
+        <p>Mount the root filesystem at <code>/mnt</code>, then the ESP.</p>
+        <pre><code>mount /dev/vda2 /mnt
+
+mkdir -p /mnt/boot/efi
+mount /dev/vda1 /mnt/boot/efi</code></pre>
+        <p>For LUKS, mount the mapper device as root and the separate boot partition:</p>
+        <pre><code>mount /dev/mapper/kawori-root /mnt
+mkdir -p /mnt/boot
+mount /dev/vda2 /mnt/boot
+mkdir -p /mnt/boot/efi
+mount /dev/vda1 /mnt/boot/efi</code></pre>
+        <p>Check the result before installing anything:</p>
+        <pre><code>findmnt /mnt
+lsblk -f /dev/vda</code></pre>
+
+        <h2 id="swap">Swapfile</h2>
+        <p>
+          Kawori does not create a swap partition. The installer creates a
+          swapfile (4G by default) inside the root filesystem. Create it after
+          mounting root, using the command that matches the filesystem.
+        </p>
+        <pre><code><span class="dim"># ext4</span>
+fallocate -l 4G /mnt/swapfile
+chmod 600 /mnt/swapfile
+mkswap /mnt/swapfile
+swapon /mnt/swapfile
+
+<span class="dim"># XFS: fallocate leaves unwritten extents, so use dd</span>
+dd if=/dev/zero of=/mnt/swapfile bs=1M count=4096 status=progress
+chmod 600 /mnt/swapfile
+mkswap /mnt/swapfile
+swapon /mnt/swapfile
+
+<span class="dim"># Btrfs: let btrfs create a nodatacow swapfile</span>
+btrfs filesystem mkswapfile --size 4G /mnt/swapfile
+swapon /mnt/swapfile</code></pre>
+        <p>
+          A swapfile on Btrfs must live on a single device with compression off;
+          <code>mkswapfile</code> handles that. Hibernation needs a larger
+          swapfile, a <code>resume</code> hook and a <code>resume=</code> kernel
+          parameter, none of which Kawori configures.
+        </p>
+
+        <h2 id="bootstrap">Bootstrap Artix</h2>
+        <p>
+          <code>basestrap</code> installs the Artix base into <code>/mnt</code>.
+          Request <code>elogind-openrc</code> explicitly: Artix's
+          <code>base</code> only requires the virtual <code>init-logind</code>,
+          and pacman could otherwise pick a dinit or runit provider that conflicts
+          with the OpenRC packages.
+        </p>
+        <pre><code>basestrap /mnt base openrc elogind-openrc dbus-openrc kawori-base</code></pre>
+        <p>
+          <code>base-devel</code> is optional and only needed if you plan to build
+          packages. <code>kawori-base</code> pulls the service packages,
+          networking, audio, Bluetooth and boot tooling; it does not include a
+          kernel or a desktop.
+        </p>
+        <p>Generate the fstab from the mounted filesystems:</p>
+        <pre><code>fstabgen -U /mnt &gt;&gt; /mnt/etc/fstab</code></pre>
+
+        <h2 id="chroot">Chroot and repositories</h2>
+        <p>
+          Install the live image's working keyring and pacman configuration into
+          the target, plus the signed Kawori repository snapshot and its key. The
+          installer does the same thing with <code>pacman --root</code>.
+        </p>
+        <pre><code>cp /etc/pacman.conf /mnt/etc/pacman.conf
+cp /etc/pacman.d/mirrorlist /mnt/etc/pacman.d/
+[ -f /etc/pacman.d/mirrorlist-arch ] &amp;&amp; \
+  cp /etc/pacman.d/mirrorlist-arch /mnt/etc/pacman.d/
+
+rm -rf /mnt/etc/pacman.d/gnupg
+cp -a /etc/pacman.d/gnupg /mnt/etc/pacman.d/
+
+mkdir -p /mnt/var/db/kawori/repo /mnt/usr/share/kawori
+cp -a /var/db/kawori/repo/. /mnt/var/db/kawori/repo/
+cp /usr/share/kawori/kawori.gpg /usr/share/kawori/kawori-keyid \
+  /mnt/usr/share/kawori/</code></pre>
+        <p>
+          The copied <code>pacman.conf</code> already contains
+          <code>[kawori]</code> with the local snapshot and
+          <code>https://kaworilinux.org/repo</code>, and the Arch
+          <code>extra</code>/<code>multilib</code> repositories when the live
+          image has <code>mirrorlist-arch</code>. If you are starting from a
+          plain Artix image instead, add the stanza yourself:
+        </p>
+        <pre><code>[kawori]
+SigLevel = Required DatabaseOptional
+Server = https://kaworilinux.org/repo</code></pre>
+        <p>Then enter the target with Artix's chroot helper:</p>
+        <pre><code>artix-chroot /mnt</code></pre>
+        <p>
+          If <code>artix-chroot</code> is unavailable, bind the pseudo-filesystems
+          yourself and copy DNS configuration:
+        </p>
+        <pre><code>mount --rbind /dev /mnt/dev
+mount --make-rslave /mnt/dev
+mount --rbind /proc /mnt/proc
+mount --make-rslave /mnt/proc
+mount --rbind /sys /mnt/sys
+mount --make-rslave /mnt/sys
+cp /etc/resolv.conf /mnt/etc/resolv.conf
+chroot /mnt</code></pre>
+
+        <h2 id="packages">Kernel and Kawori packages</h2>
+        <p>Inside the chroot, refresh the databases and install the kernel, firmware and bootloader.</p>
+        <pre><code>pacman -Syu
+
+pacman -S linux-lts linux-firmware intel-ucode mkinitcpio grub
+pacman -S efibootmgr          <span class="dim"># UEFI only</span>
+
+<span class="dim"># AMD CPU instead of Intel</span>
+<span class="dim"># pacman -S amd-ucode</span></code></pre>
+        <p>
+          <code>linux-lts</code> is the installer's default. Use
+          <code>linux</code> for the mainline kernel or <code>linux-zen</code>
+          for the desktop-tuned one. Skip <code>linux-firmware</code> in a VM if
+          you want a smaller install.
+        </p>
+        <p>Install the desktop profile you want, plus <code>rei</code>:</p>
+        <pre><code>pacman -S kawori-desktop-xfce rei sudo
+<span class="dim"># or: kawori-desktop-plasma / -cinnamon / -mate / -lxqt / -none</span></code></pre>
+        <p>
+          The desktop metapackage pulls <code>kawori-desktop-common</code>,
+          <code>kawori-session</code> and the Hanami <code>kawori-rice</code>.
+          The <code>none</code> profile gives you the configured base without a
+          desktop, window manager or display manager.
+        </p>
+        <p>
+          The installer's optional CLI toolkit is a flat package list in the
+          distribution repository (<code>installer/profiles/recommended.list</code>);
+          install individual tools such as <code>git</code>, <code>curl</code>,
+          <code>vim</code>, <code>htop</code>, <code>ripgrep</code> and
+          <code>tmux</code> as needed.
+        </p>
+        <p>
+          <code>sudo</code> is installed explicitly because the installer's
+          profile list, not the desktop metapackage, normally provides it. For
+          LUKS, make sure the encryption tooling is present as well:
+        </p>
+        <pre><code>pacman -S cryptsetup</code></pre>
+        <p>
+          If pacman reports <em>could not determine cachedir mount point</em>
+          inside the chroot, comment out <code>CheckSpace</code> in
+          <code>/etc/pacman.conf</code> for the duration of the chroot, then
+          restore it before rebooting. The chroot sees the live system's mount
+          paths in <code>/proc/self/mountinfo</code>.
+        </p>
+
+        <h2 id="fstab">fstab and crypttab</h2>
+        <p>
+          <code>fstabgen</code> already wrote UUID-based entries for root,
+          <code>/boot</code> and the ESP. Add the swapfile and check the result:
+        </p>
+        <pre><code>echo '/swapfile none swap defaults 0 0' &gt;&gt; /etc/fstab
+cat /etc/fstab</code></pre>
+        <p>A UEFI install with LUKS should look roughly like this:</p>
+        <pre><code>UUID=... /           ext4  defaults,noatime 0 1
+UUID=... /boot       ext4  defaults,noatime 0 2
+UUID=... /boot/efi   vfat  umask=0077       0 2
+/swapfile none       swap  defaults         0 0</code></pre>
+        <p>
+          Without LUKS there is no <code>/boot</code> line: <code>/boot</code> is
+          a directory on the root filesystem. For LUKS, write the crypttab entry
+          as well. Boot unlocking is handled by the initramfs
+          <code>encrypt</code> hook; crypttab keeps the container description
+          consistent for the rest of the system.
+        </p>
+        <pre><code>printf 'kawori-root UUID=%s none luks\n' \
+  "$(cryptsetup luksUUID /dev/vda3)" &gt; /etc/crypttab
+chmod 644 /etc/crypttab</code></pre>
+
+        <h2 id="base-config">Hostname, locale, time and keymap</h2>
+        <p>
+          These are the same settings the installer asks for. Substitute your own
+          values.
+        </p>
+        <pre><code><span class="dim"># timezone and hardware clock</span>
+ln -sf /usr/share/zoneinfo/Europe/Berlin /etc/localtime
+hwclock --systohc
+
+<span class="dim"># locale</span>
+sed -i 's/^#en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
+locale-gen
+printf 'LANG=en_US.UTF-8\nLC_COLLATE=C\n' &gt; /etc/locale.conf
+
+<span class="dim"># console keymap (vconsole.conf and the OpenRC keymaps service)</span>
+printf 'KEYMAP=de-latin1\n' &gt; /etc/vconsole.conf
+cat &gt; /etc/conf.d/keymaps &lt;&lt;'EOF'
+keymap="de-latin1"
+windowkeys="YES"
+extended_keymaps=""
+dumpkeys_charset=""
+fix_euro="NO"
+EOF
+
+<span class="dim"># hostname</span>
+printf 'kawori\n' &gt; /etc/hostname
+cat &gt; /etc/hosts &lt;&lt;'EOF'
+127.0.0.1 localhost
+::1 localhost
+127.0.1.1 kawori.localdomain kawori
+EOF
+
+<span class="dim"># machine id for D-Bus, elogind and other services</span>
+dbus-uuidgen --ensure=/etc/machine-id</code></pre>
+        <p>
+          On a VM, <code>hwclock --systohc</code> can fail or store a bogus
+          clock. The installer skips the <code>hwclock</code> service in a VM;
+          you can do the same with <code>rc-update del hwclock boot</code>.
+        </p>
+
+        <h2 id="users">Users and sudo</h2>
+        <pre><code>for g in wheel audio video input network bluetooth optical storage power; do
+  groupadd -f "$g"
+done
+
+passwd
+
+useradd -m \
+  -G wheel,audio,video,input,network,bluetooth,optical,storage,power \
+  -s /bin/bash yourname
+passwd yourname
+
+mkdir -p /etc/sudoers.d
+echo '%wheel ALL=(ALL:ALL) ALL' &gt; /etc/sudoers.d/10-wheel
+chmod 440 /etc/sudoers.d/10-wheel</code></pre>
+        <p>
+          Root must have a password for a console login, or be locked if you only
+          use <code>sudo</code> from the wheel user. The installer locks root
+          when the root password is left empty.
+        </p>
+
+        <h2 id="initramfs">Initramfs</h2>
+        <p>
+          Artix's default hooks are already OpenRC-friendly: no systemd. Add
+          <code>keymap</code> after <code>keyboard</code> if you use a non-US
+          keymap and need to type a LUKS passphrase, and add
+          <code>encrypt</code> before <code>filesystems</code> for LUKS.
+        </p>
+        <pre><code>grep '^HOOKS=' /etc/mkinitcpio.conf</code></pre>
+        <p>A LUKS system should end up with a line like this:</p>
+        <pre><code>HOOKS=(base udev autodetect microcode modconf kms keyboard keymap consolefont block encrypt filesystems fsck)</code></pre>
+        <p>
+          Edit <code>/etc/mkinitcpio.conf</code> if needed, then regenerate every
+          installed kernel:
+        </p>
+        <pre><code>mkinitcpio -P
+ls -l /boot/vmlinuz-* /boot/initramfs-*.img</code></pre>
+
+        <h2 id="grub">GRUB</h2>
+        <p>
+          Set the distributor name and, for LUKS, the cryptdevice parameter. The
+          <code>root=</code> parameter is generated from the mounted root, so you
+          do not need to add it by hand.
+        </p>
+        <pre><code>cat &gt; /etc/default/grub &lt;&lt;'EOF'
+GRUB_DEFAULT=0
+GRUB_TIMEOUT=5
+GRUB_DISTRIBUTOR="Kawori"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet"
+GRUB_CMDLINE_LINUX=""
+GRUB_PRELOAD_MODULES="part_gpt part_msdos"
+EOF</code></pre>
+        <p>For LUKS, put the container UUID into the kernel command line:</p>
+        <pre><code>luks_uuid="$(cryptsetup luksUUID /dev/vda3)"
+sed -i "s|^GRUB_CMDLINE_LINUX=.*|GRUB_CMDLINE_LINUX=\"cryptdevice=UUID=${luks_uuid}:kawori-root\"|" \
+  /etc/default/grub
+grep GRUB_CMDLINE_LINUX /etc/default/grub</code></pre>
+        <p>
+          The Kawori splash is optional. The branding package installs it at
+          <code>/usr/share/kawori/boot/splash.png</code>; the installer copies it
+          to <code>/boot/grub/kawori-splash.png</code> and points GRUB at it.
+        </p>
+        <pre><code>install -Dm644 /usr/share/kawori/boot/splash.png /boot/grub/kawori-splash.png
+{
+  echo 'GRUB_BACKGROUND="/boot/grub/kawori-splash.png"'
+  echo 'GRUB_COLOR_NORMAL="white/black"'
+  echo 'GRUB_COLOR_HIGHLIGHT="black/white"'
+} &gt;&gt; /etc/default/grub</code></pre>
+        <p>Install GRUB for the firmware you booted:</p>
+        <pre><code><span class="dim"># UEFI</span>
+grub-install --target=x86_64-efi \
+  --efi-directory=/boot/efi --bootloader-id=Kawori --recheck
+
+<span class="dim"># BIOS (the whole disk, not a partition)</span>
+grub-install --target=i386-pc --recheck /dev/vda</code></pre>
+        <p>
+          A BIOS install on GPT needs the 1 MiB BIOS boot partition. Without it,
+          <code>grub-install</code> cannot embed its core image. Finally generate
+          the configuration:
+        </p>
+        <pre><code>grub-mkconfig -o /boot/grub/grub.cfg</code></pre>
+        <p>
+          Dual boot is not a tested Kawori feature. GRUB can see other systems,
+          but <code>os-prober</code> is not enabled by default and bootloader
+          coexistence is untested. Back up the other system's bootloader before
+          touching a shared ESP.
+        </p>
+
+        <h2 id="services">OpenRC services</h2>
+        <p>
+          The Artix <code>openrc</code> package already ships the
+          <code>sysinit</code>, <code>boot</code> and <code>default</code>
+          skeleton: udev, keymaps, hostname, localmount, fsck and the gettys. Add
+          the services Kawori promises:
+        </p>
+        <pre><code>rc-update add dbus default
+rc-update add elogind boot
+rc-update add NetworkManager default
+rc-update add bluetoothd default
+rc-update add acpid default
+rc-update add cronie default
+rc-update add chrony default</code></pre>
+        <p>
+          The service packages come from Artix's <code>*-openrc</code> tree.
+          Kawori does not ship its own init scripts. If <code>rc-update</code>
+          says a service does not exist, its package was not pulled in; install
+          the matching <code>*-openrc</code> package and enable it again. In a
+          VM, add the guest integration if you want clipboard and resolution
+          support:
+        </p>
+        <pre><code>pacman -S spice-vdagent spice-vdagent-openrc \
+  qemu-guest-agent qemu-guest-agent-openrc
+rc-update add spice-vdagentd default
+rc-update add qemu-guest-agent default</code></pre>
+        <p>
+          PipeWire and WirePlumber are user-session services, not system
+          services. Full desktops start them from
+          <code>/etc/xdg/autostart/kawori-audio.desktop</code>. To disable audio
+          for every user, create <code>/etc/kawori/no-audio</code>.
+        </p>
+
+        <h2 id="desktop">Display manager and D-Bus</h2>
+        <p>
+          LightDM is used by XFCE, Cinnamon, MATE and LXQt. SDDM is used by
+          Plasma. Both must go through Kawori's session wrappers, which start a
+          D-Bus session bus when one is not already present.
+        </p>
+        <pre><code><span class="dim"># LightDM (XFCE example)</span>
+mkdir -p /etc/lightdm/lightdm.conf.d
+cat &gt; /etc/lightdm/lightdm.conf.d/10-kawori.conf &lt;&lt;'EOF'
+[Seat:*]
+user-session=xfce
+session-wrapper=/usr/bin/kawori-lightdm-session
+EOF
+rc-update add lightdm default</code></pre>
+        <p>
+          Change <code>user-session</code> to <code>cinnamon</code>,
+          <code>mate</code> or <code>lxqt</code> for the other LightDM profiles.
+          For Plasma:
+        </p>
+        <pre><code>mkdir -p /etc/sddm.conf.d
+cat &gt; /etc/sddm.conf.d/10-kawori.conf &lt;&lt;'EOF'
+[X11]
+SessionCommand=/usr/bin/kawori-sddm-x11-session
+
+[Wayland]
+SessionCommand=/usr/bin/kawori-sddm-wayland-session
+EOF
+rc-update add sddm default</code></pre>
+        <p>
+          Window managers are not installer profiles in v1. If you install
+          Hyprland, niri, sway, dwm or dwl yourself, start the session through
+          <code>kawori-session &lt;command&gt;</code> so D-Bus, PipeWire and
+          WirePlumber come up. There is no tested Kawori rice or display-manager
+          configuration for them.
+        </p>
+
+        <h2 id="network-bluetooth">NetworkManager and Bluetooth after boot</h2>
+        <p>After the reboot, NetworkManager is in the default runlevel. Connect with the same tools you used in the live image:</p>
+        <pre><code>nmcli general status
+nmcli device status
+nmtui
+
+<span class="dim"># Wi-Fi from the command line</span>
+nmcli device wifi list
+nmcli device wifi connect "SSID" password "passphrase"
+nmcli connection show
+nmcli connection modify "SSID" connection.autoconnect yes</code></pre>
+        <p>
+          Bluetooth is enabled by the installer and by the service commands
+          above. Check the adapter, then pair:
+        </p>
+        <pre><code>rc-service bluetoothd status
+rfkill list
+bluetoothctl
+<span class="dim">[bluetooth]# power on</span>
+<span class="dim">[bluetooth]# agent on</span>
+<span class="dim">[bluetooth]# default-agent</span>
+<span class="dim">[bluetooth]# scan on</span>
+<span class="dim">[bluetooth]# pair XX:XX:XX:XX:XX:XX</span>
+<span class="dim">[bluetooth]# trust XX:XX:XX:XX:XX:XX</span>
+<span class="dim">[bluetooth]# connect XX:XX:XX:XX:XX:XX</span></code></pre>
+        <p>Check audio and the session bus from a desktop terminal:</p>
+        <pre><code>wpctl status
+pactl info
+echo "$DBUS_SESSION_BUS_ADDRESS"
+dbus-send --session --print-reply --dest=org.freedesktop.DBus \
+  / org.freedesktop.DBus.ListNames &gt;/dev/null &amp;&amp; echo dbus-ok</code></pre>
+
+        <h2 id="first-boot">First boot</h2>
+        <p>Leave the chroot, unmount everything, close the container and reboot.</p>
+        <pre><code>exit
+umount -R /mnt
+cryptsetup close kawori-root   <span class="dim"># LUKS only</span>
+reboot</code></pre>
+        <p>
+          Remove the installation media. On the first boot, check that GRUB shows
+          the Kawori entry, the display manager starts, the desktop session has a
+          D-Bus address, and the network comes up. Useful checks:
+        </p>
+        <pre><code>rc-status
+rc-service dbus status
+rc-service elogind status
+rc-service NetworkManager status
+rc-service bluetoothd status
+sudo -l
+findmnt /
+pacman -Q | wc -l
+rei --version</code></pre>
+
+        <h2 id="own-partitions">Use the installer with your own partitions</h2>
+        <p>
+          If you have already created the partitions and want the installer to
+          do the rest, use <code>--layout manual</code>. It does not partition
+          anything: it validates your partitions, formats root and
+          <code>/boot</code>, mounts them, installs the same packages and
+          configures the system as a full-disk install.
+        </p>
+        <pre><code><span class="dim"># UEFI, unencrypted root</span>
+sudo kawori-install --layout manual \
+  --root-part /dev/vda2 --esp-part /dev/vda1
+
+<span class="dim"># LUKS root with a separate unencrypted /boot</span>
+sudo kawori-install --layout manual --luks \
+  --root-part /dev/vda3 --boot-part /dev/vda2 --esp-part /dev/vda1</code></pre>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Partition</th><th>What happens</th></tr></thead>
+            <tbody>
+              <tr><td>Root</td><td>Always wiped and formatted with <code>--fs</code>; with <code>--luks</code> it becomes a new LUKS2 container first.</td></tr>
+              <tr><td><code>/boot</code></td><td>Only with <code>--luks</code>; wiped and formatted ext4.</td></tr>
+              <tr><td>ESP</td><td>Kept by default. Formatted if it is blank, if <code>--format-esp</code> is given, or after answering yes to the prompt.</td></tr>
+              <tr><td>Other partitions</td><td>Untouched, and not added to the target's fstab.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The installer still creates its own <code>/swapfile</code> inside the
+          root partition (4G by default, <code>--swap-size</code> to change it),
+          writes a new fstab, installs GRUB on the disk that contains the root
+          partition, and confirms with <code>FORMAT</code> before erasing
+          anything. The <a href="kawori-install.html#manual-layout">installer
+          reference</a> has the validations and the edge cases.
+        </p>
+        <p>
+          Two limits matter. First, <code>--format-esp</code> wipes every
+          bootloader on that ESP, so do not use it on a shared Windows disk.
+          Second, <code>--luks</code> creates a new container: it cannot reuse a
+          LUKS mapping you already opened, and it destroys the existing contents
+          of the root partition.
+        </p>
+
+        <h2 id="sources">Read more</h2>
+        <ul>
+          <li><a href="https://wiki.artixlinux.org/Main/Installation">Artix installation guide</a> — the base flow this page follows.</li>
+          <li><a href="https://wiki.artixlinux.org/Main/OpenRC">Artix OpenRC guide</a> — runlevels and service management.</li>
+          <li><a href="https://wiki.archlinux.org/title/Installation_guide">Arch installation guide</a> — package and boot concepts Artix inherits.</li>
+          <li><a href="https://wiki.archlinux.org/title/Partitioning">Arch partitioning</a>, <a href="https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system">dm-crypt</a>, <a href="https://wiki.archlinux.org/title/GRUB">GRUB</a> and <a href="https://wiki.archlinux.org/title/Mkinitcpio">mkinitcpio</a>.</li>
+          <li><a href="https://wiki.archlinux.org/title/NetworkManager">NetworkManager</a> and <a href="https://wiki.archlinux.org/title/Bluetooth">Bluetooth</a> on the Arch wiki.</li>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/installer/README.md">Kawori installer README</a> and <a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/desktop.md">desktop documentation</a>.</li>
+          <li><a href="partitioning.html">Kawori partitioning guide</a> for the layout reference, and the <a href="../troubleshooting/">troubleshooting guide</a> when a step fails.</li>
+        </ul>
+        <div class="callout info">
+          <span class="callout-title">Code wins</span>
+          <p>
+            Kawori is pre-alpha and the installer is the reference
+            implementation. If this page and
+            <code>installer/lib/*.sh</code> disagree, the code is right. Report
+            the mismatch with the page URL and the commit you are reading.
+          </p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../install/">Install</a>
+        <a href="../wiki/">Wiki</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../download/">Download</a>
+        <a href="../packages/">Packages</a>
+        <a href="https://github.com/etokiyra/kawori-linux">Source</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
+      <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

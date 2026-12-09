@@ -1055,6 +1055,8 @@ textarea {
 
 .toc {
   align-self: start;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
   position: sticky;
   top: 24px;
 }
@@ -1635,6 +1637,8 @@ td code {
   }
 
   .toc {
+    max-height: none;
+    overflow: visible;
     position: static;
   }
 
@@ -1964,4 +1968,16 @@ td code {
 .package-meta dd {
   font-family: var(--font-mono);
   margin: 0;
+}
+
+/* Long tables of contents keep two columns on phones. */
+@media (max-width: 700px) {
+  .toc-long li {
+    width: 50%;
+  }
+
+  .toc-long a {
+    font-size: 13px;
+    padding-right: 10px;
+  }
 }

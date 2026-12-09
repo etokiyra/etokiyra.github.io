@@ -46,13 +46,16 @@ usage notes are in `site/assets/logo/README.md`.
    commands and the roadmap.
 3. **Installation guide** — ISO variants, live boot, `kawori-install`, manual
    partition layout, storage limits and first boot.
-4. **FAQ** — the Artix base, package management, desktops, storage, licensing
+4. **Manual installation** — the full hand-built path: cfdisk/fdisk, mkfs,
+   LUKS2, basestrap, chroot, pacman, mkinitcpio, GRUB, OpenRC services,
+   NetworkManager and Bluetooth.
+5. **FAQ** — the Artix base, package management, desktops, storage, licensing
    and project status.
-5. **Troubleshooting** — live boot, installer, pacman, GRUB, LUKS, OpenRC,
+6. **Troubleshooting** — live boot, installer, pacman, GRUB, LUKS, OpenRC,
    D-Bus, audio, Bluetooth and VM problems.
-6. **ISO download** — a clear "coming soon" page until a public release exists.
+7. **ISO download** — a clear "coming soon" page until a public release exists.
    When it does, include the version, SHA-256 checksum and signing key.
-7. **Packages** — the public signed pacman repository, key import and current
+8. **Packages** — the public signed pacman repository, key import and current
    package versions.
 
 ## Source of truth
@@ -106,6 +109,7 @@ site/
 ├── index.html
 ├── install/
 │   ├── index.html
+│   ├── manual.html
 │   ├── kawori-install.html
 │   └── partitioning.html
 ├── wiki/

@@ -112,4 +112,24 @@
       }
     });
   }
+  /* Command blocks and long tables of contents can scroll. Give them a tab
+     stop so keyboard users can reach the overflow instead of only a mouse. */
+  function markScrollableRegions() {
+    document.querySelectorAll("pre, .toc").forEach(function (el) {
+      if (
+        el.scrollWidth > el.clientWidth + 1 ||
+        el.scrollHeight > el.clientHeight + 1
+      ) {
+        if (!el.hasAttribute("tabindex")) {
+          el.setAttribute("tabindex", "0");
+        }
+      }
+    });
+  }
+
+  markScrollableRegions();
+  window.addEventListener("resize", markScrollableRegions);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(markScrollableRegions);
+  }
 })();

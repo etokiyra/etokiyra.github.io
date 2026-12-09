@@ -137,18 +137,29 @@
         <h2 id="manual">Manual partitioning</h2>
         <p>
           The installer does not partition in manual mode. Prepare the partitions
-          with <code>parted</code>, <code>sgdisk</code>, <code>gdisk</code> or your
-          preferred tool, then tell the installer which partitions to use.
+          with <code>cfdisk</code>, <code>fdisk</code>, <code>gdisk</code>,
+          <code>sgdisk</code> or your preferred tool, then tell the installer
+          which partitions to use. The
+          <a href="manual.html#partition">manual installation guide</a> has the
+          exact <code>cfdisk</code>/<code>fdisk</code>, <code>mkfs</code> and
+          LUKS commands.
         </p>
-        <p>Manual mode formats the selected root and, for LUKS, the selected <code>/boot</code>. The ESP is kept unless <code>--format-esp</code> is given.</p>
+        <p>
+          Manual mode always wipes and formats the selected root partition. For
+          LUKS it replaces the root partition with a new LUKS2 container and
+          formats the separate <code>/boot</code> as ext4. A blank ESP is
+          formatted FAT32 automatically; an ESP that already has a filesystem is
+          kept unless <code>--format-esp</code> is given or you answer yes to the
+          prompt.
+        </p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Role</th><th>Required when</th><th>Notes</th></tr></thead>
             <tbody>
-              <tr><td>Root</td><td>Always</td><td>Formatted with ext4/XFS/Btrfs.</td></tr>
-              <tr><td>ESP</td><td>UEFI</td><td>At least 512 MiB; kept unless <code>--format-esp</code>.</td></tr>
+              <tr><td>Root</td><td>Always</td><td>Always formatted with ext4/XFS/Btrfs; LUKS replaces it with a new container.</td></tr>
+              <tr><td>ESP</td><td>UEFI</td><td>At least 512 MiB. Kept unless blank, <code>--format-esp</code>, or a yes prompt.</td></tr>
               <tr><td><code>/boot</code></td><td>LUKS only</td><td>Separate unencrypted ext4 partition, at least 1 GiB.</td></tr>
-              <tr><td>BIOS boot</td><td>BIOS, full layout</td><td>Created by full mode. Manual BIOS is best-effort and must be prepared to boot GRUB.</td></tr>
+              <tr><td>BIOS boot</td><td>BIOS</td><td>Created by full mode. Manual BIOS needs an existing 1 MiB BIOS boot partition.</td></tr>
             </tbody>
           </table>
         </div>
@@ -160,8 +171,8 @@ blkid
 sudo kawori-install --layout manual \
   --root-part /dev/vda2 --esp-part /dev/vda1
 
-<span class="dim"># keep the existing ESP</span>
-sudo kawori-install --layout manual \
+<span class="dim"># format the ESP too; this erases every bootloader on it</span>
+sudo kawori-install --layout manual --format-esp \
   --root-part /dev/vda2 --esp-part /dev/vda1
 
 <span class="dim"># LUKS manual layout needs an unencrypted /boot</span>

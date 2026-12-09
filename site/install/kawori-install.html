@@ -76,6 +76,7 @@
           <li><a href="#options">Options</a></li>
           <li><a href="#examples">Examples</a></li>
           <li><a href="#layouts">Disk layouts</a></li>
+          <li><a href="#manual-layout">Manual layout</a></li>
           <li><a href="#kernels">Kernels</a></li>
           <li><a href="#what">What it does</a></li>
           <li><a href="#logs">Logs</a></li>
@@ -197,11 +198,62 @@ sudo kawori-install --online --profile xfce --disk /dev/vda</code></pre>
             </tbody>
           </table>
         </div>
+        <h2 id="manual-layout">Manual layout</h2>
         <p>
-          Manual layouts use existing partitions. The root and LUKS
-          <code>/boot</code> are formatted; the ESP is kept unless
-          <code>--format-esp</code> is given. See the
-          <a href="partitioning.html">partitioning guide</a>.
+          <code>--layout manual</code> is for partitions you created yourself.
+          The installer does not create, resize or delete partitions in this
+          mode. It validates the devices, formats root and, with LUKS,
+          <code>/boot</code>, keeps or formats the ESP, then runs the same
+          install pipeline as a full-disk install: same packages, users,
+          services, initramfs and GRUB.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Partition</th><th>What the installer does</th></tr></thead>
+            <tbody>
+              <tr><td>Root (<code>--root-part</code>)</td><td>Always wiped and formatted with <code>--fs</code>. With <code>--luks</code> it is replaced by a new LUKS2 container first.</td></tr>
+              <tr><td><code>/boot</code> (<code>--boot-part</code>)</td><td>Only accepted with <code>--luks</code>. Wiped and formatted ext4.</td></tr>
+              <tr><td>ESP (<code>--esp-part</code>)</td><td>UEFI only. Kept by default; formatted when blank, when <code>--format-esp</code> is given, or when you answer yes to the prompt.</td></tr>
+              <tr><td>Anything else</td><td>Untouched and not written to the target's fstab.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code><span class="dim"># UEFI, unencrypted root</span>
+sudo kawori-install --layout manual \
+  --root-part /dev/vda2 --esp-part /dev/vda1
+
+<span class="dim"># LUKS2 root, separate unencrypted /boot</span>
+sudo kawori-install --layout manual --luks \
+  --root-part /dev/vda3 --boot-part /dev/vda2 --esp-part /dev/vda1
+
+<span class="dim"># BIOS, unencrypted root (the disk needs a BIOS boot partition)</span>
+sudo kawori-install --layout manual --root-part /dev/vda2</code></pre>
+
+        <h3>How it behaves</h3>
+        <ul>
+          <li>The root partition must be a partition, not a whole disk, must be a block device, must be unmounted, and must not live on the disk holding the running live root.</li>
+          <li>UEFI requires <code>--esp-part</code>, and it must differ from root. BIOS ignores the ESP entirely.</li>
+          <li><code>--luks</code> requires <code>--boot-part</code>, separate from both root and ESP. <code>--boot-part</code> without <code>--luks</code> is rejected.</li>
+          <li><code>--root-part</code>, <code>--esp-part</code> and <code>--boot-part</code> are only valid with <code>--layout manual</code>.</li>
+          <li>With <code>--yes</code>, the partition arguments are mandatory instead of prompted. Interactive runs list the partitions and ask for each role.</li>
+          <li>Before erasing, interactive runs require you to type <code>FORMAT</code>. <code>--yes</code> skips that confirmation.</li>
+          <li>The root partition is formatted with <code>--fs ext4|xfs|btrfs</code>. A LUKS install runs <code>luksFormat</code> on it, so any existing filesystem or container on that partition is destroyed.</li>
+          <li>A blank ESP is formatted FAT32 automatically. An ESP that already has a filesystem is kept unless you pass <code>--format-esp</code> or answer yes. Formatting an ESP erases every bootloader on it, including other operating systems' entries.</li>
+          <li>BIOS installs write GRUB to the disk that contains the root partition. That disk must already have a 1 MiB BIOS boot partition; the installer does not create one in manual mode.</li>
+          <li>A separate <code>/boot</code> is only available together with LUKS. There is no option for an unencrypted root with a separate boot partition.</li>
+          <li>An existing LUKS mapping cannot be reused: the role validation expects a partition device, and <code>--luks</code> creates a new container rather than opening an existing one.</li>
+          <li>Swap is always a new <code>/swapfile</code> inside root (4G by default, <code>--swap-size</code> to change). Existing swap partitions are ignored and never added to fstab.</li>
+          <li>The installer writes a fresh fstab with root, optional boot, optional ESP and the swapfile. It does not preserve fstab entries for other partitions.</li>
+          <li>GRUB goes to the parent disk of the root partition (or the selected ESP on UEFI). The Kawori splash and distributor name are applied as usual.</li>
+        </ul>
+        <p>
+          Manual layout still needs a working online mode for desktop packages,
+          and it still copies the ISO's signed Kawori repository and key into the
+          target. Use <code>--dry-run</code> first: it prints the plan, the
+          chosen roles and the partitions it intends to format without touching
+          them. The <a href="manual.html">manual installation guide</a> shows how
+          to prepare the partitions with <code>cfdisk</code>, <code>fdisk</code>,
+          <code>mkfs</code> and LUKS.
         </p>
 
         <h2 id="kernels">Kernels</h2>
