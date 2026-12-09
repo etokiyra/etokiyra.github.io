@@ -82,19 +82,33 @@
       <article class="prose">
 
         <h2 id="availability">Availability</h2>
-        <div class="callout danger">
-          <span class="callout-title">No public ISO is available</span>
+        <div class="callout warn">
+          <span class="callout-title">Pre-alpha test ISOs are available</span>
           <p>
-            Kawori is pre-alpha. There are no public ISOs, release checksums or
-            signatures yet. Development images are for disposable VMs only — do
-            not install Kawori on hardware or disks you care about.
+            These are development images, not a stable release. Test them in a
+            disposable VM. Do not install Kawori on hardware or disks you care
+            about.
           </p>
         </div>
 
+        <div class="btn-row">
+          <a class="btn" href="https://dl.kaworilinux.org/kawori-offline-x86_64-20261209.iso">
+            Download offline ISO (2.2 GB)
+          </a>
+          <a class="btn btn-secondary" href="https://dl.kaworilinux.org/kawori-online-x86_64-20261209.iso">
+            Download online ISO (1.3 GB)
+          </a>
+        </div>
+
         <p>
-          Two development ISO variants exist in the build tree. Neither is a
-          release. The project will publish an image only after the install,
-          first boot, service, desktop and release-signing gates pass.
+          Checksums: <a href="https://dl.kaworilinux.org/SHA256SUMS">SHA256SUMS</a>.
+          The images are not GPG-signed yet; verify the SHA-256 before booting.
+        </p>
+
+        <p>
+          Both variants are available above. They are test builds: the install,
+          first-boot, service, desktop and release-signing gates are still being
+          worked through.
         </p>
 
         <h2 id="variants">ISO variants</h2>
