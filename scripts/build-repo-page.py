@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 KEY_FINGERPRINT = "EFFF6BFC0257FE8FC2670FC623D9277E6787F606"
-MAINTAINER = "Kawori project"
+MAINTAINER = "Kiyra"
 MAINTAINER_URL = "https://github.com/etokiyra"
 REPO_URL = "https://kaworilinux.org/repo"
 
