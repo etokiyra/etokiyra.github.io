@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>XBPS, rei and the overlay — Kawori wiki</title>
-  <meta name="description" content="How Kawori packages work: Void's XBPS binary repositories, the small Kawori overlay, the local signed repo and the rei package helper.">
+  <title>Packages and repositories — Kawori wiki</title>
+  <meta name="description" content="Kawori package management: pacman, Artix repositories, Arch extra/multilib, the Kawori overlay, local and remote pacman repositories.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171019" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
   <script>
@@ -25,7 +25,6 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-
   <header class="site-header">
     <div class="container header-inner">
       <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
@@ -39,6 +38,7 @@
         <a class="nav-link" href="../faq/">FAQ</a>
         <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
         <a class="nav-link" href="../download/">Download</a>
+        <a class="nav-link" href="../packages/">Packages</a>
       </nav>
 
       <div class="header-actions">
@@ -60,20 +60,9 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a>
-          <span aria-hidden="true">/</span>
-          <a href="index.html">Wiki</a>
-          <span aria-hidden="true">/</span>
-          <span>Packages</span>
-        </nav>
         <p class="eyebrow">Package management</p>
-        <h1>XBPS, rei and the overlay</h1>
-        <p class="page-lead">
-          Kawori uses Void's XBPS package manager and binary repositories, plus a
-          small overlay repository for the packages that actually need to
-          change. <code>rei</code> is a friendlier front end, not a replacement.
-        </p>
+        <h1>Packages and repositories</h1>
+        <p class="page-lead">pacman, Artix and Arch repositories, the small Kawori overlay and the signed pacman repository.</p>
       </div>
     </section>
 
@@ -81,196 +70,114 @@
       <aside class="toc" aria-label="On this page">
         <p class="toc-title">On this page</p>
         <ul>
-          <li><a href="#layers">Two package layers</a></li>
+          <li><a href="#pacman">pacman and Artix</a></li>
           <li><a href="#overlay">The Kawori overlay</a></li>
-          <li><a href="#local-repo">Local signed repo</a></li>
-          <li><a href="#rei">The rei helper</a></li>
-          <li><a href="#source">Source packages</a></li>
-          <li><a href="#updates">Updates</a></li>
-          <li><a href="#remote">Remote repos</a></li>
+          <li><a href="#repo">The signed repository</a></li>
+          <li><a href="#commands">Common commands</a></li>
+          <li><a href="#rei">rei</a></li>
+          <li><a href="#aur">AUR and Arch packages</a></li>
+          <li><a href="#caveats">Caveats</a></li>
           <li><a href="#sources">Source docs</a></li>
         </ul>
       </aside>
-
       <article class="prose">
-        <h2 id="layers">Two package layers</h2>
+
+        <h2 id="pacman">pacman and Artix</h2>
         <p>
-          The ISO and installed system consume Void's signed glibc
-          <code>current</code> repository. That provides the entire binary
-          package set — kernel, Mesa, Xorg, Plasma, XFCE, PipeWire, BlueZ and the
-          rest — without rebuilding it.
+          Kawori uses <strong>pacman</strong> and the Artix repositories. The
+          signed <code>system</code>, <code>world</code>, <code>galaxy</code> and
+          <code>lib32</code> repositories supply the base, kernels, desktops and
+          the native OpenRC service packages.
         </p>
         <p>
-          A small Kawori overlay sits on top. It contains only packages that need
-          to differ for OpenRC, branding, sessions or desktop profiles. If an
-          unmodified Void binary works, Kawori uses it.
+          <code>artix-archlinux-support</code>, <code>archlinux-keyring</code> and
+          <code>archlinux-mirrorlist</code> enable Arch's <code>extra</code> and
+          <code>multilib</code> repositories in the installed system. Artix
+          repositories are listed first, so an Artix package wins when both
+          provide one. Use <code>--no-arch-repos</code> at install time to disable
+          them.
         </p>
 
         <h2 id="overlay">The Kawori overlay</h2>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr>
-                <th scope="col">Package</th>
-                <th scope="col">Role</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Package</th><th>Role</th></tr></thead>
             <tbody>
-              <tr>
-                <td><code>openrc</code></td>
-                <td>OpenRC built for Void paths, with <code>openrc-init</code> as PID 1.</td>
-              </tr>
-              <tr>
-                <td><code>base-system</code></td>
-                <td>Replaces Void's runit-pulling metapackage and depends on <code>kawori-base</code>.</td>
-              </tr>
-              <tr>
-                <td><code>kawori-base</code></td>
-                <td>Base metapackage: OpenRC, services, NetworkManager, audio, Bluetooth and boot tools.</td>
-              </tr>
-              <tr>
-                <td><code>kawori-services</code></td>
-                <td>OpenRC init scripts and <code>conf.d</code> files not shipped by OpenRC itself.</td>
-              </tr>
-              <tr>
-                <td><code>kawori-branding</code></td>
-                <td><code>os-release</code>, issue, motd and release identity.</td>
-              </tr>
-              <tr>
-                <td><code>kawori-session</code></td>
-                <td>Starts D-Bus, PipeWire and WirePlumber before a desktop or window manager.</td>
-              </tr>
-              <tr>
-                <td><code>kawori-desktop-*</code></td>
-                <td>Desktop and WM metapackages and their profile dependencies.</td>
-              </tr>
+              <tr><td><code>kawori-base</code></td><td>Base metapackage over Artix packages.</td></tr>
+              <tr><td><code>kawori-branding</code></td><td>Identity, os-release, motd, logos, splash and branding hook.</td></tr>
+              <tr><td><code>kawori-session</code></td><td>Session wrapper and portable audio autostart.</td></tr>
+              <tr><td><code>kawori-rice</code></td><td>Hanami wallpapers, themes and first-login setup.</td></tr>
+              <tr><td><code>kawori-desktop-common</code></td><td>Shared X11/Wayland/audio/portal dependencies.</td></tr>
+              <tr><td><code>kawori-desktop-xfce</code>, <code>-plasma</code>, <code>-cinnamon</code>, <code>-mate</code>, <code>-lxqt</code>, <code>-none</code></td><td>Desktop and no-desktop metapackages.</td></tr>
+              <tr><td><code>kawori-installer</code></td><td>Installer and live-environment tools.</td></tr>
+              <tr><td><code>rei</code></td><td>libalpm package manager and AUR workflow.</td></tr>
             </tbody>
           </table>
         </div>
 
+        <h2 id="repo">The signed repository</h2>
         <p>
-          The overlay uses XBPS <code>INSTALL</code> hooks for files that conflict
-          with <code>base-files</code> or <code>openrc</code>. XBPS
-          <code>replaces</code> means whole-package replacement, so it is not
-          used for per-file overrides.
+          The ISO carries the overlay at <code>/var/db/kawori/repo</code>. The
+          installer copies it into <code>/var/db/kawori/repo</code> on the target
+          and writes this stanza to <code>/etc/pacman.conf</code>:
+        </p>
+        <pre><code>[kawori]
+SigLevel = Required DatabaseOptional
+Server = file:///var/db/kawori/repo
+Server = https://kaworilinux.org/repo</code></pre>
+        <p>
+          The remote repository is live at
+          <a href="https://kaworilinux.org/repo/">https://kaworilinux.org/repo/</a>.
+          See the <a href="repository.html">repository guide</a> for key import
+          and package versions.
         </p>
 
-        <h2 id="local-repo">Local signed repo</h2>
-        <p>
-          Kawori does not need a remote package server today. The ISO carries the
-          signed overlay at <code>/var/db/kawori/repo</code>. The installer
-          copies that repo and its public key into the target, and configures
-          <code>/etc/xbps.d/10-kawori.conf</code> to use the local directory.
-        </p>
-        <p>
-          This means Kawori overlay packages install and reinstall offline. Void's
-          own packages still come from Void mirrors, so a network connection is
-          needed for the initial desktop install. The local repo is a snapshot;
-          rebuild the ISO to carry newer Kawori packages.
-        </p>
+        <h2 id="commands">Common commands</h2>
+        <pre><code><span class="dim"># full refresh and upgrade</span>
+sudo pacman -Syu
 
-        <div class="callout warn">
-          <span class="callout-title">No public package repository</span>
-          <p>
-            There is no public remote Kawori package repository yet. Do not add
-            or trust an unofficial mirror. The only advertised source of Kawori
-            packages is the signed repo inside a Kawori image.
-          </p>
-        </div>
+<span class="dim"># install, search, inspect, remove</span>
+sudo pacman -S neovim
+pacman -Ss editor
+pacman -Qi neovim
+sudo pacman -Rns neovim
 
-        <h2 id="rei">The rei helper</h2>
+<span class="dim"># check configured repositories</span>
+pacman -Sl extra | head
+pacman -Sl kawori | head</code></pre>
+
+        <h2 id="rei">rei</h2>
         <p>
-          <code>rei</code> is a small XBPS helper installed by the common
-          profile. Every operation maps to an XBPS command, and <code>rei</code>
-          prints the command it is about to run. It is not a second package
-          manager.
+          <code>rei</code> is a libalpm-backed package manager installed
+          alongside pacman. It shares pacman's database and cache but adds
+          transaction summaries, parallel prefetching, lowercase shortcuts and an
+          AUR workflow. It is not a wrapper around the pacman binary. See the
+          <a href="rei.html">rei page</a>.
         </p>
 
-        <pre><code>rei install firefox
-rei remove firefox
-rei update
-rei search editor
-rei info neovim
-rei list
-rei autoremove
-rei clean
-rei hold linux
-rei unhold linux</code></pre>
-
+        <h2 id="aur">AUR and Arch packages</h2>
         <p>
-          System-changing commands use <code>sudo</code> when <code>rei</code>
-          runs as a normal user. You can always use XBPS directly; both operate
-          on the same package database.
+          Arch's <code>extra</code> and <code>multilib</code> are enabled by
+          default. AUR packages are not enabled by pacman; use
+          <code>rei aur install</code>. AUR packages are community code, may
+          assume systemd, may fail and can take a long time to compile. Treat them
+          as best-effort.
         </p>
 
-        <h2 id="source">Source packages</h2>
-        <p>
-          <code>rei</code> also provides an opt-in bridge to Void source
-          templates. This is community and third-party code: it is not tested by
-          Kawori, may download and execute arbitrary upstream code, may fail and
-          can take a long time to compile.
-        </p>
-
-        <pre><code>rei install-src example2
-rei build-src example2
-rei src-init
-rei src-update</code></pre>
-
-        <p>
-          <code>rei install-src</code> finds or clones a local
-          <code>void-packages</code> tree, bootstraps <code>xbps-src</code> if
-          needed, checks the package template, builds it with
-          <code>xbps-src pkg</code> and installs the resulting package. The build
-          runs as your normal user; <code>sudo</code> is used only for the final
-          <code>xbps-install</code>. It refuses to run as root.
-        </p>
-
-        <div class="callout danger">
-          <span class="callout-title">Source builds are opt-in</span>
-          <p>
-            <code>rei</code> warns before every source build and asks for
-            confirmation unless <code>--yes</code> is supplied. Read the warning.
-            A source template can fetch and execute code you have not reviewed.
-          </p>
-        </div>
-
-        <h2 id="updates">Updates</h2>
-        <p>
-          Kawori is a rolling release because Void's repositories are rolling.
-          Update with <code>rei update</code> or the equivalent XBPS command. The
-          pre-alpha status still applies: there is no stable support policy and
-          breaking changes are expected.
-        </p>
-
-        <pre><code><span class="dim"># friendly XBPS wrapper</span>
-rei update
-
-<span class="dim"># or use XBPS directly</span>
-sudo xbps-install -Su</code></pre>
-
-        <p>
-          Re-applying branding or OpenRC defaults after a package upgrade can be
-          done with <code>sudo xbps-reconfigure -f kawori-branding kawori-base</code>.
-        </p>
-
-        <h2 id="remote">Remote repos</h2>
-        <p>
-          A remote repo is optional and is just static files. If one is hosted
-          later, it is another <code>repository=</code> line. Kawori does not
-          advertise one before it exists.
-        </p>
+        <h2 id="caveats">Caveats</h2>
+        <ul>
+          <li>The Kawori overlay is pre-alpha and may change package names or payloads.</li>
+          <li>The remote repo is signed with a development key, not a production release key.</li>
+          <li>Artix and Arch are separate upstreams; a package can be absent from one and present in the other.</li>
+          <li>Do not mix repositories from unrelated distributions.</li>
+        </ul>
 
         <h2 id="sources">Source docs</h2>
         <ul>
-          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/packaging.md">docs/packaging.md</a> — overlay templates, signing and <code>kawori-src</code>.</li>
-          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/rei.md">docs/rei.md</a> — full <code>rei</code> workflow.</li>
-          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/architecture.md">docs/architecture.md</a> — package layers and the local repo model.</li>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/architecture.md">docs/architecture.md</a></li>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/packaging.md">docs/packaging.md</a></li>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/rei.md">docs/rei.md</a></li>
         </ul>
-
-        <nav class="prev-next" aria-label="Wiki navigation">
-          <a href="openrc.html">← OpenRC at the core</a>
-          <a class="next" href="services.html">Service layer →</a>
-        </nav>
       </article>
     </div>
   </main>
@@ -285,12 +192,13 @@ sudo xbps-install -Su</code></pre>
         <a href="../wiki/">Wiki</a>
         <a href="../faq/">FAQ</a>
         <a href="../download/">Download</a>
+        <a href="../packages/">Packages</a>
         <a href="https://github.com/etokiyra/kawori-linux">Source</a>
       </nav>
     </div>
     <div class="container footer-bottom">
       <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
-      <p>Independent project. Not affiliated with Void Linux.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
       <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
     </div>
   </footer>

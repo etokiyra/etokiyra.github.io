@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Command reference — Kawori wiki</title>
+  <meta name="description" content="Kawori command cheat sheet: build targets, ISO and VM helpers, kawori-install, pacman, rei, OpenRC services, SSH and repository publishing.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("kawori-theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img class="brand-lockup" src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../install/">Install</a>
+        <a class="nav-link" href="index.html" aria-current="location">Wiki</a>
+        <a class="nav-link" href="../faq/">FAQ</a>
+        <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
+        <a class="nav-link" href="../download/">Download</a>
+        <a class="nav-link" href="../packages/">Packages</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Reference</p>
+        <h1>Command reference</h1>
+        <p class="page-lead">The commands that come up while building, installing, testing and maintaining Kawori.</p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#host">Host build commands</a></li>
+          <li><a href="#iso">ISO and VM</a></li>
+          <li><a href="#installer">Installer commands</a></li>
+          <li><a href="#system">Installed system</a></li>
+          <li><a href="#ssh">SSH into the VM</a></li>
+          <li><a href="#repo">Repository</a></li>
+          <li><a href="#troubleshooting">Quick checks</a></li>
+          <li><a href="#sources">Source docs</a></li>
+        </ul>
+      </aside>
+      <article class="prose">
+
+        <h2 id="host">Host build commands</h2>
+        <pre><code>make check        <span class="dim"># verify tools, KVM, OVMF and free space</span>
+make fetch        <span class="dim"># download and verify the Artix base image</span>
+make packages     <span class="dim"># build and sign the overlay</span>
+make offline-repo <span class="dim"># build the no-desktop offline bundle</span>
+make verify-repo  <span class="dim"># verify signatures</span>
+make pkgs         <span class="dim"># list Kawori packages</span></code></pre>
+
+        <h2 id="iso">ISO and VM</h2>
+        <pre><code>./scripts/vm/run-vm.sh              <span class="dim"># newest ISO, UEFI, GUI</span>
+./scripts/vm/run-vm.sh --bios       <span class="dim"># BIOS instead of UEFI</span>
+./scripts/vm/run-vm.sh --disk-only  <span class="dim"># boot the installed disk</span>
+KAWORI_SERIAL=1 sudo ./iso/build-iso.sh
+./scripts/vm/run-vm.sh --serial
+
+./scripts/vm/create-vm.sh --force   <span class="dim"># recreate the test disk</span>
+KAWORI_KEEP_BUILD=1 sudo ./iso/build-iso.sh</code></pre>
+        <p>
+          The QEMU window grabs the keyboard on hover. If a <code>Super</code>
+          shortcut reaches the host, move the pointer into the window or press
+          <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>.
+        </p>
+
+        <h2 id="installer">Installer commands</h2>
+        <pre><code>sudo kawori-install
+kawori-install --dry-run
+sudo kawori-install --yes --profile xfce --disk /dev/vda
+sudo kawori-install --disk /dev/vda --fs btrfs --luks
+sudo kawori-install --layout manual --root-part /dev/vda3 --esp-part /dev/vda1
+
+<span class="dim"># offline ISO: no desktop, no network</span>
+sudo kawori-install --offline --profile none --disk /dev/vda
+
+<span class="dim"># offline ISO with network: any desktop</span>
+sudo kawori-install --online --profile xfce --disk /dev/vda</code></pre>
+
+        <h2 id="system">Installed system</h2>
+        <pre><code>sudo pacman -Syu
+sudo pacman -S neovim
+rei -su
+rei -i neovim
+rei -ai &lt;package&gt;
+
+sudo rc-update add sshd default
+sudo rc-service NetworkManager restart
+rc-status
+
+wpctl status
+pactl info
+bluetoothctl show
+
+echo "$DBUS_SESSION_BUS_ADDRESS"
+dbus-send --session --print-reply --dest=org.freedesktop.DBus \
+  / org.freedesktop.DBus.ListNames >/dev/null &amp;&amp; echo dbus-ok
+
+pacman -Sl extra | head
+pacman -Sl multilib | head
+pacman -Sl kawori | head
+
+tail -f /var/log/rc.log
+dmesg -w</code></pre>
+
+        <h2 id="ssh">SSH into the test VM</h2>
+        <pre><code>ssh -p 2222 user@127.0.0.1</code></pre>
+        <p>Enable sshd in the guest first:</p>
+        <pre><code>sudo rc-update add sshd default
+sudo rc-service sshd start</code></pre>
+
+        <h2 id="repo">Repository</h2>
+        <pre><code>make packages
+make publish
+<span class="dim"># then review and push the website repo separately</span></code></pre>
+        <p>Import the key on an existing system:</p>
+        <pre><code>sudo pacman-key --add /var/db/kawori/repo/kawori.asc
+sudo pacman-key --lsign-key EFFF6BFC0257FE8FC2670FC623D9277E6787F606</code></pre>
+
+        <h2 id="troubleshooting">Quick checks</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Symptom</th><th>Check</th></tr></thead>
+            <tbody>
+              <tr><td><code>Super</code> shortcuts open host apps</td><td>QEMU window not grabbed: <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>.</td></tr>
+              <tr><td>Installer says no network</td><td><code>nmcli device status</code>; <code>ping -c1 artixlinux.org</code>.</td></tr>
+              <tr><td>pacman fails in target</td><td>Mirrorlist copied, <code>/etc/resolv.conf</code> present.</td></tr>
+              <tr><td>GRUB prompt on ISO</td><td>Volume label and <code>label=</code> must both be <code>KAWORI</code>.</td></tr>
+              <tr><td>No serial output</td><td>ISO not built with <code>KAWORI_SERIAL=1</code>.</td></tr>
+              <tr><td>AUR build fails</td><td>Package assumes systemd; try an Artix package instead.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="sources">Source docs</h2>
+        <ul>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/commands.md">docs/commands.md</a></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../install/">Install</a>
+        <a href="../wiki/">Wiki</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../download/">Download</a>
+        <a href="../packages/">Packages</a>
+        <a href="https://github.com/etokiyra/kawori-linux">Source</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
+      <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

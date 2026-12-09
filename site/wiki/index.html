@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wiki — Kawori Linux</title>
-  <meta name="description" content="Kawori Linux documentation: OpenRC, XBPS and rei, services, architecture, building, packaging and testing.">
+  <meta name="description" content="Kawori Linux documentation: architecture, native OpenRC, pacman and rei, desktop profiles, services, package repository, building and testing.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
@@ -34,10 +34,11 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a class="nav-link" href="../index.html">Home</a>
         <a class="nav-link" href="../install/">Install</a>
-        <a class="nav-link" href="index.html" aria-current="page">Wiki</a>
+        <a class="nav-link" href="../wiki/" aria-current="page">Wiki</a>
         <a class="nav-link" href="../faq/">FAQ</a>
         <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
         <a class="nav-link" href="../download/">Download</a>
+        <a class="nav-link" href="../packages/">Packages</a>
       </nav>
 
       <div class="header-actions">
@@ -61,90 +62,74 @@
       <div class="container">
         <p class="eyebrow">Documentation</p>
         <h1>Kawori wiki</h1>
-        <p class="page-lead">
-          Reference material for how Kawori is put together: OpenRC, XBPS and
-          <code>rei</code>, the service layer, the overlay repository and the
-          build and test workflow.
-        </p>
+        <p class="page-lead">Technical documentation for the current Artix-based Kawori tree: install, system, packages and development.</p>
       </div>
     </section>
 
     <div class="container content">
-      <p class="lead">
-        The wiki stays close to the distribution repository. The files under
-        <code>docs/</code> in the Kawori source tree are authoritative; these
-        pages summarise them and link out when the source is the better answer.
-      </p>
 
-      <div class="doc-columns">
-        <section>
-          <h2>Start here</h2>
-          <ul class="link-list">
-            <li>
-              <a href="openrc.html">OpenRC at the core</a>
-              <span>Why Kawori uses OpenRC, how <code>openrc-init</code> becomes PID 1, and how user sessions fit together.</span>
-            </li>
-            <li>
-              <a href="packages.html">XBPS, rei and the overlay</a>
-              <span>Void's binary repositories, the small Kawori overlay, the local signed repo and the <code>rei</code> helper.</span>
-            </li>
-            <li>
-              <a href="services.html">Service layer</a>
-              <span>The OpenRC units Kawori supports, their runlevels and the optional services that stay off by default.</span>
-            </li>
-            <li>
-              <a href="../install/">Installation guide</a>
-              <span>The intended install flow, installer choices and first-boot checks. No public ISO exists yet.</span>
-            </li>
-            <li>
-              <a href="../troubleshooting/">Troubleshooting</a>
-              <span>Boot, graphics, networking, audio, Bluetooth, display-manager and installer diagnostics.</span>
-            </li>
-            <li>
-              <a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/architecture.md">Architecture</a>
-              <span>Goals, non-goals, layers, boot chain, installer design and the current known risks.</span>
-            </li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Development</h2>
-          <ul class="link-list">
-            <li>
-              <a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/build.md">Building Kawori</a>
-              <span>Host prerequisites, pinned upstreams, <code>xbps-src</code>, overlay packages, ISO builds and QEMU testing.</span>
-            </li>
-            <li>
-              <a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/packaging.md">Overlay and kawori-src</a>
-              <span>Importing Void templates, template rules, signing the local repo and deciding when to patch versus rebuild.</span>
-            </li>
-            <li>
-              <a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/testing.md">Test plans</a>
-              <span>Build smoke checks, serial-console boot checks, installer variants and desktop smoke tests.</span>
-            </li>
-            <li>
-              <a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/upstream-assets.md">Pinned upstream assets</a>
-              <span>The upstream sources and checksums used by the build scripts.</span>
-            </li>
-            <li>
-              <a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/roadmap.md">Roadmap</a>
-              <span>The phase-by-phase plan from scaffold and first boot through desktops and a signed release.</span>
-            </li>
-            <li>
-              <a href="https://github.com/etokiyra/kawori-linux/blob/main/CONTRIBUTING.md">Contributor ground rules</a>
-              <span>No systemd, keep the overlay small, preserve licenses and test init and installer changes in QEMU.</span>
-            </li>
-          </ul>
-        </section>
-      </div>
-
-      <div class="note">
-        <p>
-          Need a quick answer instead? The <a href="../faq/">FAQ</a> covers the
-          base system, package management, desktops, licensing and project
-          status. The exact scope of this wiki is still being decided.
+        <p class="lead">
+          The wiki mirrors the current Artix-based tree. The files under
+          <code>docs/</code> in the Kawori repository are authoritative; these
+          pages summarise the implementation and link out when the source is the
+          better answer.
         </p>
-      </div>
+
+        <div class="doc-columns">
+          <section>
+            <h2>Start here</h2>
+            <ul class="link-list">
+              <li><a href="../install/">Installation overview</a><span>ISO variants, live boot, the guided installer and first boot.</span></li>
+              <li><a href="../install/kawori-install.html">The Kawori installer</a><span>Every option, both modes, kernels, layouts and logs.</span></li>
+              <li><a href="../install/partitioning.html">Partitioning guide</a><span>Full GPT layouts, manual partitions, LUKS2 root and filesystem limits.</span></li>
+              <li><a href="architecture.html">Architecture</a><span>The Artix base, the Kawori overlay, the ISO build and the installed system.</span></li>
+              <li><a href="openrc.html">Native OpenRC</a><span>Artix's <code>*-openrc</code> packages, runlevels, D-Bus and user sessions.</span></li>
+              <li><a href="../troubleshooting/">Troubleshooting</a><span>Live boot, installer, pacman, GRUB, OpenRC and desktop issues.</span></li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>System</h2>
+            <ul class="link-list">
+              <li><a href="packages.html">Packages and repositories</a><span>pacman, Artix/Arch repositories, the Kawori overlay and the local snapshot.</span></li>
+              <li><a href="rei.html">rei</a><span>The libalpm package manager, shortcuts, AUR workflow and safety rules.</span></li>
+              <li><a href="desktops.html">Desktops and the rice</a><span>XFCE, Plasma, Cinnamon, MATE, LXQt, the Hanami rice and session wrappers.</span></li>
+              <li><a href="services.html">Services</a><span>Which Artix OpenRC services the installer enables and what is a user session.</span></li>
+              <li><a href="repository.html">Package repository</a><span>The signed remote repo, key import, package versions and signing.</span></li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="doc-columns">
+          <section>
+            <h2>Development</h2>
+            <ul class="link-list">
+              <li><a href="building.html">Building Kawori</a><span>Host requirements, make targets, offline bundles, ISO builds and QEMU.</span></li>
+              <li><a href="testing.html">Testing</a><span>The live-image, installer, first-boot and repository test matrix.</span></li>
+              <li><a href="commands.html">Command reference</a><span>The build, VM, install, pacman, rei and service commands.</span></li>
+              <li><a href="roadmap.html">Roadmap</a><span>Current blockers, release gates and what is explicitly out of scope.</span></li>
+              <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/packaging.md">Packaging</a><span>PKGBUILDs, the overlay rules and repo signing.</span></li>
+              <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/upstream-assets.md">Upstream assets</a><span>The pinned Artix base image, repositories and licenses.</span></li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Support</h2>
+            <ul class="link-list">
+              <li><a href="../faq/">FAQ</a><span>Short, honest answers with the occasional joke.</span></li>
+              <li><a href="../download/">Download status</a><span>Why there is no public ISO yet, and what will be published.</span></li>
+              <li><a href="https://github.com/etokiyra/kawori-linux/issues">Issues</a><span>Report bugs with the ISO name, hash, logs and VM or hardware details.</span></li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="note">
+          <p>
+            The wiki is a curated entry point, not a fork of the source docs. If
+            this page and the code disagree, the code wins. The project is
+            pre-alpha and several implementation details are still moving.
+          </p>
+        </div>
     </div>
   </main>
 
@@ -158,12 +143,13 @@
         <a href="../wiki/">Wiki</a>
         <a href="../faq/">FAQ</a>
         <a href="../download/">Download</a>
+        <a href="../packages/">Packages</a>
         <a href="https://github.com/etokiyra/kawori-linux">Source</a>
       </nav>
     </div>
     <div class="container footer-bottom">
       <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
-      <p>Independent project. Not affiliated with Void Linux.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
       <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
     </div>
   </footer>

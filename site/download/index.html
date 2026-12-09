@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Download — Kawori Linux</title>
-  <meta name="description" content="There is no public Kawori Linux ISO yet. The first image is coming soon, after UEFI/BIOS installs, first boot and release signing are verified.">
+  <meta name="description" content="There is no public Kawori ISO yet. Two development variants exist: an offline main image and an online network image. The signed package repository is public.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171019" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
   <script>
@@ -25,7 +25,6 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-
   <header class="site-header">
     <div class="container header-inner">
       <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
@@ -39,6 +38,7 @@
         <a class="nav-link" href="../faq/">FAQ</a>
         <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
         <a class="nav-link" href="../download/" aria-current="page">Download</a>
+        <a class="nav-link" href="../packages/">Packages</a>
       </nav>
 
       <div class="header-actions">
@@ -60,17 +60,9 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a>
-          <span aria-hidden="true">/</span>
-          <span>Download</span>
-        </nav>
         <p class="eyebrow">Release status</p>
         <h1>Download Kawori</h1>
-        <p class="page-lead">
-          There is no public Kawori ISO yet. The first image is coming soon,
-          after the install and first-boot paths have been verified end to end.
-        </p>
+        <p class="page-lead">There are no public Kawori ISOs yet. Two development variants exist; neither is a release.</p>
       </div>
     </section>
 
@@ -79,119 +71,112 @@
         <p class="toc-title">On this page</p>
         <ul>
           <li><a href="#availability">Availability</a></li>
+          <li><a href="#variants">ISO variants</a></li>
           <li><a href="#gates">Release gates</a></li>
+          <li><a href="#packages">Package repository</a></li>
           <li><a href="#published">What will be published</a></li>
           <li><a href="#development">Development images</a></li>
           <li><a href="#source">Source code</a></li>
         </ul>
       </aside>
+      <article class="prose">
 
-      <div class="prose">
         <h2 id="availability">Availability</h2>
         <div class="callout danger">
-          <span class="callout-title">No download is available</span>
+          <span class="callout-title">No public ISO is available</span>
           <p>
-            Kawori is pre-alpha. There is no public ISO, no release checksum and
-            no public package repository. Any development image is for testing
-            only — do not install Kawori on hardware or disks you care about.
+            Kawori is pre-alpha. There are no public ISOs, release checksums or
+            signatures yet. Development images are for disposable VMs only — do
+            not install Kawori on hardware or disks you care about.
           </p>
         </div>
 
         <p>
-          The project will publish an image only when the installer can complete
-          a full UEFI and BIOS install, the installed system boots to a working
-          display manager, the core services start cleanly, and shutdown and
-          reboot work. Publishing checksums and signatures is part of that gate,
-          not an afterthought.
+          Two development ISO variants exist in the build tree. Neither is a
+          release. The project will publish an image only after the install,
+          first boot, service, desktop and release-signing gates pass.
         </p>
 
-        <p>
-          There is no release date. The roadmap is ordered by verification work,
-          not by a calendar.
-        </p>
-
-        <h2 id="gates">Release gates</h2>
-        <p>Before the first public image, these need to pass:</p>
-        <ul>
-          <li>Full UEFI and BIOS installs in QEMU.</li>
-          <li>First boot to a working display manager.</li>
-          <li>Network, audio, Bluetooth and desktop sessions.</li>
-          <li>Clean shutdown and reboot.</li>
-          <li>Published checksums and signatures.</li>
-        </ul>
-
-        <div class="callout info">
-          <span class="callout-title">Why so strict?</span>
-          <p>
-            An installer that erases disks has to be trustworthy before it is
-            downloadable. Kawori would rather ship late than publish an image
-            that leaves someone with an unbootable machine.
-          </p>
-        </div>
-
-        <h2 id="published">What will be published</h2>
-        <p>
-          When a release exists, this page will list the exact image, version,
-          SHA-256 checksum and signing key. Nothing on this page is a
-          placeholder for a real download link.
-        </p>
-
+        <h2 id="variants">ISO variants</h2>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr>
-                <th scope="col">Item</th>
-                <th scope="col">What it will contain</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Variant</th><th>Contains</th><th>Installer modes</th></tr></thead>
             <tbody>
-              <tr>
-                <td>Image</td>
-                <td>The exact x86_64 ISO filename and size.</td>
-              </tr>
-              <tr>
-                <td>Version</td>
-                <td>The Kawori release name and date.</td>
-              </tr>
-              <tr>
-                <td>SHA-256</td>
-                <td>The checksum to verify after download.</td>
-              </tr>
-              <tr>
-                <td>Signing key</td>
-                <td>The public key and instructions to verify the signature.</td>
-              </tr>
-              <tr>
-                <td>Release notes</td>
-                <td>Known issues, supported hardware notes and changes.</td>
-              </tr>
+              <tr><td><code>kawori-offline-x86_64-*.iso</code></td><td>Kawori repo plus the signed no-desktop package bundle</td><td>Online and offline</td></tr>
+              <tr><td><code>kawori-online-x86_64-*.iso</code></td><td>Kawori repo only; network needed for packages</td><td>Online only</td></tr>
             </tbody>
           </table>
         </div>
+        <p>
+          The offline image is the main variant. Offline mode installs the
+          <code>none</code> profile without a network; choose online mode from
+          the ISO or pass <code>--online</code> to install a desktop. Desktop
+          profiles always need the Artix mirrors.
+        </p>
+
+        <h2 id="gates">Release gates</h2>
+        <ul>
+          <li>Full UEFI and BIOS installs in QEMU, including first boot.</li>
+          <li>ext4, XFS, Btrfs, manual layouts and LUKS2 root validated.</li>
+          <li>Network, audio, Bluetooth and every desktop profile checked.</li>
+          <li>Clean shutdown and reboot.</li>
+          <li>Published SHA-256 checksums, package signatures and release notes.</li>
+        </ul>
+
+        <h2 id="packages">Package repository</h2>
+        <p>
+          Unlike the ISOs, the signed Kawori package repository is already
+          public: <a href="https://kaworilinux.org/repo/">https://kaworilinux.org/repo/</a>.
+          It is a pre-alpha repository for Artix OpenRC systems.
+        </p>
+        <pre><code>[kawori]
+SigLevel = Required DatabaseOptional
+Server = https://kaworilinux.org/repo</code></pre>
+        <p>
+          Import the public key before using it:
+        </p>
+        <pre><code>curl -O https://kaworilinux.org/repo/kawori.asc
+sudo pacman-key --add kawori.asc
+sudo pacman-key --lsign-key EFFF6BFC0257FE8FC2670FC623D9277E6787F606</code></pre>
+        <p>
+          Read the <a href="../wiki/repository.html">repository guide</a> for
+          signing, package versions and caveats. Do not treat this as a stable
+          repository; packages are pre-alpha and may change.
+        </p>
+
+        <h2 id="published">What will be published</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Item</th><th>Contents</th></tr></thead>
+            <tbody>
+              <tr><td>Image</td><td>Exact x86_64 ISO filename and size.</td></tr>
+              <tr><td>Version</td><td>Release name and date.</td></tr>
+              <tr><td>SHA-256</td><td>Checksum to verify the download.</td></tr>
+              <tr><td>Signing key</td><td>Public release key and verification steps.</td></tr>
+              <tr><td>Release notes</td><td>Known issues, supported hardware notes and changes.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>There is no release date. The roadmap is ordered by verification work, not a calendar.</p>
 
         <h2 id="development">Development images</h2>
         <p>
-          Development ISOs are built for testing in disposable virtual
-          machines. They are not public releases, they are not supported, and
-          they can change or break without notice. Do not use them for daily
-          work, dual-boot setups or any disk that holds data you need.
-        </p>
-        <p>
-          Testing reports are still useful. Include the ISO name, SHA-256, QEMU
-          command line or hardware details, and the installer or serial log.
+          Development ISOs are not public releases, are not supported and may
+          change or break without notice. Test them in a disposable VM and include
+          the ISO name, SHA-256, QEMU line and installer or serial log in reports.
         </p>
 
         <h2 id="source">Source code</h2>
         <p>
           The distribution source is public while the image is not. Build
-          scripts, installer code, packaging templates and documentation live in
-          the Kawori repository.
+          scripts, installer code, PKGBUILDs and documentation live in the
+          Kawori repository.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="https://github.com/etokiyra/kawori-linux">Browse the source</a>
+          <a class="btn" href="https://github.com/etokiyra/kawori-linux">Browse the source</a>
           <a class="btn btn-secondary" href="../install/">Read the installation guide</a>
         </div>
-      </div>
+      </article>
     </div>
   </main>
 
@@ -205,12 +190,13 @@
         <a href="../wiki/">Wiki</a>
         <a href="../faq/">FAQ</a>
         <a href="../download/">Download</a>
+        <a href="../packages/">Packages</a>
         <a href="https://github.com/etokiyra/kawori-linux">Source</a>
       </nav>
     </div>
     <div class="container footer-bottom">
       <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
-      <p>Independent project. Not affiliated with Void Linux.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
       <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
     </div>
   </footer>

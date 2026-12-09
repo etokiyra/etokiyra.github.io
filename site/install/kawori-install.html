@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kawori-install — Kawori installer reference</title>
+  <meta name="description" content="Full kawori-install reference: online and offline modes, every CLI option, disk layouts, kernels, packages, logs and what the pre-alpha installer does.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("kawori-theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img class="brand-lockup" src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="index.html" aria-current="page">Install</a>
+        <a class="nav-link" href="../wiki/">Wiki</a>
+        <a class="nav-link" href="../faq/">FAQ</a>
+        <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
+        <a class="nav-link" href="../download/">Download</a>
+        <a class="nav-link" href="../packages/">Packages</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Installer reference</p>
+        <h1>The Kawori installer</h1>
+        <p class="page-lead">kawori-install is a prompt-driven pacman bootstrap for Artix OpenRC. It is not graphical, and it is still pre-alpha.</p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#status">Status</a></li>
+          <li><a href="#modes">Install modes</a></li>
+          <li><a href="#usage">Usage</a></li>
+          <li><a href="#options">Options</a></li>
+          <li><a href="#examples">Examples</a></li>
+          <li><a href="#layouts">Disk layouts</a></li>
+          <li><a href="#kernels">Kernels</a></li>
+          <li><a href="#what">What it does</a></li>
+          <li><a href="#logs">Logs</a></li>
+          <li><a href="#safety">Safety and limits</a></li>
+        </ul>
+      </aside>
+      <article class="prose">
+
+        <div class="callout info">
+          <span class="callout-title">Name</span>
+          <p>
+            The installer command in the current tree is
+            <code>kawori-install</code>. There is no separate
+            <code>kemori-install</code> binary in the repository.
+          </p>
+        </div>
+
+        <h2 id="status">Status</h2>
+        <p>
+          The backend is implemented but still pre-alpha. It supports ext4, XFS
+          and Btrfs, full-disk or manual layouts, and optional LUKS2 root
+          encryption. LVM and RAID are not implemented. The full UEFI/BIOS,
+          storage and desktop matrix is still being validated.
+        </p>
+
+        <h2 id="modes">Install modes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mode</th><th>Available on</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td>Online</td><td>Both ISOs</td><td>Checks <code>artixlinux.org:443</code>; all profiles; packages come from Artix mirrors.</td></tr>
+              <tr><td>Offline</td><td>Offline ISO only</td><td>Installs the <code>none</code> profile from the signed no-desktop bundle; no network required.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The offline ISO defaults to offline mode when the bundle is present. To
+          install a desktop from the offline ISO, choose online mode or pass
+          <code>--online</code>.
+        </p>
+
+        <h2 id="usage">Usage</h2>
+        <pre><code><span class="dim"># normal interactive install</span>
+sudo kawori-install
+
+<span class="dim"># plan only; changes nothing</span>
+kawori-install --dry-run
+
+<span class="dim"># preselect the disk</span>
+sudo kawori-install --disk /dev/vda
+
+<span class="dim"># non-interactive defaults, still prompting for user/password</span>
+sudo kawori-install --yes --profile plasma --disk /dev/vda</code></pre>
+
+        <h2 id="options">Options</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>--profile NAME</code></td><td><code>xfce</code> (default), <code>plasma</code>, <code>cinnamon</code>, <code>mate</code>, <code>lxqt</code>, <code>none</code></td></tr>
+              <tr><td><code>--online</code> / <code>--offline</code></td><td>Online install or no-network no-desktop install</td></tr>
+              <tr><td><code>--disk DEVICE</code></td><td>Target whole disk, e.g. <code>/dev/vda</code> or <code>/dev/nvme0n1</code></td></tr>
+              <tr><td><code>--hostname NAME</code></td><td>Default <code>kawori</code></td></tr>
+              <tr><td><code>--user NAME</code></td><td>Create the first user; prompted otherwise</td></tr>
+              <tr><td><code>--timezone TZ</code></td><td>Default <code>UTC</code>; accepts zoneinfo names</td></tr>
+              <tr><td><code>--locale LOCALE</code></td><td>Default <code>en_US.UTF-8</code></td></tr>
+              <tr><td><code>--keymap KEYMAP</code></td><td>Default <code>us</code></td></tr>
+              <tr><td><code>--kernel CHOICE</code></td><td><code>stable</code> (6.18 LTS), <code>mainline</code> (7.3), <code>zen</code> (7.3)</td></tr>
+              <tr><td><code>--swap-size SIZE</code></td><td>Default <code>4G</code>; <code>G</code> or <code>M</code></td></tr>
+              <tr><td><code>--fs FS</code></td><td><code>ext4</code> (default), <code>xfs</code>, <code>btrfs</code></td></tr>
+              <tr><td><code>--layout MODE</code></td><td><code>full</code> (default) or <code>manual</code></td></tr>
+              <tr><td><code>--luks</code> / <code>--no-luks</code></td><td>Encrypt the root partition with LUKS2</td></tr>
+              <tr><td><code>--root-part DEV</code></td><td>Manual layout: existing root partition</td></tr>
+              <tr><td><code>--esp-part DEV</code></td><td>Manual UEFI layout: existing ESP</td></tr>
+              <tr><td><code>--boot-part DEV</code></td><td>Manual LUKS layout: existing unencrypted <code>/boot</code></td></tr>
+              <tr><td><code>--format-esp</code></td><td>Format the selected ESP; otherwise it is kept</td></tr>
+              <tr><td><code>--multilib</code> / <code>--no-multilib</code></td><td>Keep or disable Artix lib32; enabled by default</td></tr>
+              <tr><td><code>--arch-repos</code> / <code>--no-arch-repos</code></td><td>Enable Arch extra/multilib; enabled by default</td></tr>
+              <tr><td><code>--audio</code> / <code>--no-audio</code></td><td>Enable or disable PipeWire/WirePlumber user sessions</td></tr>
+              <tr><td><code>--bluetooth</code> / <code>--no-bluetooth</code></td><td>Enable or disable the Bluetooth service</td></tr>
+              <tr><td><code>--firmware</code> / <code>--no-firmware</code></td><td>Install <code>linux-firmware</code>; auto-detected (on bare metal, off in VMs)</td></tr>
+              <tr><td><code>--recommended</code> / <code>--no-recommended</code></td><td>Install or skip the recommended CLI toolkit</td></tr>
+              <tr><td><code>--vm-guest</code> / <code>--no-vm-guest</code></td><td>Install spice-vdagent and qemu-guest-agent; auto-detected in VMs</td></tr>
+              <tr><td><code>--yes</code></td><td>Skip interactive defaults and the erase confirmation</td></tr>
+              <tr><td><code>--dry-run</code> / <code>--plan</code></td><td>Print the plan without changing anything</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="examples">Examples</h2>
+        <pre><code><span class="dim"># XFS root, no encryption</span>
+sudo kawori-install --disk /dev/vda --fs xfs
+
+<span class="dim"># LUKS2 root with a separate /boot</span>
+sudo kawori-install --disk /dev/vda --fs btrfs --luks
+
+<span class="dim"># reuse existing partitions</span>
+sudo kawori-install --layout manual \
+  --root-part /dev/vda3 --esp-part /dev/vda1
+
+<span class="dim"># offline ISO, base system, no network</span>
+sudo kawori-install --offline --profile none --disk /dev/vda
+
+<span class="dim"># offline ISO with network: install a desktop</span>
+sudo kawori-install --online --profile xfce --disk /dev/vda</code></pre>
+
+        <h2 id="layouts">Disk layouts</h2>
+        <p>
+          Full-disk installs use GPT. The installer creates these layouts:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Firmware</th><th>LUKS</th><th>Partitions</th></tr></thead>
+            <tbody>
+              <tr><td>UEFI</td><td>No</td><td>512M ESP (FAT32) → <code>/boot/efi</code>; rest → <code>/</code></td></tr>
+              <tr><td>UEFI</td><td>Yes</td><td>512M ESP; 1G ext4 <code>/boot</code>; rest LUKS2 → <code>/</code></td></tr>
+              <tr><td>BIOS</td><td>No</td><td>1M BIOS boot; rest → <code>/</code></td></tr>
+              <tr><td>BIOS</td><td>Yes</td><td>1M BIOS boot; 1G ext4 <code>/boot</code>; rest LUKS2 → <code>/</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Manual layouts use existing partitions. The root and LUKS
+          <code>/boot</code> are formatted; the ESP is kept unless
+          <code>--format-esp</code> is given. See the
+          <a href="partitioning.html">partitioning guide</a>.
+        </p>
+
+        <h2 id="kernels">Kernels</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Choice</th><th>Package</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><code>stable</code></td><td><code>linux-lts</code></td><td>6.18 LTS, default</td></tr>
+              <tr><td><code>mainline</code></td><td><code>linux</code></td><td>7.3, newest features</td></tr>
+              <tr><td><code>zen</code></td><td><code>linux-zen</code></td><td>7.3 with Zen patches</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Initramfs images are generated with <code>mkinitcpio</code>. LUKS
+          installs add the <code>encrypt</code> hook and boot with
+          <code>cryptdevice=UUID=...:kawori-root</code>.
+        </p>
+
+        <h2 id="what">What the installer does</h2>
+        <ol>
+          <li>Checks root, the target disk, host tools, the Kawori repo and the network.</li>
+          <li>Partitions GPT or validates the manual partitions.</li>
+          <li>Formats the root filesystem, creates the swapfile and opens LUKS if requested.</li>
+          <li>Copies the Artix keyring, mirrorlists and the Kawori public key into the target.</li>
+          <li>Writes <code>[kawori]</code> with the local ISO snapshot and the remote repo.</li>
+          <li>Installs <code>base</code>, the OpenRC providers, <code>kawori-base</code>, the kernel and the profile with pacman.</li>
+          <li>Copies the signed Kawori repo into <code>/var/db/kawori/repo</code>; offline mode also copies the offline snapshot.</li>
+          <li>Configures fstab, crypttab, hostname, locale, keymap, timezone and users.</li>
+          <li>Enables OpenRC services and the profile's display manager.</li>
+          <li>Configures <code>mkinitcpio</code>, GRUB and the Kawori splash.</li>
+        </ol>
+
+        <h2 id="logs">Logs</h2>
+        <p>
+          The installer tees its output to <code>/tmp/kawori-install.log</code>
+          and copies it to <code>/var/log/kawori-install.log</code> on the target.
+          Attach it to bug reports along with the ISO name, SHA-256, QEMU line or
+          hardware details and any serial output.
+        </p>
+
+        <h2 id="safety">Safety and limits</h2>
+        <ul>
+          <li>The installer erases a whole disk in full mode after confirmation.</li>
+          <li>Manual mode formats the selected root and <code>/boot</code>; verify the partitions first.</li>
+          <li>LUKS2 root is supported; encrypted <code>/boot</code>, LVM, RAID, TPM and keyfile unlock are not.</li>
+          <li>Secure Boot is not supported.</li>
+          <li>Real UEFI, BIOS, storage and desktop validation is still open work.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../install/">Install</a>
+        <a href="../wiki/">Wiki</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../download/">Download</a>
+        <a href="../packages/">Packages</a>
+        <a href="https://github.com/etokiyra/kawori-linux">Source</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
+      <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

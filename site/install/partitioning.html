@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partitioning and manual layout — Kawori Linux</title>
+  <meta name="description" content="Kawori partitioning guide: full GPT layouts for UEFI and BIOS, ext4/XFS/Btrfs, LUKS2 root and manual partition selection with kawori-install.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("kawori-theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img class="brand-lockup" src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="index.html" aria-current="page">Install</a>
+        <a class="nav-link" href="../wiki/">Wiki</a>
+        <a class="nav-link" href="../faq/">FAQ</a>
+        <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
+        <a class="nav-link" href="../download/">Download</a>
+        <a class="nav-link" href="../packages/">Packages</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Partitioning guide</p>
+        <h1>Partitioning and manual layout</h1>
+        <p class="page-lead">GPT layouts, filesystem choices, LUKS2 root and the manual partition path used by kawori-install.</p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#requirements">What you need</a></li>
+          <li><a href="#full">Full-disk layouts</a></li>
+          <li><a href="#filesystems">Filesystems</a></li>
+          <li><a href="#manual">Manual partitioning</a></li>
+          <li><a href="#luks">LUKS2 root</a></li>
+          <li><a href="#limits">Limits and warnings</a></li>
+          <li><a href="#validation">Validation status</a></li>
+        </ul>
+      </aside>
+      <article class="prose">
+
+        <div class="callout danger">
+          <span class="callout-title">This guide can destroy data</span>
+          <p>
+            The installer erases disks. Read every command and confirm the target
+            device with <code>lsblk</code> before running it. Test the exact layout
+            in a disposable VM first.
+          </p>
+        </div>
+
+        <h2 id="requirements">What you need</h2>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><th scope="row">Firmware</th><td>UEFI or BIOS</td></tr>
+              <tr><th scope="row">Disk</th><td>One disk; 20 GiB recommended, installer warns below 8 GiB</td></tr>
+              <tr><th scope="row">Filesystems</th><td>ext4, XFS or Btrfs root with a swapfile</td></tr>
+              <tr><th scope="row">Encryption</th><td>Optional LUKS2 root, separate unencrypted <code>/boot</code></td></tr>
+              <tr><th scope="row">Layouts</th><td>Full-disk GPT or manual existing partitions</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The installer does not create a separate swap partition. It creates a
+          swapfile named <code>/swapfile</code>, defaulting to 4 GiB.
+        </p>
+
+        <h2 id="full">Full-disk layouts</h2>
+        <p>These are the GPT layouts the installer creates in full mode.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Firmware</th><th>LUKS</th><th>Partition</th><th>Size</th><th>Filesystem</th><th>Mount</th></tr></thead>
+            <tbody>
+              <tr><td>UEFI</td><td>No</td><td>p1</td><td>512 MiB</td><td>FAT32</td><td><code>/boot/efi</code></td></tr>
+              <tr><td>UEFI</td><td>No</td><td>p2</td><td>rest</td><td>ext4/XFS/Btrfs</td><td><code>/</code></td></tr>
+              <tr><td>UEFI</td><td>Yes</td><td>p1/p2/p3</td><td>512M / 1G / rest</td><td>FAT32 / ext4 / LUKS2 → root FS</td><td><code>/boot/efi</code>, <code>/boot</code>, <code>/</code></td></tr>
+              <tr><td>BIOS</td><td>No</td><td>p1/p2</td><td>1M / rest</td><td>BIOS boot / root FS</td><td>—, <code>/</code></td></tr>
+              <tr><td>BIOS</td><td>Yes</td><td>p1/p2/p3</td><td>1M / 1G / rest</td><td>BIOS boot / ext4 / LUKS2 → root FS</td><td>—, <code>/boot</code>, <code>/</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="filesystems">Filesystems</h2>
+        <ul>
+          <li><strong>ext4</strong> is the default and the least surprising choice.</li>
+          <li><strong>XFS</strong> is supported. The installer disables the <code>exchange</code>, <code>parent</code> and <code>metadir</code> features that GRUB cannot read.</li>
+          <li><strong>Btrfs</strong> is supported. The installer uses <code>btrfs filesystem mkswapfile</code> for the swapfile.</li>
+        </ul>
+        <p>
+          All three use the same GPT layout and the same LUKS rules. The
+          filesystem matrix is still pre-alpha; test the exact combination you
+          need.
+        </p>
+
+        <h2 id="manual">Manual partitioning</h2>
+        <p>
+          The installer does not partition in manual mode. Prepare the partitions
+          with <code>parted</code>, <code>sgdisk</code>, <code>gdisk</code> or your
+          preferred tool, then tell the installer which partitions to use.
+        </p>
+        <p>Manual mode formats the selected root and, for LUKS, the selected <code>/boot</code>. The ESP is kept unless <code>--format-esp</code> is given.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Role</th><th>Required when</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Root</td><td>Always</td><td>Formatted with ext4/XFS/Btrfs.</td></tr>
+              <tr><td>ESP</td><td>UEFI</td><td>At least 512 MiB; kept unless <code>--format-esp</code>.</td></tr>
+              <tr><td><code>/boot</code></td><td>LUKS only</td><td>Separate unencrypted ext4 partition, at least 1 GiB.</td></tr>
+              <tr><td>BIOS boot</td><td>BIOS, full layout</td><td>Created by full mode. Manual BIOS is best-effort and must be prepared to boot GRUB.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code><span class="dim"># inspect partitions before touching anything</span>
+lsblk -f
+blkid
+
+<span class="dim"># UEFI manual layout</span>
+sudo kawori-install --layout manual \
+  --root-part /dev/vda2 --esp-part /dev/vda1
+
+<span class="dim"># keep the existing ESP</span>
+sudo kawori-install --layout manual \
+  --root-part /dev/vda2 --esp-part /dev/vda1
+
+<span class="dim"># LUKS manual layout needs an unencrypted /boot</span>
+sudo kawori-install --layout manual --luks \
+  --root-part /dev/vda3 --boot-part /dev/vda2 --esp-part /dev/vda1</code></pre>
+        <p>
+          Manual layout is an advanced path. The installer validates that the
+          partitions are partitions, not whole disks, and that they are not
+          mounted. With <code>--yes</code>, you must pass the required partition
+          arguments explicitly.
+        </p>
+
+        <h2 id="luks">LUKS2 root</h2>
+        <p>
+          <code>--luks</code> encrypts the root partition with LUKS2 and keeps
+          <code>/boot</code> on a separate unencrypted ext4 partition. The
+          installer prompts for the passphrase, writes <code>/etc/crypttab</code>,
+          adds the <code>encrypt</code> mkinitcpio hook and configures
+          <code>cryptdevice=UUID=...:kawori-root</code> on the kernel command line.
+        </p>
+        <p>
+          Not implemented: encrypted <code>/boot</code>, LVM, RAID, TPM unlock and
+          keyfile unlock. There is no recovery key flow yet.
+        </p>
+
+        <h2 id="limits">Limits and warnings</h2>
+        <ul>
+          <li>Single-disk installs only; LVM and RAID are not implemented.</li>
+          <li>No separate swap partition; only <code>/swapfile</code>.</li>
+          <li>No documented dual-boot procedure. The full-disk path erases the disk.</li>
+          <li>Manual layouts still need validation on UEFI and BIOS.</li>
+          <li>LUKS2, XFS, Btrfs, manual layouts and first boot are pre-alpha.</li>
+        </ul>
+
+        <h2 id="validation">Validation status</h2>
+        <p>
+          The full UEFI/BIOS install matrix is not complete. The project still
+          needs QEMU runs for ext4, XFS, Btrfs, LUKS and manual layouts, then
+          first boot, shutdown and reboot. Do not use Kawori on a disk with data
+          you need.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../install/">Install</a>
+        <a href="../wiki/">Wiki</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../download/">Download</a>
+        <a href="../packages/">Packages</a>
+        <a href="https://github.com/etokiyra/kawori-linux">Source</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
+      <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

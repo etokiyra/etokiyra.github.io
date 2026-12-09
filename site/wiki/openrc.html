@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenRC at the core — Kawori wiki</title>
-  <meta name="description" content="How Kawori uses OpenRC: openrc-init as PID 1, dependency-ordered services, runlevels and portable user sessions with kawori-session.">
+  <title>Native OpenRC — Kawori wiki</title>
+  <meta name="description" content="Kawori uses Artix's native OpenRC service packages, with no custom init scripts and no systemd. Runlevels, D-Bus session wrappers and service commands.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171019" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
   <script>
@@ -25,7 +25,6 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-
   <header class="site-header">
     <div class="container header-inner">
       <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
@@ -39,6 +38,7 @@
         <a class="nav-link" href="../faq/">FAQ</a>
         <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
         <a class="nav-link" href="../download/">Download</a>
+        <a class="nav-link" href="../packages/">Packages</a>
       </nav>
 
       <div class="header-actions">
@@ -60,20 +60,9 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a>
-          <span aria-hidden="true">/</span>
-          <a href="index.html">Wiki</a>
-          <span aria-hidden="true">/</span>
-          <span>OpenRC</span>
-        </nav>
         <p class="eyebrow">Init system</p>
-        <h1>OpenRC at the core</h1>
-        <p class="page-lead">
-          Kawori keeps Void's package model but replaces runit with OpenRC.
-          <code>openrc-init</code> is PID 1, services are ordered by dependency,
-          and desktop user services are started without a systemd user manager.
-        </p>
+        <h1>Native OpenRC</h1>
+        <p class="page-lead">Artix's OpenRC packages, not a fork. OpenRC is PID 1, services come from the Artix repository and D-Bus sessions are handled without systemd.</p>
       </div>
     </section>
 
@@ -81,167 +70,135 @@
       <aside class="toc" aria-label="On this page">
         <p class="toc-title">On this page</p>
         <ul>
-          <li><a href="#why">Why OpenRC</a></li>
+          <li><a href="#why">Native OpenRC</a></li>
           <li><a href="#boot">PID 1 and boot</a></li>
-          <li><a href="#runlevels">Runlevels and ordering</a></li>
-          <li><a href="#user-session">User sessions</a></li>
-          <li><a href="#checking">Checking services</a></li>
+          <li><a href="#services">Runlevels and services</a></li>
+          <li><a href="#session">User sessions and D-Bus</a></li>
+          <li><a href="#commands">Commands</a></li>
           <li><a href="#adding">Adding a service</a></li>
           <li><a href="#limits">Limits</a></li>
           <li><a href="#sources">Source docs</a></li>
         </ul>
       </aside>
-
       <article class="prose">
-        <h2 id="why">Why OpenRC</h2>
+
+        <h2 id="why">Native OpenRC</h2>
         <p>
-          Void is a deliberately minimal base, but it's runit-only. Kawori keeps
-          Void's XBPS packages and glibc userland, then uses OpenRC for
-          dependency-ordered services and a more guided first boot. No systemd.
+          Kawori does not fork OpenRC or ship a custom service layer. It consumes
+          Artix's native OpenRC packages: <code>openrc</code> for the init and
+          runlevel skeleton, and the per-daemon packages such as
+          <code>dbus-openrc</code>, <code>elogind-openrc</code>,
+          <code>networkmanager-openrc</code> and <code>lightdm-openrc</code>.
         </p>
         <p>
-          OpenRC is built for Void paths and installed as
-          <code>openrc</code>. The system uses <code>openrc-init</code> as PID 1
-          and <code>openrc-shutdown</code> for shutdown and reboot. There is no
-          runit and no systemd.
+          The Artix base is already systemd-free and OpenRC-first. Kawori's job is
+          the installer, desktop integration and identity, not reinventing the
+          init system.
         </p>
 
         <h2 id="boot">PID 1 and boot</h2>
         <p>
-          The boot chain starts with the firmware and GRUB, loads the kernel and
-          a dracut initramfs, switches root, then hands off to
-          <code>/sbin/init</code>, which points at <code>openrc-init</code>.
+          <code>/sbin/init</code> is OpenRC's init. The live ISO uses Artix's live
+          initramfs, finds the medium by <code>label=KAWORI</code>, mounts the
+          squashfs/erofs rootfs and hands over to OpenRC. Installed systems use
+          <code>mkinitcpio</code>; LUKS adds the <code>encrypt</code> hook.
         </p>
-
-        <pre class="boot-chain"><span class="dim">UEFI / BIOS</span>
+<pre class="boot-chain"><span class="dim">UEFI / BIOS</span>
 └─ GRUB
-   └─ Linux kernel + dracut initramfs
-      └─ switch_root
-         └─ /sbin/init → <span class="accent">openrc-init</span> (PID 1)
-            ├─ rc sysinit
-            ├─ rc boot
-            └─ rc default
-               ├─ udev / udev-trigger
-               ├─ dbus
-               ├─ elogind
-               ├─ NetworkManager
-               ├─ bluetoothd
-               ├─ agetty.tty1..6
-               └─ display-manager</pre>
+   └─ kernel + mkinitcpio / Artix live initramfs
+      └─ <span class="accent">OpenRC</span>
+         ├─ sysinit
+         ├─ boot
+         └─ default
+            ├─ dbus
+            ├─ elogind
+            ├─ NetworkManager
+            ├─ bluetoothd
+            └─ display-manager</pre>
 
+        <h2 id="services">Runlevels and services</h2>
         <p>
-          The model follows Artix Linux's use of <code>openrc-init</code>. OpenRC
-          traditionally runs under SysVinit or busybox init; using its own PID 1
-          avoids an inittab and a second init package.
+          The Artix <code>openrc</code> package ships the complete skeleton:
+          <code>udev</code>, <code>udev-trigger</code>, <code>keymaps</code>,
+          <code>hostname</code>, <code>localmount</code>, <code>fsck</code>,
+          <code>agetty.tty1..6</code> and the runlevel directories. The installer
+          only adds the services Kawori promises:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Service</th><th>Runlevel</th><th>Package</th></tr></thead>
+            <tbody>
+              <tr><td><code>dbus</code></td><td><code>default</code></td><td><code>dbus-openrc</code></td></tr>
+              <tr><td><code>elogind</code></td><td><code>boot</code></td><td><code>elogind-openrc</code></td></tr>
+              <tr><td><code>NetworkManager</code></td><td><code>default</code></td><td><code>networkmanager-openrc</code></td></tr>
+              <tr><td><code>bluetoothd</code></td><td><code>default</code></td><td><code>bluez-openrc</code></td></tr>
+              <tr><td><code>acpid</code>, <code>cronie</code>, <code>chrony</code></td><td><code>default</code></td><td><code>*-openrc</code></td></tr>
+              <tr><td><code>lightdm</code> or <code>sddm</code></td><td><code>default</code></td><td><code>lightdm-openrc</code> / <code>sddm-openrc</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <code>elogind</code> is explicitly pinned to the OpenRC provider in the
+          base transaction. Artix's <code>base</code> only requires the virtual
+          <code>init-logind</code>, so the installer requests
+          <code>elogind-openrc</code> to avoid pacman choosing a dinit/runit
+          provider.
         </p>
 
-        <h2 id="runlevels">Runlevels and ordering</h2>
+        <h2 id="session">User sessions and D-Bus</h2>
         <p>
-          OpenRC ships the basic units Kawori needs: <code>bootmisc</code>,
-          <code>fsck</code>, <code>hostname</code>, <code>localmount</code>,
-          <code>loopback</code>, <code>root</code>, <code>swap</code>,
-          <code>sysctl</code>, <code>hwclock</code>, <code>keymaps</code>,
-          <code>modules</code>, <code>procfs</code>, <code>seedrng</code>,
-          <code>devfs</code>, <code>sysfs</code>, <code>cgroups</code>,
-          <code>dmesg</code> and <code>agetty</code>.
+          OpenRC is a system service manager and has no <code>systemd --user</code>.
+          Full desktops start PipeWire and WirePlumber through
+          <code>/etc/xdg/autostart/kawori-audio.desktop</code>. Manual or
+          window-manager sessions use <code>kawori-session &lt;command&gt;</code>.
         </p>
-        <p>Kawori adds a small set of service units, including:</p>
+        <p>
+          Display managers are pointed at Kawori wrappers that run
+          <code>dbus-run-session</code> when
+          <code>DBUS_SESSION_BUS_ADDRESS</code> is empty:
+        </p>
         <ul>
-          <li><code>udev</code>, <code>udev-trigger</code> and <code>udev-settle</code>, adapted from Artix and Gentoo for Void's eudev paths.</li>
-          <li><code>dbus</code>, which creates <code>/run/dbus</code> and ensures a machine ID.</li>
-          <li><code>elogind</code> as the logind provider for desktops.</li>
-          <li><code>NetworkManager</code>, which provides <code>net</code> and needs <code>dbus</code>.</li>
-          <li><code>bluetoothd</code> for BlueZ.</li>
-          <li><code>lightdm</code>, <code>sddm</code> and <code>greetd</code>, each providing <code>display-manager</code>.</li>
-          <li><code>seatd</code> for seat management under some Wayland compositors.</li>
-          <li><code>acpid</code> and <code>cronie</code> for power events and scheduled jobs.</li>
+          <li>LightDM: <code>session-wrapper=/usr/bin/kawori-lightdm-session</code>;</li>
+          <li>SDDM X11: <code>SessionCommand=/usr/bin/kawori-sddm-x11-session</code>;</li>
+          <li>SDDM Wayland: <code>SessionCommand=/usr/bin/kawori-sddm-wayland-session</code>.</li>
         </ul>
-
-        <p>Important ordering rules:</p>
-        <ul>
-          <li><code>dbus</code> must start before <code>elogind</code>, <code>NetworkManager</code> and <code>bluetoothd</code>.</li>
-          <li><code>elogind</code> provides <code>logind</code>; display managers use it.</li>
-          <li><code>NetworkManager</code> provides <code>net</code>; <code>netmount</code> can depend on it.</li>
-          <li><code>udev</code> belongs in <code>sysinit</code>, before <code>fsck</code> and <code>localmount</code>.</li>
-        </ul>
-
-        <h2 id="user-session">User sessions</h2>
         <p>
-          OpenRC is a system service manager, not a systemd-style user manager.
-          Kawori therefore starts user-session services the portable way.
-          <code>kawori-session &lt;command&gt;</code> ensures a D-Bus session,
-          starts <code>pipewire</code> and <code>wireplumber</code> if needed,
-          then executes the desktop or window-manager command.
+          Check inside a desktop terminal:
         </p>
-        <p>
-          Display-manager session files and <code>~/.xinitrc</code> use
-          <code>kawori-session</code>. XDG autostart entries for PipeWire and
-          WirePlumber are installed for desktops that honour them. This avoids
-          depending on <code>openrc-user</code>, <code>systemd --user</code> or a
-          distro-specific supervisor.
-        </p>
+        <pre><code>echo "$DBUS_SESSION_BUS_ADDRESS"
+dbus-send --session --print-reply --dest=org.freedesktop.DBus \
+  / org.freedesktop.DBus.ListNames >/dev/null &amp;&amp; echo dbus-ok</code></pre>
 
-        <h2 id="checking">Checking services</h2>
-        <p>
-          Use OpenRC's own tools. <code>rc-status</code> shows the current
-          runlevel, <code>rc-service</code> controls a single unit, and
-          <code>rc-update</code> manages runlevel membership.
-        </p>
-
+        <h2 id="commands">Commands</h2>
         <pre><code>rc-status
-rc-status default
-rc-service dbus status
-rc-service elogind status
 rc-service NetworkManager status
-rc-service --list
 rc-update show
-
-<span class="dim"># start and enable an optional service</span>
-sudo rc-service sshd start
-sudo rc-update add sshd default</code></pre>
-
-        <p>
-          If a service fails, check its OpenRC status, the system log
-          (<code>/var/log/rc.log</code> when <code>rc_logger=YES</code>) and
-          <code>dmesg</code>. The <a href="services.html">service layer</a>
-          page lists the supported units and their runlevels.
-        </p>
+sudo rc-service NetworkManager restart
+sudo rc-update add sshd default
+tail -f /var/log/rc.log</code></pre>
 
         <h2 id="adding">Adding a service</h2>
         <p>
-          Void packages may still ship runit service directories under
-          <code>/etc/sv</code>. Kawori does not use them. A service works only
-          when there is an OpenRC unit, and units are not translated
-          mechanically from runit <code>run</code> scripts.
+          Do not write a Kawori init script if an Artix <code>*-openrc</code>
+          package already exists. Install the package, enable the service with
+          <code>rc-update</code> and test start, stop, restart, status and failure
+          cases. The project intentionally keeps service packaging upstream.
         </p>
-        <ol>
-          <li>Check whether Artix, Gentoo or Alpine already has an OpenRC unit.</li>
-          <li>Adapt paths and dependencies to Void and Kawori.</li>
-          <li>Test start, stop, restart, status, boot ordering and failure cases.</li>
-          <li>Add the unit to <code>packages/kawori-services/files/init.d/</code>.</li>
-          <li>Add it to the package template, rebuild, re-sign and update the service table.</li>
-          <li>Do not enable it by default unless it is part of the core system.</li>
-        </ol>
 
         <h2 id="limits">Limits</h2>
         <ul>
-          <li>Only the services needed for a working desktop are ported initially.</li>
-          <li>Void packages can leave unused runit files behind; cleanup is centralised rather than patched per package.</li>
-          <li>OpenRC does not provide a user service manager; desktop sessions use <code>kawori-session</code>.</li>
-          <li>Shutdown and reboot with dracut and UEFI are part of the pre-alpha validation work.</li>
+          <li>No systemd user manager; D-Bus and audio need the wrappers.</li>
+          <li>Arch/AUR packages that hard-require systemd are best-effort.</li>
+          <li>Only services used by the supported desktops and base have been tested.</li>
+          <li>Secure Boot is not supported.</li>
         </ul>
 
         <h2 id="sources">Source docs</h2>
         <ul>
-          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/architecture.md">docs/architecture.md</a> — layers, boot chain and service ordering.</li>
-          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/services.md">docs/services.md</a> — supported OpenRC units and runlevels.</li>
-          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/build.md">docs/build.md</a> — building and testing the image.</li>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/services.md">docs/services.md</a></li>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/architecture.md">docs/architecture.md</a></li>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/desktop.md">docs/desktop.md</a></li>
         </ul>
-
-        <nav class="prev-next" aria-label="Wiki navigation">
-          <a href="index.html">← Wiki home</a>
-          <a class="next" href="packages.html">Packages and rei →</a>
-        </nav>
       </article>
     </div>
   </main>
@@ -256,12 +213,13 @@ sudo rc-update add sshd default</code></pre>
         <a href="../wiki/">Wiki</a>
         <a href="../faq/">FAQ</a>
         <a href="../download/">Download</a>
+        <a href="../packages/">Packages</a>
         <a href="https://github.com/etokiyra/kawori-linux">Source</a>
       </nav>
     </div>
     <div class="container footer-bottom">
       <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
-      <p>Independent project. Not affiliated with Void Linux.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
       <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
     </div>
   </footer>

@@ -6,76 +6,94 @@ archived and removed.
 
 ## Status
 
-- **The static Kawori site now lives in `site/`** and is published by GitHub
-  Pages at `kaworilinux.org`. It uses a flat, block-based layout, the Hanami
-  logo and palette, self-hosted Space Grotesk/Noto Sans fonts, a system-aware
-  light/dark theme, and no analytics or third-party scripts.
-- **No public Kawori ISO has been released.** The site says "coming soon"
-  until the maintainer provides an actual download URL, checksum and signature.
+- **The static Kawori site lives in `site/`** and is published by GitHub Pages
+  at `kaworilinux.org`. It uses a flat, block-based layout, the Hanami logo and
+  palette, self-hosted Space Grotesk/Noto Sans fonts, a system-aware light/dark
+  theme, and no analytics or third-party scripts.
+- **The signed Kawori package repository is public** at
+  <https://kaworilinux.org/repo/>. It is pre-alpha and uses a development
+  signing key.
+- **No public Kawori ISO has been released.** Two development ISO variants
+  exist: an offline main image and an online network image. The site says
+  "coming soon" until the maintainer provides actual download URLs, checksums
+  and signatures.
 - Do not restore the old portfolio, its visual identity or its project data
   unless the maintainer explicitly asks for it.
-- A local archive of the old site was created before this reset at
+- A local archive of the old site was created before the reset at
   `~/Projects/etokiyra.github.io-pre-kawori-2026-12-08.tar.gz` (outside this
   repository). The Git history is also still available.
 
 ## Brand assets
 
-The final Hanami logo is already in the repository:
+The final Hanami logo is in the repository:
 
 ```text
 site/assets/logo/
 site/assets/favicon.svg
+site/assets/wallpapers/
 ```
 
 Use `kawori-lockup.svg` for the header/hero, `kawori-logo.svg` for compact
 marks, and the dark variants when the page background is dark. The palette and
 usage notes are in `site/assets/logo/README.md`.
 
-## What this site should cover
+## What this site covers
 
-1. **Home / Kawori** — what Kawori is, its current status, and clear links to
-   the installation guide and ISO download page.
-2. **Kawori wiki** — long-form documentation and reference material. The exact
-   scope and structure are still to be decided by the maintainer.
-3. **Installation guide** — supported hardware, download verification, USB
-   writing, booting the live image, installer choices and first boot.
-4. **FAQ** — common questions about the base system, package management,
-   desktops, licensing and project status.
-5. **Troubleshooting** — boot failures, graphics, networking, audio, Bluetooth,
-   display-manager and installer problems.
-6. **ISO download** — a clear "coming soon" page until a release exists. When
-   it does, include the version, SHA-256 checksum and signing key.
-7. **Repository** — only if and when a public Kawori package repository is
-   available. Do not advertise one before it exists.
+1. **Home / Kawori** — what Kawori is, its current status, and links to the
+   installation guide, wiki, package repository and ISO status.
+2. **Kawori wiki** — architecture, native OpenRC, pacman and `rei`, desktop
+   profiles and the rice, services, the package repository, building, testing,
+   commands and the roadmap.
+3. **Installation guide** — ISO variants, live boot, `kawori-install`, manual
+   partition layout, storage limits and first boot.
+4. **FAQ** — the Artix base, package management, desktops, storage, licensing
+   and project status.
+5. **Troubleshooting** — live boot, installer, pacman, GRUB, LUKS, OpenRC,
+   D-Bus, audio, Bluetooth and VM problems.
+6. **ISO download** — a clear "coming soon" page until a public release exists.
+   When it does, include the version, SHA-256 checksum and signing key.
+7. **Packages** — the public signed pacman repository, key import and current
+   package versions.
 
 ## Source of truth
 
 - Distribution source: <https://github.com/etokiyra/kawori-linux>
 - Architecture and build docs: `docs/` in the distribution repository
-- Current status: **pre-alpha**. The live ISO boots with OpenRC, but the
-  installed-system flow is still being validated and there is no public release.
+- Current status: **pre-alpha**. The live ISO and installer exist as
+  development builds, but the installed-system flow is still being validated
+  and there is no public release.
 
-Core facts the site may state once confirmed by the maintainer:
+Core facts the site may state:
 
-- Kawori is a glibc, x86_64 GNU/Linux distribution built on Void Linux.
-- It uses XBPS and Void's binary package repositories.
-- It uses OpenRC as PID 1 instead of runit.
-- It uses NetworkManager, PipeWire/WirePlumber, BlueZ, elogind, polkit and udev.
-- It offers preconfigured desktop and window-manager profiles.
-- It is not affiliated with the Void Linux project.
-
-Do not claim support for things that are not implemented and documented:
-encryption, LVM, Btrfs, Secure Boot, musl, aarch64, GNOME, or a stable release.
+- Kawori is a glibc, x86_64 GNU/Linux distribution built on Artix Linux.
+- It uses pacman, Artix's `system`/`world`/`galaxy`/`lib32` repositories and
+  optional Arch `extra`/`multilib` through `artix-archlinux-support`.
+- It uses Artix's native OpenRC packages, with no systemd and no Kawori fork of
+  OpenRC.
+- It offers a prompt-driven `kawori-install` pacman bootstrap, five desktop
+  profiles (XFCE, Plasma, Cinnamon, MATE, LXQt), a no-desktop profile and a
+  Hanami rice.
+- It ships a signed Kawori overlay for branding, session helpers, the rice,
+  desktop metapackages, the installer and `rei`.
+- It is not affiliated with Artix Linux, Arch Linux or Void Linux.
+- `rei` is a libalpm-backed package manager, not a wrapper around pacman.
 
 ## Content rules
 
 - Accuracy over hype. Label the project **pre-alpha** and the ISO **coming
   soon** until the maintainer says otherwise.
-- Never invent download links, checksums, screenshots or release dates.
-- Label experimental desktops (Hyprland and dwl) as experimental.
+- Never invent ISO download links, checksums, signatures or release dates.
+- The public package repository may be linked; it is pre-alpha and signed with
+  a development key. Do not describe it as a stable release repository.
+- LUKS2 root, XFS, Btrfs and manual partition layouts are implemented but still
+  unvalidated. Label them as pre-alpha.
+- Do not claim support for LVM, RAID, encrypted `/boot`, TPM/keyfile unlock,
+  Secure Boot, musl, aarch64, GNOME or a stable release.
+- Window managers (Hyprland, niri, sway, dwm, dwl) are not installer profiles in
+  v1. Do not present them as supported Kawori sessions.
 - Prefer static, fast, accessible pages. No analytics or tracking by default.
-- Keep the Kawori project's licensing intact: distribution code is GPL-2.0 and
-  documentation is CC-BY-SA-4.0 unless stated otherwise.
+- Keep the Kawori project's licensing intact: distribution code is GPL-2.0,
+  documentation is CC-BY-SA-4.0 and branding is CC0-1.0 unless stated otherwise.
 - If a page is unfinished, say so plainly rather than filling it with
   placeholder claims.
 
@@ -86,28 +104,38 @@ The site is a set of static pages under `site/`:
 ```text
 site/
 ├── index.html
-├── install/index.html
+├── install/
+│   ├── index.html
+│   ├── kawori-install.html
+│   └── partitioning.html
 ├── wiki/
 │   ├── index.html
+│   ├── architecture.html
 │   ├── openrc.html
 │   ├── packages.html
-│   └── services.html
+│   ├── rei.html
+│   ├── desktops.html
+│   ├── services.html
+│   ├── repository.html
+│   ├── building.html
+│   ├── testing.html
+│   ├── commands.html
+│   └── roadmap.html
 ├── faq/index.html
 ├── troubleshooting/index.html
 ├── download/index.html
+├── packages/index.html
+├── repo/                 # signed pacman repository, published by make publish
 ├── assets/
 │   ├── css/style.css
 │   ├── js/site.js
 │   ├── fonts/
 │   ├── favicon.svg
-│   └── logo/
+│   ├── logo/
+│   └── wallpapers/
 ├── .nojekyll
 └── 404.html
 ```
-
-If a static-site generator is introduced, keep the publishable output in a
-dedicated directory and do not commit generated build artifacts. The previous
-site used `site/` as the Pages artifact; that convention is optional.
 
 The fonts in `site/assets/fonts/` are Space Grotesk and Noto Sans under the SIL
 Open Font License 1.1; the license texts are included.
@@ -163,10 +191,9 @@ up a 301 redirect at its registrar or DNS provider.
 
 1. When will the first public ISO exist, and what are its URL, checksum and
    signature?
-2. Should the site link to a public package repository once one exists?
 
 ## Trademarks
 
 Linux® is the registered trademark of Linus Torvalds in the U.S. and other
 countries. Kawori is an independent project and is not affiliated with the
-Linux Foundation or the Void Linux project.
+Linux Foundation, Artix Linux, Arch Linux or the Void Linux project.

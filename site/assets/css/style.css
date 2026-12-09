@@ -287,6 +287,7 @@ code {
   border: 1px solid var(--code-border);
   border-radius: 2px;
   font-size: 0.9em;
+  overflow-wrap: anywhere;
   padding: 1px 4px;
 }
 
@@ -1256,6 +1257,7 @@ textarea {
 .table-wrap {
   border-top: 1px solid var(--border);
   margin: 24px 0;
+  max-width: 100%;
   overflow-x: auto;
 }
 
@@ -1280,7 +1282,8 @@ th {
 }
 
 td code {
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .boot-chain {
@@ -1850,5 +1853,36 @@ td code {
 
   .page-layout {
     display: block;
+  }
+}
+
+/* Wallpaper previews --------------------------------------------------- */
+
+.wallpaper-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 24px 0;
+}
+
+.wallpaper-grid figure {
+  margin: 0;
+}
+
+.wallpaper-grid img {
+  border: 1px solid var(--border);
+  display: block;
+  width: 100%;
+}
+
+.wallpaper-grid figcaption {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .wallpaper-grid {
+    grid-template-columns: 1fr;
   }
 }

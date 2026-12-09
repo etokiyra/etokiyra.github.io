@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing — Kawori wiki</title>
+  <meta name="description" content="Kawori test matrix: live image, installer, first boot, ISO variants, package repository and the logs needed in a bug report.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("kawori-theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img class="brand-lockup" src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../install/">Install</a>
+        <a class="nav-link" href="index.html" aria-current="location">Wiki</a>
+        <a class="nav-link" href="../faq/">FAQ</a>
+        <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
+        <a class="nav-link" href="../download/">Download</a>
+        <a class="nav-link" href="../packages/">Packages</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Development</p>
+        <h1>Testing</h1>
+        <p class="page-lead">The target matrix is still open work. Test firmware, filesystems, LUKS, layouts, kernels, desktops and hardware in that order.</p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#matrix">Test matrix</a></li>
+          <li><a href="#live">Live image</a></li>
+          <li><a href="#installer">Installer</a></li>
+          <li><a href="#first-boot">First boot</a></li>
+          <li><a href="#variants">ISO variants</a></li>
+          <li><a href="#repo">Package and repository</a></li>
+          <li><a href="#report">Reporting</a></li>
+          <li><a href="#sources">Source docs</a></li>
+        </ul>
+      </aside>
+      <article class="prose">
+
+        <div class="callout warn">
+          <span class="callout-title">Pre-alpha</span>
+          <p>
+            Test in QEMU first and on disposable hardware only. The matrix below
+            is the target, not a claim of completed validation.
+          </p>
+        </div>
+
+        <h2 id="matrix">Test matrix</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Area</th><th>Cases</th></tr></thead>
+            <tbody>
+              <tr><td>Firmware</td><td>UEFI (OVMF), BIOS (SeaBIOS)</td></tr>
+              <tr><td>Root filesystem</td><td>ext4, XFS, Btrfs</td></tr>
+              <tr><td>Encryption</td><td>Unencrypted; LUKS2 root with separate <code>/boot</code></td></tr>
+              <tr><td>Layout</td><td>Full disk, manual partitions</td></tr>
+              <tr><td>Kernel</td><td><code>linux-lts</code>, <code>linux</code>, <code>linux-zen</code></td></tr>
+              <tr><td>Desktops</td><td>XFCE, Plasma, Cinnamon, MATE, LXQt, no-desktop</td></tr>
+              <tr><td>Display manager</td><td>LightDM, SDDM</td></tr>
+              <tr><td>Hardware</td><td>QEMU, one physical UEFI machine, one physical BIOS machine</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="live">Live image</h2>
+        <ul>
+          <li>GRUB shows the Kawori menu and Hanami background.</li>
+          <li>The Artix initramfs finds <code>label=KAWORI</code> and mounts the live rootfs.</li>
+          <li>OpenRC reaches the <code>default</code> runlevel.</li>
+          <li>Root login works (<code>root</code> / <code>kawori</code>).</li>
+          <li><code>kawori-install</code> starts and the dry-run plan is correct.</li>
+          <li>NetworkManager, <code>nmcli</code>, <code>nmtui</code> and <code>pacman -Sy</code> work.</li>
+          <li>Artix and Kawori repositories are trusted: <code>pacman -Sl kawori</code>.</li>
+        </ul>
+
+        <h2 id="installer">Installer</h2>
+        <ul>
+          <li>Refuses to run without root, without network in online mode, or against the running root disk.</li>
+          <li>Erases only after typed confirmation or <code>--yes</code>.</li>
+          <li>UEFI creates <code>/boot/efi</code> and a GRUB EFI entry; BIOS writes the <code>i386-pc</code> GRUB core.</li>
+          <li>ext4, XFS and Btrfs roots boot.</li>
+          <li>LUKS root prompts for the passphrase at boot.</li>
+          <li>The user is in <code>wheel</code> and <code>sudo</code> works.</li>
+          <li>The target has <code>/var/db/kawori/repo</code> and <code>[kawori]</code> in <code>pacman.conf</code>.</li>
+        </ul>
+
+        <h2 id="first-boot">First boot</h2>
+        <ul>
+          <li>GRUB shows the Kawori distributor name and background.</li>
+          <li>OpenRC starts <code>dbus</code>, <code>elogind</code>, NetworkManager and the display manager.</li>
+          <li>LightDM or SDDM accepts the user and starts the correct session.</li>
+          <li>The Hanami wallpaper and theme apply on first login.</li>
+          <li><code>DBUS_SESSION_BUS_ADDRESS</code> is non-empty and <code>dbus-send --session</code> succeeds.</li>
+          <li>Audio works with <code>wpctl status</code>; Bluetooth works with <code>bluetoothctl</code>.</li>
+          <li>Shutdown and reboot complete cleanly.</li>
+        </ul>
+
+        <h2 id="variants">ISO variants</h2>
+        <ul>
+          <li>The offline ISO boots and exposes both online and offline modes.</li>
+          <li>Offline mode installs <code>none</code> with the network disconnected.</li>
+          <li>The online ISO exposes online mode only.</li>
+          <li>An offline install boots to a working NetworkManager/base system.</li>
+        </ul>
+
+        <h2 id="repo">Package and repository</h2>
+        <ul>
+          <li><code>make packages</code> produces packages and signatures.</li>
+          <li><code>make verify-repo</code> passes.</li>
+          <li><code>make publish</code> updates the website repo.</li>
+          <li>A fresh install can <code>pacman -S</code> from the remote Kawori repo.</li>
+          <li><code>rei -i</code>, <code>rei -su</code>, <code>rei -u</code> and <code>rei -ai</code> behave as documented.</li>
+        </ul>
+
+        <h2 id="report">Reporting</h2>
+        <p>
+          Include the ISO name, its SHA-256, the QEMU command or hardware, the
+          installer log (<code>/var/log/kawori-install.log</code>) and the
+          relevant serial/kernel output.
+        </p>
+
+        <h2 id="sources">Source docs</h2>
+        <ul>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/testing.md">docs/testing.md</a></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../install/">Install</a>
+        <a href="../wiki/">Wiki</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../download/">Download</a>
+        <a href="../packages/">Packages</a>
+        <a href="https://github.com/etokiyra/kawori-linux">Source</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
+      <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

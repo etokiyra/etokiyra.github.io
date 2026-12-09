@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desktops and the Hanami rice — Kawori wiki</title>
+  <meta name="description" content="Kawori desktop profiles: XFCE, Plasma 6, Cinnamon, MATE, LXQt and no desktop; the Hanami rice, wallpapers, D-Bus sessions and audio.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("kawori-theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img class="brand-lockup" src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../install/">Install</a>
+        <a class="nav-link" href="index.html" aria-current="location">Wiki</a>
+        <a class="nav-link" href="../faq/">FAQ</a>
+        <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
+        <a class="nav-link" href="../download/">Download</a>
+        <a class="nav-link" href="../packages/">Packages</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Desktop stack</p>
+        <h1>Desktops and the rice</h1>
+        <p class="page-lead">Five supported desktops, a no-desktop profile, the Hanami rice and the session plumbing that makes them work without systemd.</p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#profiles">Installer profiles</a></li>
+          <li><a href="#wms">Window managers</a></li>
+          <li><a href="#rice">The Hanami rice</a></li>
+          <li><a href="#wallpapers">Wallpapers</a></li>
+          <li><a href="#dbus">Sessions and D-Bus</a></li>
+          <li><a href="#audio">Audio</a></li>
+          <li><a href="#sources">Source docs</a></li>
+        </ul>
+      </aside>
+      <article class="prose">
+
+        <h2 id="profiles">Installer profiles</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Profile</th><th>Desktop</th><th>Session</th><th>Display manager</th></tr></thead>
+            <tbody>
+              <tr><td><code>xfce</code> (default)</td><td>XFCE 4.20</td><td>X11</td><td>LightDM</td></tr>
+              <tr><td><code>plasma</code></td><td>KDE Plasma 6</td><td>Wayland/X11</td><td>SDDM</td></tr>
+              <tr><td><code>cinnamon</code></td><td>Cinnamon</td><td>X11</td><td>LightDM</td></tr>
+              <tr><td><code>mate</code></td><td>MATE</td><td>X11</td><td>LightDM</td></tr>
+              <tr><td><code>lxqt</code></td><td>LXQt + Openbox</td><td>X11</td><td>LightDM</td></tr>
+              <tr><td><code>none</code></td><td>No desktop</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          LightDM profiles write the matching <code>user-session</code> in
+          <code>/etc/lightdm/lightdm.conf.d/10-kawori.conf</code>. Plasma uses
+          SDDM. The <code>none</code> profile installs the base system with no
+          desktop, window manager or display manager.
+        </p>
+
+        <h2 id="wms">Window managers</h2>
+        <p>
+          Window managers are not installer profiles in v1. Artix packages
+          Hyprland, niri, sway, dwm and dwl, and <code>pacman -S</code> installs
+          them, but Kawori does not ship a tested rice, session wrapper or
+          display-manager configuration for them. Keeping them out of the
+          installer keeps the test matrix to five desktops plus the no-desktop
+          profile.
+        </p>
+
+        <h2 id="rice">The Hanami rice</h2>
+        <p>
+          Every desktop profile depends on <code>kawori-desktop-common</code>,
+          which depends on <code>kawori-rice</code>. The rice provides:
+        </p>
+        <ul>
+          <li>Hanami wallpapers in light and dark variants at 1920×1080, 2560×1440 and 3840×2160.</li>
+          <li>Arc-Dark and Papirus-Dark as the default GTK/icon themes.</li>
+          <li>Adwaita and Noto/DejaVu font defaults.</li>
+          <li><code>/etc/skel</code> defaults for GTK 3/4, LXQt, PCManFM-Qt and <code>.Xresources</code>.</li>
+          <li>XFCE and KDE defaults under <code>/etc/xdg</code>.</li>
+          <li><code>/usr/bin/kawori-rice-apply</code>, run once per user from XDG autostart.</li>
+        </ul>
+        <p>
+          <code>kawori-rice-apply</code> detects the desktop and applies the
+          wallpaper and theme. It writes
+          <code>~/.config/kawori/rice-applied</code> so later logins do not
+          overwrite your changes. Delete that marker to re-apply the defaults.
+        </p>
+
+        <h2 id="wallpapers">Wallpapers</h2>
+        <p>
+          Switch the wallpaper variant with:
+        </p>
+        <pre><code>kawori-wallpaper dark
+kawori-wallpaper light</code></pre>
+        <p>
+          The preference is stored in <code>~/.config/kawori/wallpaper</code> and
+          the rice marker is removed so the next login applies it. Full desktops
+          usually apply it immediately; log out and back in if they do not.
+        </p>
+        <div class="wallpaper-grid">
+          <figure>
+            <img loading="lazy" src="../assets/wallpapers/kawori-dark-1920x1080.png" alt="Kawori Hanami dark wallpaper" width="1920" height="1080">
+            <figcaption>Hanami dark, 1920×1080</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="../assets/wallpapers/kawori-light-1920x1080.png" alt="Kawori Hanami light wallpaper" width="1920" height="1080">
+            <figcaption>Hanami light, 1920×1080</figcaption>
+          </figure>
+        </div>
+
+        <h2 id="dbus">Sessions and D-Bus</h2>
+        <p>
+          LightDM and SDDM use Kawori wrappers that run
+          <code>dbus-run-session</code> when
+          <code>DBUS_SESSION_BUS_ADDRESS</code> is empty, then delegate to the
+          normal <code>Xsession</code>/<code>wayland-session</code>. Check inside
+          the desktop:
+        </p>
+        <pre><code>echo "$DBUS_SESSION_BUS_ADDRESS"
+dbus-send --session --print-reply --dest=org.freedesktop.DBus \
+  / org.freedesktop.DBus.ListNames >/dev/null &amp;&amp; echo dbus-ok</code></pre>
+
+        <h2 id="audio">Audio</h2>
+        <p>
+          PipeWire and WirePlumber are user-session services. Full desktops start
+          them from <code>/etc/xdg/autostart/kawori-audio.desktop</code>;
+          <code>kawori-session</code> starts them for manual sessions. Create
+          <code>/etc/kawori/no-audio</code> to disable both paths. The installer
+          creates that marker for <code>--no-audio</code>.
+        </p>
+
+        <h2 id="sources">Source docs</h2>
+        <ul>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/desktop.md">docs/desktop.md</a></li>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/services.md">docs/services.md</a></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../install/">Install</a>
+        <a href="../wiki/">Wiki</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../download/">Download</a>
+        <a href="../packages/">Packages</a>
+        <a href="https://github.com/etokiyra/kawori-linux">Source</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
+      <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

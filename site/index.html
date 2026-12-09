@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kawori Linux — a pre-alpha GNU/Linux distribution</title>
-  <meta name="description" content="Kawori is a pre-alpha x86_64 GNU/Linux distribution with its own OpenRC service layer, guided installer, session handling, branding and desktop profiles. It uses Void as its package base.">
+  <title>Kawori Linux — a simple and practical distribution</title>
+  <meta name="description" content="Kawori is a pre-alpha GNU/Linux distribution built on Artix with native OpenRC, pacman, a guided installer, Hanami desktop rice and a signed package overlay.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
@@ -38,6 +38,7 @@
         <a class="nav-link" href="faq/">FAQ</a>
         <a class="nav-link" href="troubleshooting/">Troubleshooting</a>
         <a class="nav-link" href="download/">Download</a>
+        <a class="nav-link" href="packages/">Packages</a>
       </nav>
 
       <div class="header-actions">
@@ -69,15 +70,15 @@
           <p class="eyebrow">Pre-alpha</p>
           <h1 class="hero-title">A simple and practical distribution</h1>
           <p class="hero-lead">
-            Kawori has its own service layer, guided installer, session
-            handling, branding and desktop profiles. OpenRC is one part, not the
-            whole distro.
+            Kawori is a pre-alpha GNU/Linux distribution built on Artix. It keeps
+            pacman, native OpenRC and the rolling Artix base, then adds a guided
+            installer, the Hanami desktop rice and a small signed overlay.
           </p>
           <div class="hero-actions">
             <a class="button button-solid" href="install/">Installation guide</a>
             <a class="button button-outline" href="download/">Download status</a>
           </div>
-          <p class="hero-note">No public ISO yet. It'll show up here when it's ready.</p>
+          <p class="hero-note">There are no public ISOs yet. The first release is coming soon.</p>
         </div>
       </div>
     </section>
@@ -87,22 +88,24 @@
         <p class="intro-kicker">What it is</p>
         <h2 id="intro-title" class="visually-hidden">What Kawori is</h2>
         <p class="intro-lede">
-          Kawori is a pre-alpha GNU/Linux distribution with its own service layer,
-          installer, sessions, branding and desktop profiles. It starts from a
-          Void package base.
+          Kawori is a pre-alpha GNU/Linux distribution built on Artix's OpenRC
+          base. It doesn't fork Artix: it adds the first-boot experience, a
+          consistent Hanami desktop and a signed package overlay.
         </p>
         <div class="intro-cols">
           <p>
-            It's pre-alpha. The live ISO boots under OpenRC and the core
-            services work, but the installed system is still being tested.
-            There's no public ISO and no release date yet.
-            <a href="download/">Read the download status</a>.
+            It's pre-alpha. The live ISO boots, the installer runs and the
+            <a href="packages/">package repository</a> is signed. UEFI/BIOS
+            installs, first boot, storage matrices and hardware testing are still
+            open. <a href="download/">Read the download status</a>.
           </p>
           <p>
-            The wiki covers <a href="wiki/openrc.html">OpenRC</a>,
-            <a href="wiki/packages.html">the package overlay</a> and
-            <a href="wiki/services.html">the service layer</a>. Source code is
-            on <a href="https://github.com/etokiyra/kawori-linux">GitHub</a>.
+            The wiki covers <a href="wiki/architecture.html">architecture</a>,
+            <a href="wiki/openrc.html">native OpenRC</a>,
+            <a href="wiki/packages.html">pacman and repositories</a>,
+            <a href="wiki/desktops.html">desktop profiles</a> and the
+            <a href="wiki/building.html">build</a>. Source code is on
+            <a href="https://github.com/etokiyra/kawori-linux">GitHub</a>.
           </p>
         </div>
       </div>
@@ -114,38 +117,39 @@
           <p class="eyebrow">Why Kawori</p>
           <h2 id="features-title">What Kawori adds</h2>
           <p class="lead">
-            The init setup, service layer, installer and desktop profiles are
-            all Kawori's. If an unmodified package works, we leave it alone.
+            Artix supplies the package base. Kawori adds the parts Artix leaves
+            to you: a prompt-driven installer, session wrappers, a Hanami rice
+            and a signed overlay.
           </p>
         </div>
 
         <div class="feature-grid">
-          <a class="feature feature-large tile-purple" href="wiki/">
-            <span class="feature-kicker">01 / System</span>
-            <h3>Built as one system.</h3>
+          <a class="feature feature-large tile-purple" href="install/">
+            <span class="feature-kicker">01 / Install</span>
+            <h3>An installer, not a checklist.</h3>
             <p>
-              The pieces are designed to work together: one init setup, one
-              service model, one installer and one place to choose a desktop.
+              Plan a disk, bootstrap the target with pacman, configure OpenRC and
+              install a desktop profile. Dry-run first; it asks before erasing.
             </p>
             <span class="feature-more">Read more &gt;</span>
           </a>
 
           <a class="feature tile-red" href="wiki/openrc.html">
             <span class="feature-kicker">02 / Init</span>
-            <h3>OpenRC at PID 1.</h3>
+            <h3>Native OpenRC.</h3>
             <p>
-              Dependency-ordered services and familiar runlevels. No runit, no
-              systemd, no committee meeting about it.
+              Artix's <code>*-openrc</code> service packages, not a fork and not
+              systemd. Familiar runlevels, fewer moving parts.
             </p>
             <span class="feature-more">Read more &gt;</span>
           </a>
 
-          <a class="feature tile-magenta" href="install/#choices">
+          <a class="feature tile-magenta" href="wiki/desktops.html">
             <span class="feature-kicker">03 / Desktop</span>
-            <h3>Your desktop, your call.</h3>
+            <h3>A desktop that starts ready.</h3>
             <p>
-              XFCE by default. Plasma, Cinnamon, MATE, LXQt, niri and dwm if you
-              must. Hyprland and dwl are experimental.
+              XFCE, Plasma 6, Cinnamon, MATE, LXQt or no desktop. First login
+              applies the Hanami wallpaper and theme.
             </p>
             <span class="feature-more">Read more &gt;</span>
           </a>
@@ -154,7 +158,7 @@
         <a class="prealpha-strip" href="download/">
           <span class="strip-label">04 / Status</span>
           <strong>Pre-alpha, honestly.</strong>
-          <span class="strip-text">No public ISO, no invented checksums, no release date.</span>
+          <span class="strip-text">Two development ISO variants exist. No public image, checksums or release date.</span>
           <span class="strip-arrow">Read the download status &gt;</span>
         </a>
       </div>
@@ -172,30 +176,30 @@
             <p class="status-kicker">Now</p>
             <h3>Pre-alpha, no public ISO</h3>
             <p>
-              The first image is coming soon. We won't link it until the
-              install, first boot, shutdown and release signing all pass.
+              Both ISO variants exist as development builds. We won't link a
+              public image until the install and first-boot matrix passes.
             </p>
             <a href="download/">Download status</a>
           </div>
 
           <div class="status-col status-working">
             <p class="status-kicker">Working</p>
-            <h3>The live image boots</h3>
+            <h3>The Artix base boots</h3>
             <p>
-              OpenRC is PID 1. D-Bus, elogind, NetworkManager, BlueZ, chrony,
-              cronie and udev start in the live environment.
+              The live image remasters Artix's OpenRC base, the Kawori repo is
+              signed, and the installer supports full-disk and manual layouts.
             </p>
-            <a href="wiki/openrc.html">How OpenRC fits</a>
+            <a href="wiki/architecture.html">How it fits together</a>
           </div>
 
           <div class="status-col status-next">
             <p class="status-kicker">Next</p>
-            <h3>The installer needs a real test</h3>
+            <h3>Validate the matrix</h3>
             <p>
-              Full UEFI and BIOS installs, first boot, desktop sessions, real
-              hardware and storage paths are still open work.
+              UEFI/BIOS, ext4/XFS/Btrfs, LUKS, every desktop profile and real
+              hardware still need testing.
             </p>
-            <a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/roadmap.md">Read the roadmap</a>
+            <a href="wiki/testing.html">Read the test plan</a>
           </div>
         </div>
       </div>
@@ -206,15 +210,15 @@
         <div class="roadmap-head">
           <p class="eyebrow">What's next</p>
           <h2 id="roadmap-title">Five things between here and an ISO</h2>
-          <p class="more"><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/roadmap.md">Full roadmap &gt;</a></p>
+          <p class="more"><a href="wiki/roadmap.html">Full roadmap &gt;</a></p>
         </div>
 
         <ol class="roadmap-list">
-          <li><span class="roadmap-num">01</span><span>Validate the installer and first boot on UEFI and BIOS.</span></li>
-          <li><span class="roadmap-num">02</span><span>Check desktop sessions, audio, Bluetooth, networking and shutdown.</span></li>
-          <li><span class="roadmap-num">03</span><span>Validate ext4, XFS, Btrfs, manual partitioning and the experimental LUKS2 path.</span></li>
+          <li><span class="roadmap-num">01</span><span>Validate UEFI and BIOS installs, including first boot and clean shutdown.</span></li>
+          <li><span class="roadmap-num">02</span><span>Test ext4, XFS, Btrfs, manual layouts and LUKS2 root.</span></li>
+          <li><span class="roadmap-num">03</span><span>Check XFCE, Plasma, Cinnamon, MATE, LXQt and the no-desktop profile.</span></li>
           <li><span class="roadmap-num">04</span><span>Move to real hardware: Wi-Fi, Bluetooth, audio and graphics.</span></li>
-          <li><span class="roadmap-num">05</span><span>Publish a signed ISO, checksums, a signing key and a package repository.</span></li>
+          <li><span class="roadmap-num">05</span><span>Publish signed ISOs with checksums, signatures and release notes.</span></li>
         </ol>
 
         <p class="faq-teaser">
@@ -234,12 +238,13 @@
         <a href="wiki/">Wiki</a>
         <a href="faq/">FAQ</a>
         <a href="download/">Download</a>
+        <a href="packages/">Packages</a>
         <a href="https://github.com/etokiyra/kawori-linux">Source</a>
       </nav>
     </div>
     <div class="container footer-bottom">
       <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
-      <p>Independent project. Not affiliated with Void Linux.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
       <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
     </div>
   </footer>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap — Kawori wiki</title>
+  <meta name="description" content="Kawori roadmap and release gates: installer validation, storage matrix, desktop profiles, hardware testing, signed releases and deferred features.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("kawori-theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img class="brand-lockup" src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../install/">Install</a>
+        <a class="nav-link" href="index.html" aria-current="location">Wiki</a>
+        <a class="nav-link" href="../faq/">FAQ</a>
+        <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
+        <a class="nav-link" href="../download/">Download</a>
+        <a class="nav-link" href="../packages/">Packages</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Planning</p>
+        <h1>Roadmap</h1>
+        <p class="page-lead">What stands between the current tree and a public, signed development ISO.</p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#now">Now</a></li>
+          <li><a href="#gates">Release gates</a></li>
+          <li><a href="#next">Next</a></li>
+          <li><a href="#later">Later</a></li>
+          <li><a href="#out">Out of scope for v1</a></li>
+          <li><a href="#sources">Source docs</a></li>
+        </ul>
+      </aside>
+      <article class="prose">
+
+        <div class="callout info">
+          <span class="callout-title">No dates</span>
+          <p>
+            This roadmap is ordered by risk and dependencies, not by a calendar.
+            The project is pre-alpha and the list can change.
+          </p>
+        </div>
+
+        <h2 id="now">Now: make the Artix base installable</h2>
+        <ul>
+          <li>Validate the repacked live rootfs through the full chroot setup.</li>
+          <li>Validate UEFI and BIOS installs in QEMU.</li>
+          <li>Validate ext4, XFS and Btrfs, with and without LUKS2 root.</li>
+          <li>Validate manual partition layouts.</li>
+          <li>Validate the five desktop profiles, the no-desktop profile and their display managers.</li>
+        </ul>
+
+        <h2 id="gates">Release gates</h2>
+        <ul>
+          <li>Full UEFI and BIOS installs, first boot, shutdown and reboot.</li>
+          <li>Network, audio, Bluetooth and desktop sessions.</li>
+          <li>Published SHA-256 checksums and a signed ISO.</li>
+          <li>Real-hardware testing on at least one UEFI and one BIOS machine.</li>
+          <li>A production signing key and a documented verification process.</li>
+        </ul>
+
+        <h2 id="next">Next: first public development ISO</h2>
+        <ul>
+          <li>Publish an ISO on GitHub Releases with checksums and a signature.</li>
+          <li>Test Wi-Fi, Bluetooth, audio, suspend and shutdown on hardware.</li>
+          <li>Add a <code>kawori-install</code> recovery/repair entry point.</li>
+          <li>Keep the offline install path working without Artix mirrors.</li>
+          <li>Decide how long development signing keys remain valid.</li>
+        </ul>
+
+        <h2 id="later">Later</h2>
+        <ul>
+          <li>LVM and RAID layouts.</li>
+          <li>Encrypted <code>/boot</code>, TPM unlock and keyfile unlock.</li>
+          <li>Secure Boot signing and reproducible builds.</li>
+          <li>A graphical front-end over the existing installer backend.</li>
+          <li>Optional window-manager support if a maintainer owns the test matrix.</li>
+        </ul>
+
+        <h2 id="out">Out of scope for v1</h2>
+        <ul>
+          <li>musl, aarch64 or ARM images.</li>
+          <li>systemd compatibility.</li>
+          <li>Forking or rebuilding the Artix package set.</li>
+          <li>A Kawori kernel fork.</li>
+        </ul>
+
+        <h2 id="sources">Source docs</h2>
+        <ul>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/roadmap.md">docs/roadmap.md</a></li>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/CHANGELOG.md">CHANGELOG.md</a></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../install/">Install</a>
+        <a href="../wiki/">Wiki</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../download/">Download</a>
+        <a href="../packages/">Packages</a>
+        <a href="https://github.com/etokiyra/kawori-linux">Source</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
+      <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

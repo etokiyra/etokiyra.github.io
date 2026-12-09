@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FAQ — Kawori Linux</title>
-  <meta name="description" content="Frequently asked questions about Kawori Linux, with accurate answers and questionable tone. Pre-alpha, no public ISO yet.">
+  <meta name="description" content="Frequently asked questions about the Artix-based Kawori Linux: base, OpenRC, pacman and rei, ISOs, desktops, storage, repo, licensing and status.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
@@ -38,6 +38,7 @@
         <a class="nav-link" href="../faq/" aria-current="page">FAQ</a>
         <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
         <a class="nav-link" href="../download/">Download</a>
+        <a class="nav-link" href="../packages/">Packages</a>
       </nav>
 
       <div class="header-actions">
@@ -61,351 +62,306 @@
       <div class="container">
         <p class="eyebrow">Questions and answers</p>
         <h1>Frequently asked questions</h1>
-        <p class="page-lead">
-          Accurate answers, questionable tone. If a joke ever conflicts with the
-          documentation, the documentation wins — but the joke is funnier.
-        </p>
+        <p class="page-lead">Accurate answers, questionable tone. The project moved to Artix; the jokes survived the migration.</p>
       </div>
     </section>
 
-    <div class="container content faq-content">
-      <div class="callout">
-        <span class="callout-title">TL;DR</span>
-        <p>
-          It's real. It's pre-alpha. There's no ISO. Don't install it on
-          anything you love.
+    <div class="container content">
+
+        <div class="callout">
+          <span class="callout-title">TL;DR</span>
+          <p>
+            It's real. It's pre-alpha. It's Artix now, not Void. There's no public
+            ISO. Don't install it on anything you love.
+          </p>
+        </div>
+
+        <p class="faq-intro">
+          The short version is above. The longer version has more caveats, fewer
+          promises and the same amount of OpenRC.
         </p>
-      </div>
 
-      <p class="faq-intro">
-        The short version is above. The longer version has more caveats, fewer
-        promises and the same amount of OpenRC.
-      </p>
+        <h2>The basics</h2>
+        <div class="faq">
+          <details class="faq-item" open>
+            <summary>Is this still Void?</summary>
+            <div class="faq-answer"><p>
+              No. Kawori moved to Artix's OpenRC base. The Void/XBPS/rei-wrapper
+              era is historical and lives in the changelog. Using Void packages
+              on this tree is not supported.
+            </p></div>
+          </details>
 
-      <h2>The basics</h2>
-      <div class="faq">
-        <details class="faq-item" open>
-          <summary>Is this a real distribution?</summary>
-          <div class="faq-answer">
-            <p>
-              Yes. It has a logo, a package manager and a complicated
-              relationship with init systems. What it doesn't have is a public
-              ISO yet.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>Is this a real distribution?</summary>
+            <div class="faq-answer"><p>
+              Yes. It has a logo, a package manager and a signed repository. What
+              it doesn't have is a public ISO yet.
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>Why would you build this?</summary>
-          <div class="faq-answer">
-            <p>
-              Void is a good minimal base, but it's runit-only on purpose. We
-              wanted Void's packages and glibc with OpenRC and a friendlier
-              first boot. Someone said "you can't just replace the init system",
-              so here we are.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>Is Kawori a fork of Artix?</summary>
+            <div class="faq-answer"><p>
+              No. It's a thin overlay on Artix's OpenRC base: installer, session
+              wrappers, branding, the Hanami rice and a small package repo. Kawori
+              is not affiliated with Artix or Arch.
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>Is it a Void fork?</summary>
-          <div class="faq-answer">
-            <p>
-              We prefer "Void with opinions". It's a small overlay on Void's
-              binary repositories, not a full fork. Void hasn't endorsed this,
-              and we haven't asked.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>Why Artix?</summary>
+            <div class="faq-answer"><p>
+              Artix already gives us OpenRC, pacman, a rolling base and
+              <code>*-openrc</code> service packages. Kawori can focus on the
+              first-boot experience and identity instead of maintaining a
+              parallel init system and package layer.
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>What init system does it use?</summary>
-          <div class="faq-answer">
-            <p>
-              OpenRC. <code>openrc-init</code> is PID 1. There's no runit and no
-              systemd. If you find a <code>systemctl</code> command in the docs,
-              it escaped from another website.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>How is this different from plain Artix?</summary>
+            <div class="faq-answer"><p>
+              Five installer desktop profiles plus a no-desktop profile, a guided
+              pacman bootstrap, the Hanami wallpaper/theme rice, D-Bus session
+              wrappers, a consistent ISO and a signed Kawori overlay. Artix does
+              the base better than we would.
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>Is it systemd-free?</summary>
-          <div class="faq-answer">
-            <p>
-              Yes. No units, no sd-bus assumptions, no "it's just a small user
-              session" negotiations. We're not doing that here.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>What init system does it use?</summary>
+            <div class="faq-answer"><p>
+              Native OpenRC. There's no systemd and no Kawori fork of OpenRC. The
+              service scripts come from Artix's <code>*-openrc</code> packages.
+              If you find a <code>systemctl</code> command in the docs, it escaped
+              from another website.
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>Is OpenRC better than systemd?</summary>
-          <div class="faq-answer">
-            <p>
-              For us, yes. OpenRC fits the base, the service scripts and the
-              installer better. You can have your own opinion about init
-              systems — it's your machine. We're not going to show up at your
-              house and change it.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>Is there a download?</summary>
+            <div class="faq-answer"><p>
+              No. There are two development ISO variants—offline (main) and
+              online—but neither is a public release. The
+              <a href="../download/">download page</a> is an honest museum
+              exhibit for now.
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>Is there a download?</summary>
-          <div class="faq-answer">
-            <p>
-              No. The <a href="../download/">download page</a> is currently a
-              very honest museum exhibit. The first public ISO is coming soon,
-              after the installer stops requiring a fire extinguisher.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>Offline or online ISO?</summary>
+            <div class="faq-answer"><p>
+              The offline ISO is the main image. It carries a signed no-desktop
+              package bundle and can install the <code>none</code> profile with
+              no network, or a desktop with a network. The online ISO is smaller
+              and needs Artix mirrors for everything.
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>Why is there no ISO?</summary>
-          <div class="faq-answer">
-            <p>
-              Because an installer that erases disks has to pass tests first.
-              We're not shipping a disk eraser with a logo on it.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>When will it be released?</summary>
+            <div class="faq-answer"><p>
+              When UEFI/BIOS installs, first boot, storage, desktops, hardware,
+              shutdown and release signing pass. We're not inventing a date to
+              make the page look busy.
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>Why not just use Void?</summary>
-          <div class="faq-answer">
-            <p>
-              Because then you wouldn't be running Kawori. Which is fine — Void
-              is good. But if you want Void's packages with OpenRC and a real
-              installer, that's the whole reason this exists.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>Is it ready for daily use?</summary>
+            <div class="faq-answer"><p>
+              No. Use a disposable VM. Do not install it on hardware you care
+              about.
+            </p></div>
+          </details>
+        </div>
 
-        <details class="faq-item">
-          <summary>When will it be released?</summary>
-          <div class="faq-answer">
-            <p>
-              When UEFI and BIOS installs, first boot, desktop sessions,
-              shutdown, reboot and release signing pass. We're not inventing a
-              date to make the page look busy.
-            </p>
-          </div>
-        </details>
+        <h2>Packages</h2>
+        <div class="faq">
+          <details class="faq-item">
+            <summary>What package manager does it use?</summary>
+            <div class="faq-answer"><p>
+              pacman, with the Artix repositories. <code>rei</code> is installed
+              alongside it: a libalpm front end with lowercase shortcuts and an
+              AUR workflow. It is not a wrapper around the pacman binary.
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>Is it ready for daily use?</summary>
-          <div class="faq-answer">
-            <p>
-              Only if your daily use is a disposable VM and your data lives
-              somewhere else. Don't install it on hardware you care about.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>Can I use Arch packages and the AUR?</summary>
+            <div class="faq-answer"><p>
+              Arch's <code>extra</code> and <code>multilib</code> are enabled
+              through <code>artix-archlinux-support</code>. AUR packages work
+              through <code>rei aur install</code>, but they are community code:
+              they may assume systemd, may fail and may take a long time to
+              compile.
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>Can I use it in production?</summary>
-          <div class="faq-answer">
-            <p>
-              No. Please don't. Your production has enough problems.
-            </p>
-          </div>
-        </details>
-      </div>
+          <details class="faq-item">
+            <summary>Is there a package repository?</summary>
+            <div class="faq-answer"><p>
+              Yes. The signed Kawori repo is public at
+              <a href="https://kaworilinux.org/repo/">https://kaworilinux.org/repo/</a>.
+              It is pre-alpha and signed with a development key. The key
+              fingerprint is in the <a href="../packages/">Packages</a> page.
+            </p></div>
+          </details>
 
-      <h2>Using it (eventually)</h2>
-      <div class="faq">
-        <details class="faq-item">
-          <summary>What package manager does it use?</summary>
-          <div class="faq-answer">
-            <p>
-              XBPS, Void's package manager. <code>rei</code> is a friendlier
-              wrapper that prints the command before running it, so you can
-              blame XBPS with precision.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>Why does rei exist if pacman works?</summary>
+            <div class="faq-answer"><p>
+              Better transaction summaries, parallel prefetching, lowercase
+              shortcuts and a safer AUR plan. It shares pacman's database and
+              cache, so you can use either.
+            </p></div>
+          </details>
+        </div>
 
-        <details class="faq-item">
-          <summary>Can I install normal Void packages?</summary>
-          <div class="faq-answer">
-            <p>
-              Yes, with the usual service caveat: a Void package may ship runit
-              service files, and Kawori ignores them. A service only works when
-              there's an OpenRC unit. "Mostly compatible" is doing some cardio
-              here.
-            </p>
-          </div>
-        </details>
+        <h2>Desktops</h2>
+        <div class="faq">
+          <details class="faq-item">
+            <summary>What desktops are available?</summary>
+            <div class="faq-answer"><p>
+              XFCE 4.20 is the default. KDE Plasma 6, Cinnamon, MATE and LXQt are
+              full profiles. <code>none</code> installs a base system with no
+              desktop or display manager.
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>What desktops are available?</summary>
-          <div class="faq-answer">
-            <p>
-              XFCE is the default. Plasma 6, Cinnamon, MATE and LXQt are there
-              for full desktops. niri, dwm, Hyprland and dwl are for people who
-              consider configuring the operating system a hobby. Hyprland and
-              dwl are experimental.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>Does it have Hyprland or niri?</summary>
+            <div class="faq-answer"><p>
+              Not as installer profiles. Artix packages Hyprland, niri, sway, dwm
+              and dwl, and you can install them manually, but Kawori does not
+              promise a tested rice or session for them in v1.
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>Does it support GNOME?</summary>
-          <div class="faq-answer">
-            <p>
+          <details class="faq-item">
+            <summary>Does it support GNOME?</summary>
+            <div class="faq-answer"><p>
               No. GNOME's session assumptions and this base have different
               opinions about who's in charge. We're not mediating that for v1.
-            </p>
-          </div>
-        </details>
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>Does it support encryption, Btrfs or LVM?</summary>
-          <div class="faq-answer">
-            <p>
-              The installer has experimental ext4, XFS, Btrfs and LUKS2 root
-              paths, but they are not validated or supported yet. LVM, RAID,
-              encrypted <code>/boot</code>, TPM/keyfile unlock and Secure Boot
-              are not implemented. If a storage option sounds exciting, wait for
-              the release notes.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>What is the rice?</summary>
+            <div class="faq-answer"><p>
+              Hanami wallpapers in light and dark, Arc-Dark and Papirus-Dark
+              defaults, font settings and a first-login hook that applies them
+              once per user. Delete <code>~/.config/kawori/rice-applied</code> to
+              re-apply.
+            </p></div>
+          </details>
+        </div>
 
-        <details class="faq-item">
-          <summary>Does it support Secure Boot?</summary>
-          <div class="faq-answer">
-            <p>
+        <h2>Storage and hardware</h2>
+        <div class="faq">
+          <details class="faq-item">
+            <summary>Does it support encryption?</summary>
+            <div class="faq-answer"><p>
+              The installer supports LUKS2 root with a separate unencrypted
+              <code>/boot</code>. Encrypted <code>/boot</code>, LVM, RAID, TPM
+              and keyfile unlock are not implemented. Everything here is still
+              pre-alpha.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Btrfs, XFS or ext4?</summary>
+            <div class="faq-answer"><p>
+              The installer supports ext4, XFS and Btrfs roots with a swapfile.
+              ext4 is the default. XFS is formatted with the incompatible features
+              GRUB cannot read disabled. All three still need validation.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does it support Secure Boot?</summary>
+            <div class="faq-answer"><p>
               No. Your firmware may need to lower its standards for an unsigned
               image. We've got other things to finish first.
-            </p>
-          </div>
-        </details>
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>Will it work on my hardware?</summary>
-          <div class="faq-answer">
-            <p>
-              No idea. We haven't tested your exact combination of laptop,
-              firmware, Wi-Fi chip and cursed USB dock. Real-hardware testing is
-              still open; the VM is the only thing we can vouch for right now.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>Will it work on my hardware?</summary>
+            <div class="faq-answer"><p>
+              No idea. It targets x86_64 PCs with UEFI or BIOS, at least 20 GiB of
+              disk and 4 GiB of RAM for the live image. There is no
+              supported-hardware list yet, and real Wi-Fi/Bluetooth/audio/graphics
+              testing is still open.
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>Can I dual boot?</summary>
-          <div class="faq-answer">
-            <p>
-              The installer currently expects a whole disk and will erase it
-              after confirmation. Think of it as mono-boot with commitment
-              issues. Use a disposable VM.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>Can I dual boot?</summary>
+            <div class="faq-answer"><p>
+              There is no documented dual-boot procedure. Full-disk mode erases
+              the disk. Manual layout exists for advanced setups, but bootloader
+              coexistence is not tested. Use a disposable VM.
+            </p></div>
+          </details>
+        </div>
 
-        <details class="faq-item">
-          <summary>Is there a package repository?</summary>
-          <div class="faq-answer">
-            <p>
-              Not a public one. The ISO carries a signed local Kawori repo, and
-              the installer copies it to the target. The package server is a
-              folder. It's very secure because it isn't on the internet.
-            </p>
-          </div>
-        </details>
-      </div>
+        <h2>The project</h2>
+        <div class="faq">
+          <details class="faq-item">
+            <summary>What is the installer called?</summary>
+            <div class="faq-answer"><p>
+              <code>kawori-install</code> in the current tree. There is no
+              <code>kemori-install</code> binary in the repository.
+            </p></div>
+          </details>
 
-      <h2>The project</h2>
-      <div class="faq">
-        <details class="faq-item">
-          <summary>Is Kawori affiliated with Void Linux?</summary>
-          <div class="faq-answer">
-            <p>
-              No. Kawori is an independent project. It uses Void's repositories
-              and tooling, but Void has no say in the installer, the website or
-              the jokes.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>Is Kawori affiliated with Artix, Arch or Void?</summary>
+            <div class="faq-answer"><p>
+              No. Kawori is an independent project. It consumes Artix
+              repositories and is not endorsed by Artix, Arch or Void.
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>What license does it use?</summary>
-          <div class="faq-answer">
-            <p>
+          <details class="faq-item">
+            <summary>What license does it use?</summary>
+            <div class="faq-answer"><p>
               Distribution code and packages are GPL-2.0. Documentation is
               CC-BY-SA-4.0 unless stated otherwise. Branding is CC0-1.0. The
               FAQ's tone isn't licensed for corporate use.
-            </p>
-          </div>
-        </details>
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>What is Hanami?</summary>
-          <div class="faq-answer">
-            <p>
-              The name of the mark and palette: three interlocking Y-shaped arms
-              around an octagonal core, in magenta, purple and red. It's spring
-              cherry-blossom season, not a terminal badge.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>Does it have a mascot?</summary>
+            <div class="faq-answer"><p>
+              Not yet. If you can draw, open an issue with a suggestion. Right now
+              the Hanami mark is a geometric three-armed thing, not a catgirl.
+            </p></div>
+          </details>
 
-        <details class="faq-item">
-          <summary>Does it have a mascot?</summary>
-          <div class="faq-answer">
-            <p>
-              Not yet. If you can draw, open an issue with a suggestion. Right
-              now the Hanami mark is a geometric three-armed thing, not a
-              catgirl.
-            </p>
-          </div>
-        </details>
+          <details class="faq-item">
+            <summary>Why is the FAQ like this?</summary>
+            <div class="faq-answer"><p>
+              Because the release isn't. If we wrote another page of "Kawori aims
+              to empower users through a seamless computing experience", the
+              website would be legally required to put itself in the bin.
+            </p></div>
+          </details>
+        </div>
 
-        <details class="faq-item">
-          <summary>Is the website done?</summary>
-          <div class="faq-answer">
-            <p>
-              The website is the most stable part of the project. That is not a
-              compliment to the installer.
-            </p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>How can I help?</summary>
-          <div class="faq-answer">
-            <p>
-              Test in QEMU, send logs with your bug reports, and keep changes
-              small. "I rewrote the installer over the weekend" isn't a
-              contribution strategy; it's a surprise party for the reviewer.
-            </p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Why is the FAQ like this?</summary>
-          <div class="faq-answer">
-            <p>
-              Because the release isn't. If we wrote another page of "Kawori
-              aims to empower users through a seamless computing experience",
-              the website would be legally required to put itself in the bin.
-            </p>
-          </div>
-        </details>
-      </div>
-
-      <div class="callout faq-fineprint">
-        <span class="callout-title">The fine print</span>
-        <p>
-          These answers reflect the current pre-alpha tree. If the code and the
-          FAQ disagree, the code wins. The FAQ is funnier, though. Start with
-          the <a href="../install/">installation guide</a> or read the
-          <a href="../download/">download status</a>.
-        </p>
-      </div>
+        <div class="callout faq-fineprint">
+          <span class="callout-title">The fine print</span>
+          <p>
+            These answers reflect the current pre-alpha tree. If the code and the
+            FAQ disagree, the code wins. Start with the
+            <a href="../install/">installation guide</a>, read the
+            <a href="../wiki/">wiki</a>, or check the
+            <a href="../download/">download status</a>.
+          </p>
+        </div>
     </div>
   </main>
 
@@ -419,12 +375,13 @@
         <a href="../wiki/">Wiki</a>
         <a href="../faq/">FAQ</a>
         <a href="../download/">Download</a>
+        <a href="../packages/">Packages</a>
         <a href="https://github.com/etokiyra/kawori-linux">Source</a>
       </nav>
     </div>
     <div class="container footer-bottom">
       <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
-      <p>Independent project. Not affiliated with Void Linux.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
       <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
     </div>
   </footer>
