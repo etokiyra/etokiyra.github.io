@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rias — nixpkgs on any distro — Kawori Linux</title>
+  <meta name="description" content="Rias is an imperative package manager for nixpkgs that runs on any Linux distro. Install it on Kawori or any other distribution with one command.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kaworilinux.org/rias/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("kawori-theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img class="brand-lockup" src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../install/">Install</a>
+        <a class="nav-link" href="../wiki/">Wiki</a>
+        <a class="nav-link" href="../faq/">FAQ</a>
+        <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
+        <a class="nav-link" href="../download/">Download</a>
+        <a class="nav-link" href="../packages/" aria-current="page">Packages</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Rias</p>
+        <h1>Nix packages, without the ceremony.</h1>
+        <p class="page-lead">Rias is an imperative package manager for nixpkgs. It gives any Linux distro normal install, remove, upgrade and search commands over Nix-built binaries, with a local index, immutable generations and a normal PATH.</p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#setup">Bootstrap</a></li>
+          <li><a href="#commands">Commands</a></li>
+          <li><a href="#channels">Channels</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#caveats">Caveats</a></li>
+          <li><a href="#more">More</a></li>
+        </ul>
+      </aside>
+      <article class="prose">
+
+        <div class="callout info">
+          <span class="callout-title">Experimental · 0.1.0</span>
+          <p>Rias is not a Kawori-only tool and it is not a NixOS replacement. It is a small front end for nixpkgs on any Linux distro. Use it in a VM until it has more mileage.</p>
+        </div>
+
+        <h2 id="install">Install</h2>
+        <pre><code>curl -fsSL https://kaworilinux.org/rias/install.sh | sh
+rias setup
+rias install hello
+hello</code></pre>
+        <p>
+          The installer downloads a checksum-verified static musl binary and puts
+          <code>rias</code> in <code>/usr/local/bin</code> when it is writable,
+          otherwise in a user directory already on <code>PATH</code>
+          (<code>~/.local/bin</code>). It never uses sudo and never edits your
+          shell profile. The mirror at
+          <a href="https://kiyra.dev/rias/install.sh">kiyra.dev/rias/install.sh</a>
+          is the same script.
+        </p>
+        <p>
+          <code>rias setup</code> installs a verified static Nix if you do not
+          have one, creates <code>/nix</code> with one sudo prompt, initializes a
+          single-user store, writes the cache key configuration, and indexes both
+          channels. There is no daemon, no OpenRC or systemd service, and no root
+          after setup.
+        </p>
+
+        <h2 id="setup">Bootstrap</h2>
+        <pre><code>rias setup
+rias doctor</code></pre>
+        <p>
+          The single-user layout is deliberate on systems without a Nix daemon.
+          <code>/nix</code> is owned by the invoking user; the store, state and
+          indexes live there and under <code>~/.local/share/rias</code>. Use
+          <code>rias doctor</code> to check the store, Nix binary, channels,
+          <code>PATH</code> and index health.
+        </p>
+
+        <h2 id="commands">Commands</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Command</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td><code>rias search &lt;term&gt;</code></td><td>Search the local nixpkgs index.</td></tr>
+              <tr><td><code>rias info &lt;pkg&gt;</code></td><td>Version, license, channel, status and store details.</td></tr>
+              <tr><td><code>rias install &lt;pkg...&gt;</code></td><td>Resolve, evaluate only the targets, fetch the closure, link it.</td></tr>
+              <tr><td><code>rias remove &lt;pkg...&gt;</code></td><td>Remove from the environment; the store path stays until GC.</td></tr>
+              <tr><td><code>rias upgrade</code></td><td>Upgrade explicit packages, one generation per transaction.</td></tr>
+              <tr><td><code>rias history</code> / <code>rollback</code></td><td>Inspect and switch immutable generations.</td></tr>
+              <tr><td><code>rias files</code> / <code>owns</code></td><td>File list of an installed package, or owner of a path.</td></tr>
+              <tr><td><code>rias clean</code> / <code>orphans</code></td><td>Prune old generations and collect dead store paths.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="channels">Channels</h2>
+        <p>
+          <code>nixpkgs-unstable</code> is primary and <code>nixos-26.11</code> is
+          the fallback. Search uses the primary first and retries the fallback
+          when there are no hits. Installs record the source channel and upgrades
+          keep each package on it unless <code>--prefer-unstable</code> is used.
+          <code>python3Packages.*</code> is normalised to the current Python
+          package set.
+        </p>
+
+        <h2 id="how">How it works</h2>
+        <ul>
+          <li>The channel's <code>packages.json.br</code> is streamed into a local SQLite FTS5 index. Search never evaluates all of nixpkgs.</li>
+          <li>Install evaluates only the requested attrs with <code>nix-instantiate</code>, then realises the output paths from <code>cache.nixos.org</code>.</li>
+          <li>Each transaction builds an immutable environment generation and atomically swaps one <code>current</code> symlink. PATH and XDG entries point through it.</li>
+          <li>Every generation writes GC roots, including rollback and removal generations, so <code>clean</code> cannot remove the environment in use.</li>
+        </ul>
+
+        <h2 id="caveats">Caveats</h2>
+        <ul>
+          <li>Experimental 0.1.0. It is not battle-tested; use a VM if you can.</li>
+          <li>Linux x86-64 today; aarch64 is planned.</li>
+          <li>Not a runtime sandbox. Nix packages are hermetic in the filesystem sense but are ordinary processes.</li>
+          <li>Source builds are off by default; a cache miss is a clear error and <code>--build</code> opts in.</li>
+          <li>Single-user mode means one owner of <code>/nix</code>. Shared machines should wait for the daemon/system mode.</li>
+        </ul>
+
+        <h2 id="more">More</h2>
+        <p>
+          Read <a href="../rias/install.sh">install.sh</a>, the
+          <a href="https://github.com/etokiyra/rias#readme">repository README</a>
+          and <a href="https://github.com/etokiyra/rias/blob/main/PLAN.md">PLAN.md</a>.
+          The <a href="../wiki/rei.html">rei</a> page covers Kawori's libalpm
+          package manager; rias is an independent, cross-distro tool for nixpkgs.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../install/">Install</a>
+        <a href="../wiki/">Wiki</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../download/">Download</a>
+        <a href="../packages/">Packages</a>
+        <a href="https://github.com/etokiyra/kawori-linux">Source</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
+      <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>
