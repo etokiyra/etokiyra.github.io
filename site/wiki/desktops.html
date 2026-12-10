@@ -91,6 +91,7 @@
               <tr><td><code>cinnamon</code></td><td>Cinnamon</td><td>X11</td><td>LightDM</td></tr>
               <tr><td><code>mate</code></td><td>MATE</td><td>X11</td><td>LightDM</td></tr>
               <tr><td><code>lxqt</code></td><td>LXQt + Openbox</td><td>X11</td><td>LightDM</td></tr>
+              <tr><td><code>hyprland</code></td><td>Hyprland + Caelestia or end-4</td><td>Wayland</td><td>greetd + tuigreet</td></tr>
               <tr><td><code>none</code></td><td>No desktop</td><td>—</td><td>—</td></tr>
             </tbody>
           </table>
@@ -98,29 +99,34 @@
         <p>
           LightDM profiles write the matching <code>user-session</code> in
           <code>/etc/lightdm/lightdm.conf.d/10-kawori.conf</code>. Plasma uses
-          SDDM. The <code>none</code> profile installs the base system with no
+          SDDM. Hyprland uses greetd with tuigreet and starts
+          <code>start-hyprland</code> through <code>kawori-hyprland-session</code>.
+          The <code>none</code> profile installs the base system with no
           desktop, window manager or display manager.
         </p>
 
         <h2 id="wms">Window managers</h2>
         <p>
-          Window managers are not installer profiles in v1. Artix packages
-          Hyprland, niri, sway, dwm and dwl, and <code>pacman -S</code> installs
-          them, but Kawori does not ship a tested rice, session wrapper or
-          display-manager configuration for them. Keeping them out of the
-          installer keeps the test matrix to five desktops plus the no-desktop
-          profile.
+          Hyprland is an online-only installer profile. It asks for one of two
+          tested Quickshell shells: Caelestia or end-4 (illogical-impulse).
+          Both receive the Hanami wallpaper, colours, icons, cursor and fonts;
+          Caelestia gets a static <code>hanami</code> scheme and end-4 derives
+          its palette from the Hanami wallpaper with <code>matugen</code>.
+          Other window managers (niri, sway, dwm, dwl) are not installer
+          profiles.
         </p>
 
         <h2 id="rice">The Hanami rice</h2>
         <p>
-          Every desktop profile depends on <code>kawori-desktop-common</code>,
-          which depends on <code>kawori-rice</code>. The rice provides:
+          The X11/Plasma profiles depend on <code>kawori-desktop-common</code>,
+          which depends on <code>kawori-rice</code>; Hyprland depends on the rice
+          directly. The rice provides:
         </p>
         <ul>
           <li>Hanami wallpapers in light and dark variants at 1920×1080, 2560×1440 and 3840×2160.</li>
           <li>Arc-Dark and Papirus-Dark as the default GTK/icon themes.</li>
-          <li>Adwaita and Noto/DejaVu font defaults.</li>
+          <li>Inter for UI text, JetBrains Mono for terminals, with Noto/DejaVu fallbacks.</li>
+          <li>Bibata Modern Ice cursors.</li>
           <li><code>/etc/skel</code> defaults for GTK 3/4, LXQt, PCManFM-Qt and <code>.Xresources</code>.</li>
           <li>XFCE and KDE defaults under <code>/etc/xdg</code>.</li>
           <li><code>/usr/bin/kawori-rice-apply</code>, run once per user from XDG autostart.</li>
@@ -156,11 +162,12 @@ kawori-wallpaper light</code></pre>
 
         <h2 id="dbus">Sessions and D-Bus</h2>
         <p>
-          LightDM and SDDM use Kawori wrappers that run
+          LightDM, SDDM and greetd use Kawori wrappers that run
           <code>dbus-run-session</code> when
           <code>DBUS_SESSION_BUS_ADDRESS</code> is empty, then delegate to the
-          normal <code>Xsession</code>/<code>wayland-session</code>. Check inside
-          the desktop:
+          normal session. Hyprland goes through
+          <code>kawori-hyprland-session</code> and <code>kawori-session</code>,
+          which also starts PipeWire. Check inside the desktop:
         </p>
         <pre><code>echo "$DBUS_SESSION_BUS_ADDRESS"
 dbus-send --session --print-reply --dest=org.freedesktop.DBus \

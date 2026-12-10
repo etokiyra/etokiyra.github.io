@@ -188,7 +188,7 @@ nmtui
 nmcli radio wifi on
 nmcli device wifi list
 nmcli device wifi connect "SSID" password "passphrase"
-ping -c1 artixlinux.org</code></pre>
+ping -c1 kaworilinux.org</code></pre>
         <p>
           Ethernet normally comes up by itself. If it does not, check
           <code>nmcli device status</code> and <code>ip link</code>. Fix DNS or
@@ -701,11 +701,11 @@ SessionCommand=/usr/bin/kawori-sddm-wayland-session
 EOF
 rc-update add sddm default</code></pre>
         <p>
-          Window managers are not installer profiles in v1. If you install
-          Hyprland, niri, sway, dwm or dwl yourself, start the session through
+          Hyprland has its own installer profile (<code>--profile hyprland</code>)
+          with Caelestia or end-4. If you install another window manager
+          yourself, start the session through
           <code>kawori-session &lt;command&gt;</code> so D-Bus, PipeWire,
-          pipewire-pulse and WirePlumber come up. There is no tested Kawori rice or display-manager
-          configuration for them.
+          pipewire-pulse and WirePlumber come up.
         </p>
 
         <h2 id="network-bluetooth">NetworkManager and Bluetooth after boot</h2>

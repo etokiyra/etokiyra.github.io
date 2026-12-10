@@ -107,7 +107,7 @@
           <table>
             <thead><tr><th>Mode</th><th>Available on</th><th>What it does</th></tr></thead>
             <tbody>
-              <tr><td>Online</td><td>Both ISOs</td><td>Checks <code>artixlinux.org:443</code>; all profiles; packages come from Artix mirrors.</td></tr>
+              <tr><td>Online</td><td>Both ISOs</td><td>Checks <code>kaworilinux.org:443</code>; all profiles; packages come from Artix mirrors.</td></tr>
               <tr><td>Offline</td><td>Offline ISO only</td><td>Installs the <code>none</code> profile from the signed no-desktop bundle; no network required.</td></tr>
             </tbody>
           </table>
@@ -136,7 +136,8 @@ sudo kawori-install --yes --profile plasma --disk /dev/vda</code></pre>
           <table>
             <thead><tr><th>Option</th><th>Meaning</th></tr></thead>
             <tbody>
-              <tr><td><code>--profile NAME</code></td><td><code>xfce</code> (default), <code>plasma</code>, <code>cinnamon</code>, <code>mate</code>, <code>lxqt</code>, <code>none</code></td></tr>
+              <tr><td><code>--profile NAME</code></td><td><code>xfce</code> (default), <code>plasma</code>, <code>cinnamon</code>, <code>mate</code>, <code>lxqt</code>, <code>hyprland</code>, <code>none</code></td></tr>
+              <tr><td><code>--hypr-shell NAME</code></td><td><code>caelestia</code> (default) or <code>end4</code>; only with <code>--profile hyprland</code></td></tr>
               <tr><td><code>--online</code> / <code>--offline</code></td><td>Online install or no-network no-desktop install</td></tr>
               <tr><td><code>--disk DEVICE</code></td><td>Target whole disk, e.g. <code>/dev/vda</code> or <code>/dev/nvme0n1</code></td></tr>
               <tr><td><code>--hostname NAME</code></td><td>Default <code>kawori</code></td></tr>
@@ -144,7 +145,7 @@ sudo kawori-install --yes --profile plasma --disk /dev/vda</code></pre>
               <tr><td><code>--timezone TZ</code></td><td>Default <code>UTC</code>; accepts zoneinfo names</td></tr>
               <tr><td><code>--locale LOCALE</code></td><td>Default <code>en_US.UTF-8</code></td></tr>
               <tr><td><code>--keymap KEYMAP</code></td><td>Default <code>us</code></td></tr>
-              <tr><td><code>--kernel CHOICE</code></td><td><code>stable</code> (6.18 LTS), <code>mainline</code> (7.3), <code>zen</code> (7.3)</td></tr>
+              <tr><td><code>--kernel NAME</code></td><td><code>linux-lts</code> (default), <code>linux</code>, <code>linux-zen</code></td></tr>
               <tr><td><code>--swap-size SIZE</code></td><td>Default <code>4G</code>; <code>G</code> or <code>M</code></td></tr>
               <tr><td><code>--fs FS</code></td><td><code>ext4</code> (default), <code>xfs</code>, <code>btrfs</code></td></tr>
               <tr><td><code>--layout MODE</code></td><td><code>full</code> (default) or <code>manual</code></td></tr>
@@ -259,11 +260,11 @@ sudo kawori-install --layout manual --root-part /dev/vda2</code></pre>
         <h2 id="kernels">Kernels</h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Choice</th><th>Package</th><th>Notes</th></tr></thead>
+            <thead><tr><th>Choice</th><th>Notes</th></tr></thead>
             <tbody>
-              <tr><td><code>stable</code></td><td><code>linux-lts</code></td><td>6.18 LTS, default</td></tr>
-              <tr><td><code>mainline</code></td><td><code>linux</code></td><td>7.3, newest features</td></tr>
-              <tr><td><code>zen</code></td><td><code>linux-zen</code></td><td>7.3 with Zen patches</td></tr>
+              <tr><td><code>linux-lts</code></td><td>Long-term support; default</td></tr>
+              <tr><td><code>linux</code></td><td>Latest mainline kernel</td></tr>
+              <tr><td><code>linux-zen</code></td><td>Zen-tuned desktop kernel</td></tr>
             </tbody>
           </table>
         </div>
