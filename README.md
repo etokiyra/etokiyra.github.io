@@ -9,7 +9,8 @@ archived and removed.
 - **The static Kawori site lives in `site/`** and is published by GitHub Pages
   at `kaworilinux.org`. It uses a flat, block-based layout, the Hanami logo and
   palette, self-hosted Space Grotesk/Noto Sans fonts, a system-aware light/dark
-  theme, and no analytics or third-party scripts.
+  theme, and no analytics. The donate page loads the Ko-fi widget; nothing else
+  pulls in third-party scripts.
 - **The signed Kawori package repository is public** at
   <https://kaworilinux.org/repo/>. It is pre-alpha and uses a development
   signing key.
@@ -60,8 +61,8 @@ usage notes are in `site/assets/logo/README.md`.
    SHA-256 checksums, plus what a signed release still needs.
 9. **Packages** — the public signed pacman repository, key import and current
    package versions.
-10. **Support Kawori** — optional donations, the Ko-fi plan, and why testing is
-    more useful than money.
+10. **Support Kawori** — optional donations, the Ko-fi button, and why testing
+    is more useful than money.
 11. **Contact** — email, GitHub, bug-report expectations and personal work at
     <https://kiyra.dev>.
 
