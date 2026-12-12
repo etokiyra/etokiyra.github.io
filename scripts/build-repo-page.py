@@ -155,6 +155,7 @@ def render(packages: list[dict[str, object]]) -> str:
         <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
         <a class="nav-link" href="../download/">Download</a>
         <a class="nav-link" href="../packages/" aria-current="page">Packages</a>
+        <a class="nav-link" href="../donate/">Donate</a>
       </nav>
 
       <div class="header-actions">
@@ -263,6 +264,7 @@ sudo pacman -S kawori-rice</code></pre>
         <a href="../faq/">FAQ</a>
         <a href="../download/">Download</a>
         <a href="../packages/">Packages</a>
+        <a href="../contact/">Contact</a>
         <a href="https://github.com/etokiyra/kawori-linux">Source</a>
       </nav>
     </div>

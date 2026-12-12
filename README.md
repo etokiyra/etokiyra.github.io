@@ -60,6 +60,10 @@ usage notes are in `site/assets/logo/README.md`.
    SHA-256 checksums, plus what a signed release still needs.
 9. **Packages** — the public signed pacman repository, key import and current
    package versions.
+10. **Support Kawori** — optional donations, the Ko-fi plan, and why testing is
+    more useful than money.
+11. **Contact** — email, GitHub, bug-report expectations and personal work at
+    <https://kiyra.dev>.
 
 ## Source of truth
 
@@ -96,6 +100,11 @@ Core facts the site may state:
 - Give the FAQ room to have opinions. Sharp is good. Mean, dishonest or
   factually sloppy is not. State what Kawori endorses and rejects; do not make
   readers infer the project's position from hints.
+- Donations are optional and should sound optional. No nag screens, no
+  countdowns, no "supporters only" features. One donate tab and one FAQ mention
+  is enough.
+- Keep `https://kiyra.dev` on the contact page and the maintainer FAQ answer.
+  Do not put it on the homepage or use it as a personal-brand billboard.
 - Accuracy over hype. Label the project **pre-alpha** and the images
   **testing-only** until the maintainer says otherwise. Say it once, where it
   matters, instead of pasting the same warning on every page.
@@ -125,6 +134,10 @@ The site is a set of static pages under `site/`:
 site/
 ├── index.html
 ├── why/
+│   └── index.html
+├── donate/
+│   └── index.html
+├── contact/
 │   └── index.html
 ├── install/
 │   ├── index.html
