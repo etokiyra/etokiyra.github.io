@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FAQ — Kawori Linux, with opinions</title>
-  <meta name="description" content="Straight answers about Kawori Linux: Artix, OpenRC, pacman and rei, testing ISOs, desktops, storage, licensing and why the project is like this.">
+  <meta name="description" content="Straight answers about Kawori Linux: Artix, OpenRC, pacman and rei, testing ISOs, desktops, storage, systemd's age-verification plumbing, licensing and why the project is like this.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
@@ -82,6 +82,39 @@
           promises and the same amount of OpenRC.
         </p>
 
+        <h2>Where Kawori stands</h2>
+        <div class="faq">
+          <details class="faq-item" open>
+            <summary>What we endorse</summary>
+            <div class="faq-answer">
+              <ul>
+                <li>OpenRC, and an init system small enough to read.</li>
+                <li>Artix's rolling base, pacman and the Arch ecosystem where it helps.</li>
+                <li>Local-first defaults: no account, no cloud, no phone home.</li>
+                <li>Plain config files you can edit with any editor.</li>
+                <li>Signed packages and a repository you can mirror.</li>
+                <li>The right to fork when a maintainer stops listening.</li>
+                <li>Desktops that work without systemd, or an honest "no".</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What we do not</summary>
+            <div class="faq-answer">
+              <ul>
+                <li>systemd as PID 1, session manager, journal, network stack and desktop plumbing.</li>
+                <li>Telemetry, ads, account walls and default cloud accounts.</li>
+                <li>Sponsored defaults and "Pro" upsells.</li>
+                <li>Age-verification plumbing in the base system.</li>
+                <li>AI features in the installer, the desktop or the ISO.</li>
+                <li>Opaque packaging and mandatory stores.</li>
+                <li>A desktop that only works if you accept a vendor's account.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
         <h2>The basics</h2>
         <div class="faq">
           <details class="faq-item" open>
@@ -154,11 +187,28 @@
           <details class="faq-item">
             <summary>Why not systemd?</summary>
             <div class="faq-answer"><p>
-              Because we do not want PID 1, the session manager, the logging
-              daemon and half the desktop stack to be one project's opinion.
-              OpenRC is smaller, easier to replace and easier to understand when
-              it breaks. If systemd works for you, use it. We are not going to
-              pretend it does not.
+              Because one project should not be PID 1, the session manager, the
+              journal, the network stack and half the desktop's plumbing, then
+              call the result a standard. OpenRC is smaller, replaceable and
+              readable when it breaks.
+            </p><p>
+              The scope creep now has a date on it. In March 2026, systemd merged
+              a <code>birthDate</code> field into userdb records (PR #40954) to
+              feed age-verification and age-signal portals. The field is optional
+              and administrator-set, and systemd itself verifies nothing; it just
+              adds the plumbing. Artix refused age verification, and we agree
+              with Artix. If systemd works for you, use it.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What about age verification?</summary>
+            <div class="faq-answer"><p>
+              Kawori does not implement age-verification hooks: no installer
+              prompt, no userdb field, no portal plumbing, no gate on the ISO or
+              the desktop. If a jurisdiction requires a distribution to verify
+              age, Kawori is not the distribution for them. Use one that does,
+              and read its privacy policy before you type your birthday into it.
             </p></div>
           </details>
 
@@ -396,16 +446,35 @@
           <details class="faq-item">
             <summary>Will you add AI?</summary>
             <div class="faq-answer"><p>
-              No. Not in the installer, not in the desktop, not in this page. If
-              you want a chatbot, install one. Keep it off the ISO.
+              No. Not in the installer, not in the desktop, not on the ISO, not
+              in this FAQ. No assistant, no "smart" partitioning, no chat pane in
+              the settings app. If you want a model, install one and run it
+              locally; keep it off the image.
             </p></div>
           </details>
 
           <details class="faq-item">
             <summary>Will you sell out?</summary>
             <div class="faq-answer"><p>
-              There is nothing to sell. No telemetry, no ads, no default cloud
-              account. If that changes, fork the repo and be loud about it.
+              No telemetry, no ads, no account wall, no default cloud account, no
+              sponsored defaults, no "Pro" upsell. The packages are signed and the
+              repository is public; there is no business model hiding in the
+              installer. If that ever changes, fork it and be loud. Nothing here
+              is for sale, including your attention.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do you hate other distros?</summary>
+            <div class="faq-answer"><p>
+              No. We care about defaults, not the people running them. Ubuntu
+              ships snap whether you wanted it and a Pro tier that turns
+              features into an upsell. Fedora is a good distribution doing Red
+              Hat's upstream work, which is fine until the upstream becomes the
+              product. Arch is excellent on day thirty and a wiki-driven first
+              week. NixOS asks you to make a lifestyle of it. Use what works; we
+              just do not think "default to the store, the account and the
+              assistant" is a neutral choice.
             </p></div>
           </details>
 

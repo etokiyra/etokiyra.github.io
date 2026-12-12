@@ -74,6 +74,8 @@ Core facts the site may state:
   optional Arch `extra`/`multilib` through `artix-archlinux-support`.
 - It uses Artix's native OpenRC packages, with no systemd and no Kawori fork of
   OpenRC.
+- It does not implement telemetry, account walls, age-verification hooks or AI
+  features in the base system.
 - It offers a prompt-driven `kawori-install` pacman bootstrap, six installer
   profiles (XFCE, Plasma, Cinnamon, MATE, LXQt and Hyprland), a no-desktop
   profile and a Hanami rice.
@@ -90,7 +92,8 @@ Core facts the site may state:
   slogans, stacked triads, "not X but Y" constructions and filler words like
   "honestly", "actually", "simply" and "just".
 - Give the FAQ room to have opinions. Sharp is good. Mean, dishonest or
-  factually sloppy is not.
+  factually sloppy is not. State what Kawori endorses and rejects; do not make
+  readers infer the project's position from hints.
 - Accuracy over hype. Label the project **pre-alpha** and the images
   **testing-only** until the maintainer says otherwise. Say it once, where it
   matters, instead of pasting the same warning on every page.
