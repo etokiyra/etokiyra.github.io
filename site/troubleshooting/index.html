@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Troubleshooting — Kawori Linux</title>
-  <meta name="description" content="Kawori troubleshooting for the Artix-based tree: live ISO, kawori-install, pacman, GRUB, LUKS, OpenRC services, D-Bus, audio, Bluetooth and VMs.">
+  <meta name="description" content="Kawori troubleshooting: live ISO, kawori-install, pacman, GRUB, LUKS, OpenRC services, D-Bus, audio, Bluetooth and VMs. Commands first, explanations second.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
@@ -62,7 +62,7 @@
       <div class="container">
         <p class="eyebrow">Support</p>
         <h1>Troubleshooting</h1>
-        <p class="page-lead">Diagnostics for the pre-alpha Artix/OpenRC tree: live boot, installer, pacman, GRUB, services and desktop sessions.</p>
+        <p class="page-lead">The system is pre-alpha, so "it broke" is a valid bug report. Start with the logs. Change one thing at a time. Do not reinstall in a panic.</p>
       </div>
     </section>
 
@@ -91,7 +91,9 @@
             These steps assume a disposable test system. Collect logs before
             changing the disk. The installer log is
             <code>/var/log/kawori-install.log</code> on the target and
-            <code>/tmp/kawori-install.log</code> in the live environment.
+            <code>/tmp/kawori-install.log</code> in the live environment. If you
+            are about to run a destructive command, stop and read the whole
+            section first.
           </p>
         </div>
 
@@ -104,7 +106,8 @@ cat /var/log/kawori-install.log</code></pre>
         <p>
           For boot problems, use a serial console. Build the ISO with
           <code>KAWORI_SERIAL=1</code> and boot the VM with
-          <code>./scripts/vm/run-vm.sh --serial</code>.
+          <code>./scripts/vm/run-vm.sh --serial</code>. Guessing from a black
+          screen is not debugging.
         </p>
 
         <h2 id="live">Live ISO and boot</h2>

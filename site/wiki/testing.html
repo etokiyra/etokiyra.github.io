@@ -62,7 +62,7 @@
       <div class="container">
         <p class="eyebrow">Development</p>
         <h1>Testing</h1>
-        <p class="page-lead">The target matrix is still open work. Test firmware, filesystems, LUKS, layouts, kernels, desktops and hardware in that order.</p>
+        <p class="page-lead">The matrix is a list of work, not a trophy. Test firmware, filesystems, LUKS, layouts, kernels, desktops and hardware in that order, and write down what happened.</p>
       </div>
     </section>
 
@@ -87,7 +87,8 @@
           <span class="callout-title">Pre-alpha</span>
           <p>
             Test in QEMU first and on disposable hardware only. The matrix below
-            is the target, not a claim of completed validation.
+            is the target, not a claim of completed validation. One Caelestia
+            install in QEMU/UEFI is recorded; everything else is still open.
           </p>
         </div>
 
@@ -101,8 +102,8 @@
               <tr><td>Encryption</td><td>Unencrypted; LUKS2 root with separate <code>/boot</code></td></tr>
               <tr><td>Layout</td><td>Full disk, manual partitions</td></tr>
               <tr><td>Kernel</td><td><code>linux-lts</code>, <code>linux</code>, <code>linux-zen</code></td></tr>
-              <tr><td>Desktops</td><td>XFCE, Plasma, Cinnamon, MATE, LXQt, no-desktop</td></tr>
-              <tr><td>Display manager</td><td>LightDM, SDDM</td></tr>
+              <tr><td>Desktops</td><td>XFCE, Plasma, Cinnamon, MATE, LXQt, Hyprland (Caelestia and end-4), no-desktop</td></tr>
+              <tr><td>Display manager</td><td>LightDM, SDDM, greetd/tuigreet</td></tr>
               <tr><td>Hardware</td><td>QEMU, one physical UEFI machine, one physical BIOS machine</td></tr>
             </tbody>
           </table>

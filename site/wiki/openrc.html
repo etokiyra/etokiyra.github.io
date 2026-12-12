@@ -62,7 +62,7 @@
       <div class="container">
         <p class="eyebrow">Init system</p>
         <h1>Native OpenRC</h1>
-        <p class="page-lead">Artix's OpenRC packages, not a fork. OpenRC is PID 1, services come from the Artix repository and D-Bus sessions are handled without systemd.</p>
+        <p class="page-lead">Artix's OpenRC packages, runlevels and service scripts. No fork, no compatibility layer, no systemd hiding under the floorboards.</p>
       </div>
     </section>
 
@@ -91,9 +91,9 @@
           <code>networkmanager-openrc</code> and <code>lightdm-openrc</code>.
         </p>
         <p>
-          The Artix base is already systemd-free and OpenRC-first. Kawori's job is
-          the installer, desktop integration and identity, not reinventing the
-          init system.
+          Artix is already systemd-free and OpenRC-first. Kawori's job is the
+          installer, desktop integration and identity. Reimplementing the init
+          system would be a second project with a worse bus factor.
         </p>
 
         <h2 id="boot">PID 1 and boot</h2>
@@ -148,9 +148,11 @@
         <h2 id="session">User sessions and D-Bus</h2>
         <p>
           OpenRC is a system service manager and has no <code>systemd --user</code>.
-          Full desktops start PipeWire, pipewire-pulse and WirePlumber through
+          Full desktops start <code>pipewire</code>, <code>pipewire-pulse</code>
+          and WirePlumber through
           <code>/etc/xdg/autostart/kawori-audio.desktop</code>. Manual or
           window-manager sessions use <code>kawori-session &lt;command&gt;</code>.
+          If those processes are missing, the session bypassed both paths.
         </p>
         <p>
           Display managers are pointed at Kawori wrappers that run

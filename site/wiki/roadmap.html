@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Roadmap — Kawori wiki</title>
-  <meta name="description" content="Kawori roadmap and release gates: installer validation, storage matrix, desktop profiles, hardware testing, signed releases and deferred features.">
+  <title>Roadmap — Kawori Linux, in dependency order</title>
+  <meta name="description" content="Kawori roadmap: validation work, release gates, signed release, COSMIC, GNOME, more Hyprland shells and the linux-kawori kernel.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
@@ -62,7 +62,7 @@
       <div class="container">
         <p class="eyebrow">Planning</p>
         <h1>Roadmap</h1>
-        <p class="page-lead">Testing images are public. This is what stands between them and a signed, supported release.</p>
+        <p class="page-lead">Testing images are public. This is what stands between them and a signed, supported release, plus the things we want to build after that.</p>
       </div>
     </section>
 
@@ -83,45 +83,57 @@
         <div class="callout info">
           <span class="callout-title">No dates</span>
           <p>
-            This roadmap is ordered by risk and dependencies, not by a calendar.
-            The project is pre-alpha and the list can change.
+            This roadmap is ordered by dependencies and risk, not by a calendar.
+            The project is pre-alpha, so the list changes when reality disagrees
+            with it. The canonical version lives in
+            <a href="https://github.com/etokiyra/kawori-linux/blob/main/ROADMAP.md">ROADMAP.md</a>.
           </p>
         </div>
 
-        <h2 id="now">Now: make the Artix base installable</h2>
+        <h2 id="now">Now: prove the tree works</h2>
+        <p>
+          The code exists. Most of it has not been run outside one Caelestia VM.
+          This phase is unglamorous and mandatory.
+        </p>
         <ul>
           <li>Validate the repacked live rootfs through the full chroot setup.</li>
-          <li>Validate UEFI and BIOS installs in QEMU.</li>
-          <li>Validate ext4, XFS and Btrfs, with and without LUKS2 root.</li>
+          <li>Validate UEFI and BIOS installs in QEMU, including first boot and shutdown.</li>
+          <li>Boot ext4, XFS and Btrfs, with and without LUKS2 root.</li>
           <li>Validate manual partition layouts.</li>
-          <li>Validate the five desktop profiles, the no-desktop profile and their display managers.</li>
+          <li>Run XFCE, Plasma, Cinnamon, MATE, LXQt, Hyprland and the no-desktop profile once each, and record the result.</li>
+          <li>Build a test harness so the next person does not do this by hand.</li>
         </ul>
 
         <h2 id="gates">Release gates</h2>
         <ul>
           <li>Full UEFI and BIOS installs, first boot, shutdown and reboot.</li>
-          <li>Network, audio, Bluetooth and desktop sessions.</li>
-          <li>Signed images and release notes; SHA-256 checksums are already published.</li>
+          <li>Network, audio, Bluetooth and every desktop session checked.</li>
+          <li>ext4, XFS, Btrfs, manual layouts and LUKS2 root validated.</li>
           <li>Real-hardware testing on at least one UEFI and one BIOS machine.</li>
-          <li>A production signing key and a documented verification process.</li>
+          <li>A production signing key, signed images and release notes.</li>
+          <li>A documented support policy, so "supported" means something.</li>
         </ul>
 
-        <h2 id="next">Next: signed release and validation</h2>
+        <h2 id="next">Next: signed release and recovery</h2>
         <ul>
-          <li>Validate the published testing images across the full matrix.</li>
+          <li>Validate the published testing images across the smoke matrix.</li>
           <li>Sign the images and publish a release key, checksums and release notes.</li>
           <li>Test Wi-Fi, Bluetooth, audio, suspend and shutdown on hardware.</li>
           <li>Add a <code>kawori-install</code> recovery/repair entry point.</li>
-          <li>Decide how long development signing keys remain valid.</li>
+          <li>Keep the previous stable snapshot around for rollback.</li>
         </ul>
 
-        <h2 id="later">Later</h2>
+        <h2 id="later">After 1.0</h2>
+        <p>
+          These are real goals, not vague wishes. They are also not reasons to
+          delay a release that validates what already exists.
+        </p>
         <ul>
-          <li>LVM and RAID layouts.</li>
-          <li>Encrypted <code>/boot</code>, TPM unlock and keyfile unlock.</li>
-          <li>Secure Boot signing and reproducible builds.</li>
-          <li>A graphical front-end over the existing installer backend.</li>
-          <li>Optional window-manager support if a maintainer owns the test matrix.</li>
+          <li><strong>COSMIC:</strong> experimental profile first, supported after two clean cycles.</li>
+          <li><strong>GNOME:</strong> research a patched session for OpenRC, then decide whether the maintenance cost is worth it.</li>
+          <li><strong>More Hyprland shells:</strong> HyDE, ML4W and other maintained setups, after the shell adapter exists.</li>
+          <li><strong><code>linux-kawori</code>:</strong> fork 7.3 LTS, benchmark it against <code>linux-lts</code> and <code>linux-zen</code>, and ship it only when it is actually better.</li>
+          <li>LVM, RAID, encrypted <code>/boot</code>, TPM unlock, Secure Boot and a graphical installer.</li>
         </ul>
 
         <h2 id="out">Out of scope for v1</h2>
@@ -129,13 +141,15 @@
           <li>musl, aarch64 or ARM images.</li>
           <li>systemd compatibility.</li>
           <li>Forking or rebuilding the Artix package set.</li>
-          <li>A Kawori kernel fork.</li>
+          <li>Every window manager as an installer profile. <code>niri</code>, <code>sway</code>, <code>dwm</code> and <code>dwl</code> need an owner and a test plan first.</li>
+          <li>Pretending a booting image is a release.</li>
         </ul>
 
         <h2 id="sources">Source docs</h2>
         <ul>
-          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/docs/roadmap.md">docs/roadmap.md</a></li>
+          <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/ROADMAP.md">ROADMAP.md</a> — the canonical plan</li>
           <li><a href="https://github.com/etokiyra/kawori-linux/blob/main/CHANGELOG.md">CHANGELOG.md</a></li>
+          <li><a href="https://github.com/etokiyra/kawori-linux/tree/main/docs">docs/</a></li>
         </ul>
       </article>
     </div>

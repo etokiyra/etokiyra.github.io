@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Download — Kawori Linux</title>
-  <meta name="description" content="Pre-alpha Kawori testing ISOs: offline and online images, sizes, build dates, SHA-256 checksums and the signed package repository. No stable release yet.">
+  <title>Download Kawori — testing images, no release yet</title>
+  <meta name="description" content="Download the current Kawori Linux testing images: offline and online x86_64 ISOs with SHA-256 checksums. Pre-alpha, unsigned, and not a supported release.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
@@ -62,7 +62,7 @@
       <div class="container">
         <p class="eyebrow">Testing builds</p>
         <h1>Download Kawori</h1>
-        <p class="page-lead">Testing-only Kawori images are available now. They are pre-alpha development builds, not a release, and they are not signed yet.</p>
+        <p class="page-lead">Two pre-alpha ISOs. They boot. Installing them is still test territory, and nothing here is signed or supported. Read the whole page before you write one to a disk.</p>
       </div>
     </section>
 
@@ -85,9 +85,9 @@
         <div class="callout warn">
           <span class="callout-title">Testing images, not a release</span>
           <p>
-            The offline and online images below are pre-alpha development builds.
-            Install them only in a disposable VM or on a disk you can erase.
-            Expect breakage, and re-download a newer build when one appears.
+            These are development builds. Use a disposable VM or a disk you can
+            erase. Expect breakage, and download a newer build when one appears.
+            The SHA-256 is the only integrity check for now.
           </p>
         </div>
 
@@ -103,7 +103,7 @@
         <p>
           Checksums: <a href="https://dl.kaworilinux.org/SHA256SUMS">SHA256SUMS</a>.
           The images are not GPG-signed yet, so the SHA-256 is the only integrity
-          check. Verify it before booting.
+          check. Verify it before booting. Yes, that is weaker than a signature.
         </p>
 
         <div class="table-wrap">
@@ -133,7 +133,8 @@ sha256sum -c SHA256SUMS --ignore-missing</code></pre>
         <p>
           Both variants are test builds dated 2026-12-09. The install,
           first-boot, service, desktop and release-signing gates are still being
-          worked through; a booting image is not a release.
+          worked through. A booting image is not a release; it is a booting
+          image.
         </p>
 
         <h2 id="variants">ISO variants</h2>
@@ -162,15 +163,17 @@ sha256sum -c SHA256SUMS --ignore-missing</code></pre>
           <li>GPG-signed images, release notes and a documented support statement.</li>
         </ul>
         <p>
-          SHA-256 checksums are already published for the test images. Signatures
-          and release notes are not.
+          SHA-256 checksums are published. Signatures and release notes are not.
+          That is the difference between a test build and something we would ask
+          you to trust.
         </p>
 
         <h2 id="packages">Package repository</h2>
         <p>
           The signed Kawori package repository is public as well:
           <a href="https://kaworilinux.org/repo/">https://kaworilinux.org/repo/</a>.
-          It is a pre-alpha repository for Artix OpenRC systems.
+          It is a pre-alpha repository for Artix OpenRC systems, signed with a
+          development key. Useful for testing; not a production trust anchor.
         </p>
         <pre><code>[kawori]
 SigLevel = Required DatabaseOptional
@@ -196,7 +199,7 @@ sudo pacman-key --lsign-key EFFF6BFC0257FE8FC2670FC623D9277E6787F606</code></pre
         </ul>
         <p>
           There is no release date. A signed release needs the validation matrix
-          to pass first; the roadmap is ordered by verification work, not a
+          to pass first. The roadmap is ordered by verification work, not a
           calendar.
         </p>
 
@@ -211,9 +214,9 @@ sudo pacman-key --lsign-key EFFF6BFC0257FE8FC2670FC623D9277E6787F606</code></pre
 
         <h2 id="source">Source code</h2>
         <p>
-          The distribution source and the test images are public. Build scripts,
-          installer code, PKGBUILDs and documentation live in the Kawori
-          repository.
+          The distribution source is public. Build scripts, installer code,
+          PKGBUILDs and documentation live in the Kawori repository. If you find
+          a bug, the issue tracker is the place to put it, along with the log.
         </p>
         <div class="btn-row">
           <a class="btn" href="https://github.com/etokiyra/kawori-linux">Browse the source</a>

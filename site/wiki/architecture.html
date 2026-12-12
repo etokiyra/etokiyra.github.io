@@ -62,7 +62,7 @@
       <div class="container">
         <p class="eyebrow">System design</p>
         <h1>Architecture</h1>
-        <p class="page-lead">How the current Kawori tree is assembled: Artix base, native OpenRC, a thin overlay and a remastered live ISO.</p>
+        <p class="page-lead">How the current tree is assembled: Artix underneath, native OpenRC, a thin Kawori overlay, and a live ISO built by remastering Artix's image instead of pretending we maintain a distro from scratch.</p>
       </div>
     </section>
 
@@ -85,19 +85,25 @@
         <h2 id="goals">Goals and non-goals</h2>
         <p>
           Kawori is a glibc, x86_64, Artix-based distribution. It runs Artix's
-          native OpenRC, uses pacman and the Artix repositories, and adds a
-          prompt-driven installer, desktop profiles, a Hanami rice and a small
-          signed overlay. It does not fork Artix or rebuild its package set.
+          native OpenRC, uses pacman and the Artix repositories, and adds an
+          installer, desktop profiles, the Hanami rice and a small signed
+          overlay. It does not fork Artix or rebuild its package set. That is
+          the entire trick: let Artix maintain the base, and spend Kawori's time
+          on the parts Artix leaves to the user.
         </p>
         <p>v1 explicitly does not target:</p>
         <ul>
           <li>musl, aarch64, i686 or ARM images;</li>
           <li>systemd compatibility;</li>
           <li>a full source rebuild of Artix's packages;</li>
-          <li>GNOME as a supported desktop;</li>
-          <li>window managers as supported installer profiles;</li>
+          <li>every window manager as an installer profile;</li>
           <li>Secure Boot signing or reproducible builds.</li>
         </ul>
+        <p>
+          GNOME and a Kawori kernel are not v1 blockers, but they are active
+          post-1.0 tracks. See the
+          <a href="https://github.com/etokiyra/kawori-linux/blob/main/ROADMAP.md">roadmap</a>.
+        </p>
 
         <h2 id="layers">The layers</h2>
         <h3>Artix repositories</h3>
@@ -106,7 +112,7 @@
           <code>world</code>, <code>galaxy</code> and <code>lib32</code>
           repositories. That provides the kernel, Mesa, Xorg, desktops,
           PipeWire, BlueZ, OpenRC and the per-daemon <code>*-openrc</code>
-          service packages.
+          service packages. We are not in the business of rebuilding all of it.
         </p>
         <p>
           <code>artix-archlinux-support</code>, <code>archlinux-keyring</code> and
@@ -153,13 +159,15 @@
           unpacks <code>LiveOS/rootfs.img</code>, provisions Kawori in a chroot,
           repacks the rootfs, writes a Kawori GRUB menu and rebuilds the ISO with
           the original BIOS/UEFI El Torito images and the volume label
-          <code>KAWORI</code>.
+          <code>KAWORI</code>. If the label and the kernel command line ever
+          disagree, the live medium will not mount. That is the whole bit.
         </p>
         <p>
           The offline ISO contains the signed no-desktop bundle and supports both
           install modes. The online ISO has the Kawori repo only and supports
           online mode. Current builds are published as unsigned testing images at
-          <a href="https://dl.kaworilinux.org/">dl.kaworilinux.org</a>.
+          <a href="https://dl.kaworilinux.org/">dl.kaworilinux.org</a>. Signing
+          them is release work, not a checkbox we forgot.
         </p>
         <div class="table-wrap">
           <table>
@@ -200,8 +208,8 @@
         <h2 id="risks">Known risks</h2>
         <ul>
           <li>Full installer and first-boot validation is not complete.</li>
-          <li>The live remaster must be rebuilt and retested on every Artix base update.</li>
-          <li>AUR packages that assume systemd may fail even with Artix's shims.</li>
+          <li>The live remaster has to be rebuilt and retested on every Artix base update.</li>
+          <li>AUR packages that assume systemd may fail even with Artix's shims. That is not a bug we can always fix.</li>
           <li>BIOS-bootable USB images need <code>syslinux</code>'s <code>isohdpfx.bin</code> on the build host.</li>
           <li>Development signing keys are not a production release process.</li>
         </ul>

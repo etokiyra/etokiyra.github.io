@@ -50,8 +50,8 @@ usage notes are in `site/assets/logo/README.md`.
 4. **Manual installation** — the full hand-built path: cfdisk/fdisk, mkfs,
    LUKS2, basestrap, chroot, pacman, mkinitcpio, GRUB, OpenRC services,
    NetworkManager and Bluetooth.
-5. **FAQ** — the Artix base, package management, desktops, storage, licensing
-   and project status.
+5. **FAQ** — the Artix base, package management, desktops, storage, licensing,
+   and the project's opinions about all four.
 6. **Troubleshooting** — live boot, installer, pacman, GRUB, LUKS, OpenRC,
    D-Bus, audio, Bluetooth and VM problems.
 7. **ISO download** — the current testing images, build dates, sizes and
@@ -74,9 +74,9 @@ Core facts the site may state:
   optional Arch `extra`/`multilib` through `artix-archlinux-support`.
 - It uses Artix's native OpenRC packages, with no systemd and no Kawori fork of
   OpenRC.
-- It offers a prompt-driven `kawori-install` pacman bootstrap, five desktop
-  profiles (XFCE, Plasma, Cinnamon, MATE, LXQt), a no-desktop profile and a
-  Hanami rice.
+- It offers a prompt-driven `kawori-install` pacman bootstrap, six installer
+  profiles (XFCE, Plasma, Cinnamon, MATE, LXQt and Hyprland), a no-desktop
+  profile and a Hanami rice.
 - It ships a signed Kawori overlay for branding, session helpers, the rice,
   desktop metapackages, the installer and `rei`.
 - It is not affiliated with Artix Linux, Arch Linux or Void Linux.
@@ -84,8 +84,16 @@ Core facts the site may state:
 
 ## Content rules
 
+- Read `../kawori-linux/docs/voice.md` before writing or editing a page. If the
+  distribution checkout is not next to this one, the rules below still apply.
+- Write like a maintainer, not a product page. Specific beats polished. Cut
+  slogans, stacked triads, "not X but Y" constructions and filler words like
+  "honestly", "actually", "simply" and "just".
+- Give the FAQ room to have opinions. Sharp is good. Mean, dishonest or
+  factually sloppy is not.
 - Accuracy over hype. Label the project **pre-alpha** and the images
-  **testing-only** until the maintainer says otherwise.
+  **testing-only** until the maintainer says otherwise. Say it once, where it
+  matters, instead of pasting the same warning on every page.
 - Link only the current files under <https://dl.kaworilinux.org/>. Never invent
   ISO download links, checksums, signatures or release dates, and never present
   a testing image as a signed release.
@@ -95,8 +103,9 @@ Core facts the site may state:
   unvalidated. Label them as pre-alpha.
 - Do not claim support for LVM, RAID, encrypted `/boot`, TPM/keyfile unlock,
   Secure Boot, musl, aarch64, GNOME or a stable release.
-- Window managers (Hyprland, niri, sway, dwm, dwl) are not installer profiles in
-  v1. Do not present them as supported Kawori sessions.
+- Window managers: Hyprland is an online-only installer profile with Caelestia
+  or end-4. niri, sway, dwm and dwl are not installer profiles. Do not present
+  them as supported Kawori sessions.
 - Prefer static, fast, accessible pages. No analytics or tracking by default.
 - Keep the Kawori project's licensing intact: distribution code is GPL-2.0,
   documentation is CC-BY-SA-4.0 and branding is CC0-1.0 unless stated otherwise.

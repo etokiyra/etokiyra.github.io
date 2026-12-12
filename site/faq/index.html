@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FAQ — Kawori Linux</title>
-  <meta name="description" content="Frequently asked questions about the Artix-based Kawori Linux: base, OpenRC, pacman and rei, ISOs, desktops, storage, repo, licensing and status.">
+  <title>FAQ — Kawori Linux, with opinions</title>
+  <meta name="description" content="Straight answers about Kawori Linux: Artix, OpenRC, pacman and rei, testing ISOs, desktops, storage, licensing and why the project is like this.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
@@ -60,9 +60,9 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <p class="eyebrow">Questions and answers</p>
+        <p class="eyebrow">Questions, answered with a straight face</p>
         <h1>Frequently asked questions</h1>
-        <p class="page-lead">Accurate answers, questionable tone. The project moved to Artix; the jokes survived the migration.</p>
+        <p class="page-lead">Short answers, long grudges. If you want the marketing version, the home page is right there.</p>
       </div>
     </section>
 
@@ -71,14 +71,14 @@
         <div class="callout">
           <span class="callout-title">TL;DR</span>
           <p>
-            It's real. It's pre-alpha. It's Artix now, not Void. There are
-            testing-only ISOs and no signed release. Don't install it on anything
-            you love.
+            It's real. It's pre-alpha. It's Artix now, not Void. Test ISOs
+            exist; a signed release does not. Do not install it on the disk with
+            your thesis.
           </p>
         </div>
 
         <p class="faq-intro">
-          The short version is above. The longer version has more caveats, fewer
+          The short version is above. The long version has caveats, fewer
           promises and the same amount of OpenRC.
         </p>
 
@@ -87,65 +87,86 @@
           <details class="faq-item" open>
             <summary>Is this still Void?</summary>
             <div class="faq-answer"><p>
-              No. Kawori moved to Artix's OpenRC base. The Void/XBPS/rei-wrapper
-              era is historical and lives in the changelog. Using Void packages
-              on this tree is not supported.
+              No. We moved to Artix's OpenRC base. The Void/XBPS era is history.
+              Don't mix Void packages into this tree and expect sympathy.
             </p></div>
           </details>
 
           <details class="faq-item">
             <summary>Is this a real distribution?</summary>
             <div class="faq-answer"><p>
-              Yes. It has a logo, a package manager and a signed repository, and
-              there are public testing images. What it doesn't have is a signed,
-              supported release.
+              It has a logo, a package manager, a signed repository and public
+              test images. What it doesn't have is a signed, supported release.
+              "Real" is doing a lot of work in that sentence.
             </p></div>
           </details>
 
           <details class="faq-item">
             <summary>Is Kawori a fork of Artix?</summary>
             <div class="faq-answer"><p>
-              No. It's a thin overlay on Artix's OpenRC base: installer, session
-              wrappers, branding, the Hanami rice and a small package repo. Kawori
-              is not affiliated with Artix or Arch.
+              No. It's a thin overlay: installer, session glue, branding, the
+              Hanami rice and a small package repo. Artix does the base better
+              than we would. We're not affiliated with Artix or Arch.
             </p></div>
           </details>
 
           <details class="faq-item">
             <summary>Why Artix?</summary>
             <div class="faq-answer"><p>
-              Artix already gives us OpenRC, pacman, a rolling base and
-              <code>*-openrc</code> service packages. Kawori can focus on the
-              first-boot experience and identity instead of maintaining a
-              parallel init system and package layer.
+              Because it already ships OpenRC, pacman, <code>*-openrc</code>
+              services and a rolling repository. Building that ourselves would
+              be a second job with worse results. We'd rather spend the time on
+              the installer and the desktop.
             </p></div>
           </details>
 
           <details class="faq-item">
             <summary>How is this different from plain Artix?</summary>
             <div class="faq-answer"><p>
-              Five installer desktop profiles plus a no-desktop profile, a guided
-              pacman bootstrap, the Hanami wallpaper/theme rice, D-Bus session
-              wrappers, a consistent ISO and a signed Kawori overlay. Artix does
-              the base better than we would.
+              A guided installer with desktop profiles, session wrappers so
+              D-Bus and audio work without <code>systemd --user</code>, the
+              Hanami rice, a consistent ISO and a signed overlay. If you enjoy
+              assembling that yourself, use Artix. It is right there.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why not just use Arch?</summary>
+            <div class="faq-answer"><p>
+              You can. Arch is a good base and a bad first week if you do not
+              want to assemble the installer, the session glue and the desktop
+              yourself. Kawori is Artix plus those parts. If you already have a
+              working Arch setup you like, you are not the target audience, and
+              that is fine.
             </p></div>
           </details>
 
           <details class="faq-item">
             <summary>What init system does it use?</summary>
             <div class="faq-answer"><p>
-              Native OpenRC. There's no systemd and no Kawori fork of OpenRC. The
-              service scripts come from Artix's <code>*-openrc</code> packages.
-              If you find a <code>systemctl</code> command in the docs, it escaped
-              from another website.
+              OpenRC. Not a fork, not a compatibility layer. The service scripts
+              come from Artix's <code>*-openrc</code> packages. If you find a
+              <code>systemctl</code> command in the docs, it escaped from
+              another website.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why not systemd?</summary>
+            <div class="faq-answer"><p>
+              Because we do not want PID 1, the session manager, the logging
+              daemon and half the desktop stack to be one project's opinion.
+              OpenRC is smaller, easier to replace and easier to understand when
+              it breaks. If systemd works for you, use it. We are not going to
+              pretend it does not.
             </p></div>
           </details>
 
           <details class="faq-item">
             <summary>Is there a download?</summary>
             <div class="faq-answer"><p>
-              Yes, but bring a disposable VM. Two testing-only variants exist:
-              offline (main) and online. Neither is a signed release, and the
+              Yes. Two testing-only images, offline and online. Bring a
+              disposable VM. Neither is a signed release, and the
               <a href="../download/">download page</a> lists the current files,
               sizes and checksums.
             </p></div>
@@ -154,27 +175,28 @@
           <details class="faq-item">
             <summary>Offline or online ISO?</summary>
             <div class="faq-answer"><p>
-              The offline ISO is the main image. It carries a signed no-desktop
-              package bundle and can install the <code>none</code> profile with
-              no network, or a desktop with a network. The online ISO is smaller
-              and needs Artix mirrors for everything.
+              The offline image is the main one. It carries a signed no-desktop
+              bundle and can install the <code>none</code> profile with no
+              network, or a desktop with one. The online image is smaller and
+              needs Artix mirrors for everything.
             </p></div>
           </details>
 
           <details class="faq-item">
             <summary>When will it be released?</summary>
             <div class="faq-answer"><p>
-              When UEFI/BIOS installs, first boot, storage, desktops, hardware,
-              shutdown and release signing pass. We're not inventing a date to
-              make the page look busy.
+              When the install matrix passes and the images are signed. We're
+              not inventing a date to make the page look busy. The
+              <a href="../wiki/roadmap.html">roadmap</a> is ordered by
+              dependencies, not by a marketing calendar.
             </p></div>
           </details>
 
           <details class="faq-item">
             <summary>Is it ready for daily use?</summary>
             <div class="faq-answer"><p>
-              No. Use a disposable VM. Do not install it on hardware you care
-              about.
+              No. Use a VM. If you ignore that, keep backups and a second
+              machine. "Pre-alpha" is not a personality, it's a warning label.
             </p></div>
           </details>
         </div>
@@ -196,8 +218,8 @@
               Arch's <code>extra</code> and <code>multilib</code> are enabled
               through <code>artix-archlinux-support</code>. AUR packages work
               through <code>rei aur install</code>, but they are community code:
-              they may assume systemd, may fail and may take a long time to
-              compile.
+              assume they want systemd until proven otherwise, and assume they
+              will compile longer than you planned.
             </p></div>
           </details>
 
@@ -206,17 +228,19 @@
             <div class="faq-answer"><p>
               Yes. The signed Kawori repo is public at
               <a href="https://kaworilinux.org/repo/">https://kaworilinux.org/repo/</a>.
-              It is pre-alpha and signed with a development key. The key
-              fingerprint is in the <a href="../packages/">Packages</a> page.
+              It is pre-alpha and signed with a development key. The
+              fingerprint is on the <a href="../packages/">Packages</a> page.
+              Don't treat it as a production trust anchor.
             </p></div>
           </details>
 
           <details class="faq-item">
             <summary>Why does rei exist if pacman works?</summary>
             <div class="faq-answer"><p>
-              Better transaction summaries, parallel prefetching, lowercase
-              shortcuts and a safer AUR plan. It shares pacman's database and
-              cache, so you can use either.
+              Transaction summaries, parallel prefetching, lowercase shortcuts,
+              a real AUR plan and a PKGBUILD review before the build. It shares
+              pacman's database and cache, so you can use either. If you like
+              pacman, keep using pacman.
             </p></div>
           </details>
         </div>
@@ -226,7 +250,7 @@
           <details class="faq-item">
             <summary>What desktops are available?</summary>
             <div class="faq-answer"><p>
-              XFCE 4.20 is the default. KDE Plasma 6, Cinnamon, MATE and LXQt are
+              XFCE is the default. KDE Plasma 6, Cinnamon, MATE and LXQt are
               full profiles. Hyprland is an online-only profile with Caelestia
               or end-4. <code>none</code> installs a base system with no desktop
               or display manager.
@@ -236,17 +260,20 @@
           <details class="faq-item">
             <summary>Does it have Hyprland or niri?</summary>
             <div class="faq-answer"><p>
-              Hyprland is supported as an online-only installer profile with the
-              Caelestia or end-4 shell. niri, sway, dwm and dwl are not installer
-              profiles.
+              Hyprland is supported as an online-only installer profile with
+              Caelestia or end-4. niri, sway, dwm and dwl are not installer
+              profiles. "It packages" is not a support policy.
             </p></div>
           </details>
 
           <details class="faq-item">
             <summary>Does it support GNOME?</summary>
             <div class="faq-answer"><p>
-              No. GNOME's session assumptions and this base have different
-              opinions about who's in charge. We're not mediating that for v1.
+              Not tonight. GNOME 49 removed the non-systemd path from
+              <code>gnome-session</code>; Artix dropped GNOME desktop support as
+              a result. We are looking at a patched session for the roadmap, but
+              we are not going to ship a half-dead fork and call it stable. If
+              you need GNOME today, use a distribution that supports it.
             </p></div>
           </details>
 
@@ -254,9 +281,19 @@
             <summary>What is the rice?</summary>
             <div class="faq-answer"><p>
               Hanami wallpapers in light and dark, Arc-Dark and Papirus-Dark
-              defaults, font settings and a first-login hook that applies them
-              once per user. Delete <code>~/.config/kawori/rice-applied</code> to
-              re-apply.
+              defaults, Inter and JetBrains Mono, Bibata Modern Ice cursors, and
+              a first-login hook that applies them once per user. Delete
+              <code>~/.config/kawori/rice-applied</code> to re-apply.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why does the desktop need all those wrappers?</summary>
+            <div class="faq-answer"><p>
+              OpenRC has no <code>systemd --user</code>. The wrappers start
+              <code>dbus-run-session</code> and then hand over to the normal
+              session. Without that, portals, notifications and polkit agents
+              fall over in ways that are deeply annoying to debug.
             </p></div>
           </details>
         </div>
@@ -276,9 +313,9 @@
           <details class="faq-item">
             <summary>Btrfs, XFS or ext4?</summary>
             <div class="faq-answer"><p>
-              The installer supports ext4, XFS and Btrfs roots with a swapfile.
-              ext4 is the default. XFS is formatted with the incompatible features
-              GRUB cannot read disabled. All three still need validation.
+              The installer supports all three roots with a swapfile. ext4 is
+              the default. XFS is formatted with the incompatible features GRUB
+              cannot read disabled. All three still need validation.
             </p></div>
           </details>
 
@@ -286,15 +323,16 @@
             <summary>Does it support Secure Boot?</summary>
             <div class="faq-answer"><p>
               No. Your firmware may need to lower its standards for an unsigned
-              image. We've got other things to finish first.
+              image. We haven't built the signing path yet, and pretending
+              otherwise would be a bad way to earn your trust.
             </p></div>
           </details>
 
           <details class="faq-item">
             <summary>Will it work on my hardware?</summary>
             <div class="faq-answer"><p>
-              No idea. It targets x86_64 PCs with UEFI or BIOS, at least 20 GiB of
-              disk and 4 GiB of RAM for the live image. There is no
+              No idea. It targets x86_64 PCs with UEFI or BIOS, at least 20 GiB
+              of disk and 4 GiB of RAM for the live image. There is no
               supported-hardware list yet, and real Wi-Fi/Bluetooth/audio/graphics
               testing is still open.
             </p></div>
@@ -305,7 +343,16 @@
             <div class="faq-answer"><p>
               There is no documented dual-boot procedure. Full-disk mode erases
               the disk. Manual layout exists for advanced setups, but bootloader
-              coexistence is not tested. Use a disposable VM.
+              coexistence is not tested. Use a disposable VM or a spare disk.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why is the live root password <code>kawori</code>?</summary>
+            <div class="faq-answer"><p>
+              It is a live image. It is disposable. It does not start remote
+              services by default. Change it if you care. It is not a security
+              model, and it is not meant to survive the install.
             </p></div>
           </details>
         </div>
@@ -340,17 +387,51 @@
           <details class="faq-item">
             <summary>Does it have a mascot?</summary>
             <div class="faq-answer"><p>
-              Not yet. If you can draw, open an issue with a suggestion. Right now
-              the Hanami mark is a geometric three-armed thing, not a catgirl.
+              Not yet. The mark is a geometric three-armed thing. If you can
+              draw, open an issue with a suggestion. We are not commissioning a
+              catgirl.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Will you add AI?</summary>
+            <div class="faq-answer"><p>
+              No. Not in the installer, not in the desktop, not in this page. If
+              you want a chatbot, install one. Keep it off the ISO.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Will you sell out?</summary>
+            <div class="faq-answer"><p>
+              There is nothing to sell. No telemetry, no ads, no default cloud
+              account. If that changes, fork the repo and be loud about it.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is this a cult?</summary>
+            <div class="faq-answer"><p>
+              No. Cults have budgets and better merch.
             </p></div>
           </details>
 
           <details class="faq-item">
             <summary>Why is the FAQ like this?</summary>
             <div class="faq-answer"><p>
-              Because the release isn't. If we wrote another page of "Kawori aims
-              to empower users through a seamless computing experience", the
-              website would be legally required to put itself in the bin.
+              Because another page of "empowering your digital journey" would be
+              a crime against reading. The project is pre-alpha; the sentences
+              don't have to be.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I help?</summary>
+            <div class="faq-answer"><p>
+              Yes. The most useful thing you can do is install a testing image
+              in a VM and send the log when something breaks. The
+              <a href="../troubleshooting/">troubleshooting page</a> lists what
+              to collect. Code and documentation patches are welcome too.
             </p></div>
           </details>
         </div>
@@ -358,10 +439,10 @@
         <div class="callout faq-fineprint">
           <span class="callout-title">The fine print</span>
           <p>
-            These answers reflect the current pre-alpha tree. If the code and the
-            FAQ disagree, the code wins. Start with the
-            <a href="../install/">installation guide</a>, read the
-            <a href="../wiki/">wiki</a>, or check the
+            These answers reflect the current pre-alpha tree. If the code and
+            the FAQ disagree, open an issue instead of assuming the FAQ is
+            prophecy. Start with the <a href="../install/">installation guide</a>,
+            read the <a href="../wiki/">wiki</a>, or check the
             <a href="../download/">download status</a>.
           </p>
         </div>

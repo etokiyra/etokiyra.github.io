@@ -62,7 +62,7 @@
       <div class="container">
         <p class="eyebrow">Development</p>
         <h1>Building Kawori</h1>
-        <p class="page-lead">The build is a remaster of the pinned Artix OpenRC image, plus a signed PKGBUILD overlay and an optional offline package bundle.</p>
+        <p class="page-lead">A remaster of the pinned Artix OpenRC image, a signed PKGBUILD overlay and an optional offline package bundle. The build is not magic; it is a lot of mounts and a chroot.</p>
       </div>
     </section>
 
@@ -96,7 +96,9 @@ sudo usermod -aG libvirt,kvm "$USER"</code></pre>
         <p>
           <code>syslinux</code> is only needed for BIOS-bootable USB images. Log
           out and back in after the group change. Check the host without changing
-          anything with <code>make check</code>.
+          anything with <code>make check</code>. If that reports missing tools,
+          fix them before running the ISO build; the build will not do it for
+          you.
         </p>
 
         <h2 id="targets">Make targets</h2>

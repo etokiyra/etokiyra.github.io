@@ -62,7 +62,7 @@
       <div class="container">
         <p class="eyebrow">Package management</p>
         <h1>Packages and repositories</h1>
-        <p class="page-lead">pacman, Artix and Arch repositories, the small Kawori overlay and the signed pacman repository.</p>
+        <p class="page-lead">pacman, the Artix repositories, a small Kawori overlay and a signed repo that is honest about being pre-alpha.</p>
       </div>
     </section>
 
@@ -87,7 +87,8 @@
           Kawori uses <strong>pacman</strong> and the Artix repositories. The
           signed <code>system</code>, <code>world</code>, <code>galaxy</code> and
           <code>lib32</code> repositories supply the base, kernels, desktops and
-          the native OpenRC service packages.
+          the native OpenRC service packages. That is the whole reason the
+          overlay can stay small.
         </p>
         <p>
           <code>artix-archlinux-support</code>, <code>archlinux-keyring</code> and
@@ -106,6 +107,7 @@
               <tr><td><code>kawori-base</code></td><td>Base metapackage over Artix packages.</td></tr>
               <tr><td><code>kawori-branding</code></td><td>Identity, os-release, motd, logos, splash and branding hook.</td></tr>
               <tr><td><code>kawori-session</code></td><td>Session wrapper and portable audio autostart.</td></tr>
+              <tr><td><code>kawori-cursors</code></td><td>Bibata Modern Ice cursor theme.</td></tr>
               <tr><td><code>kawori-rice</code></td><td>Hanami wallpapers, themes and first-login setup.</td></tr>
               <tr><td><code>kawori-desktop-common</code></td><td>Shared X11/Wayland/audio/portal dependencies.</td></tr>
               <tr><td><code>kawori-desktop-xfce</code>, <code>-plasma</code>, <code>-cinnamon</code>, <code>-mate</code>, <code>-lxqt</code>, <code>-hyprland</code>, <code>-none</code></td><td>Desktop and no-desktop metapackages.</td></tr>
@@ -162,9 +164,9 @@ pacman -Sl kawori | head</code></pre>
         <p>
           Arch's <code>extra</code> and <code>multilib</code> are enabled by
           default. AUR packages are not enabled by pacman; use
-          <code>rei aur install</code>. AUR packages are community code, may
-          assume systemd, may fail and can take a long time to compile. Treat them
-          as best-effort.
+          <code>rei aur install</code>. AUR packages are community code. Assume
+          they want systemd until proven otherwise, assume they will fail
+          eventually, and assume the compile will take longer than the estimate.
         </p>
 
         <h2 id="caveats">Caveats</h2>
@@ -172,7 +174,7 @@ pacman -Sl kawori | head</code></pre>
           <li>The Kawori overlay is pre-alpha and may change package names or payloads.</li>
           <li>The remote repo is signed with a development key, not a production release key.</li>
           <li>Artix and Arch are separate upstreams; a package can be absent from one and present in the other.</li>
-          <li>Do not mix repositories from unrelated distributions.</li>
+          <li>Do not mix repositories from unrelated distributions. This is how you get a very educational afternoon.</li>
         </ul>
 
         <h2 id="sources">Source docs</h2>

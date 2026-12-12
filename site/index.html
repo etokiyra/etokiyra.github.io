@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kawori Linux — a simple and practical distribution</title>
-  <meta name="description" content="Kawori is a pre-alpha GNU/Linux distribution built on Artix with native OpenRC, pacman, a guided installer, Hanami desktop rice and a signed package overlay.">
+  <title>Kawori Linux — a small Artix-based distro with OpenRC</title>
+  <meta name="description" content="Kawori is a pre-alpha x86_64 Linux distribution built on Artix: pacman, native OpenRC, a guided installer, a Hanami desktop and a small signed package repo.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
@@ -68,17 +68,17 @@
 
         <div class="hero-copy">
           <p class="eyebrow">Pre-alpha</p>
-          <h1 class="hero-title">A simple and practical distribution</h1>
+          <h1 class="hero-title">Linux without the middleman.</h1>
           <p class="hero-lead">
-            Kawori is a pre-alpha GNU/Linux distribution built on Artix. It keeps
-            pacman, native OpenRC and the rolling Artix base, then adds a guided
-            installer, the Hanami desktop rice and a small signed overlay.
+            Kawori is Artix with an installer that does not make you read a wiki
+            first, a desktop that is already themed when you log in, and a small
+            package repo we sign. pacman and OpenRC underneath. No systemd.
           </p>
           <div class="hero-actions">
-            <a class="button button-solid" href="install/">Installation guide</a>
+            <a class="button button-solid" href="install/">Install it in a VM</a>
             <a class="button button-outline" href="download/">Download test ISOs</a>
           </div>
-          <p class="hero-note">Pre-alpha test ISOs are available. <a href="download/">Download and test them</a>.</p>
+          <p class="hero-note">Test images only. Read the <a href="download/">download page</a> before you erase anything.</p>
         </div>
       </div>
     </section>
@@ -88,24 +88,25 @@
         <p class="intro-kicker">What it is</p>
         <h2 id="intro-title" class="visually-hidden">What Kawori is</h2>
         <p class="intro-lede">
-          Kawori is a pre-alpha GNU/Linux distribution built on Artix's OpenRC
-          base. It doesn't fork Artix: it adds the first-boot experience, a
-          consistent Hanami desktop and a signed package overlay.
+          Kawori is a thin layer on Artix's OpenRC base. We do not fork Artix,
+          rebuild its packages, or pretend we have a team of fifty. We add the
+          parts Artix leaves to you: an installer, session glue, a consistent
+          desktop and a signed overlay.
         </p>
         <div class="intro-cols">
           <p>
-            It's pre-alpha. The live ISO boots, the installer runs and the
-            <a href="packages/">package repository</a> is signed. UEFI/BIOS
-            installs, first boot, storage matrices and hardware testing are still
-            open. <a href="download/">Read the download status</a>.
+            It boots. The installer runs. The repo is signed. That is not the
+            same as finished. UEFI/BIOS first boot, the storage matrix and real
+            hardware are still being tested, and the
+            <a href="download/">download page</a> says exactly what is missing.
           </p>
           <p>
-            The wiki covers <a href="wiki/architecture.html">architecture</a>,
-            <a href="wiki/openrc.html">native OpenRC</a>,
-            <a href="wiki/packages.html">pacman and repositories</a>,
-            <a href="wiki/desktops.html">desktop profiles</a> and the
-            <a href="wiki/building.html">build</a>. Source code is on
-            <a href="https://github.com/etokiyra/kawori-linux">GitHub</a>.
+            Start with the <a href="wiki/architecture.html">architecture</a>,
+            the <a href="wiki/openrc.html">OpenRC notes</a> and the
+            <a href="install/">installer guide</a>. The source is on
+            <a href="https://github.com/etokiyra/kawori-linux">GitHub</a>. If a
+            command here disagrees with your system, the command output is the
+            better documentation.
           </p>
         </div>
       </div>
@@ -115,41 +116,45 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Why Kawori</p>
-          <h2 id="features-title">What Kawori adds</h2>
+          <h2 id="features-title">What we add</h2>
           <p class="lead">
-            Artix supplies the package base. Kawori adds the parts Artix leaves
-            to you: a prompt-driven installer, session wrappers, a Hanami rice
-            and a signed overlay.
+            Artix supplies the package base. We supply the parts you would
+            otherwise assemble yourself on a Sunday afternoon, then document
+            badly and forget.
           </p>
         </div>
 
         <div class="feature-grid">
           <a class="feature feature-large tile-purple" href="install/">
             <span class="feature-kicker">01 / Install</span>
-            <h3>An installer, not a checklist.</h3>
+            <h3>An installer that asks once.</h3>
             <p>
-              Plan a disk, bootstrap the target with pacman, configure OpenRC and
-              install a desktop profile. Dry-run first; it asks before erasing.
+              Pick a disk, a filesystem and a desktop. Check the plan with
+              <code>--dry-run</code>. The installer formats the target and
+              bootstraps it with pacman. It will not touch the disk until you
+              confirm.
             </p>
             <span class="feature-more">Read more &gt;</span>
           </a>
 
           <a class="feature tile-red" href="wiki/openrc.html">
             <span class="feature-kicker">02 / Init</span>
-            <h3>Native OpenRC.</h3>
+            <h3>OpenRC, not a compatibility layer.</h3>
             <p>
-              Artix's <code>*-openrc</code> service packages, not a fork and not
-              systemd. Familiar runlevels, fewer moving parts.
+              Artix's <code>*-openrc</code> packages, runlevels and service
+              scripts. No systemd shim, no custom init, no wrapper around the
+              daemon you actually want to run.
             </p>
             <span class="feature-more">Read more &gt;</span>
           </a>
 
           <a class="feature tile-magenta" href="wiki/desktops.html">
             <span class="feature-kicker">03 / Desktop</span>
-            <h3>A desktop that starts ready.</h3>
+            <h3>A desktop that is already dressed.</h3>
             <p>
-              XFCE, Plasma 6, Cinnamon, MATE, LXQt or no desktop. First login
-              applies the Hanami wallpaper and theme.
+              XFCE is the default. Plasma, Cinnamon, MATE, LXQt and Hyprland are
+              installer profiles. First login applies the Hanami wallpaper,
+              colours and fonts. You can change all of it.
             </p>
             <span class="feature-more">Read more &gt;</span>
           </a>
@@ -157,8 +162,8 @@
 
         <a class="prealpha-strip" href="download/">
           <span class="strip-label">04 / Status</span>
-          <strong>Pre-alpha, honestly.</strong>
-          <span class="strip-text">Two testing-only ISO variants are available with SHA-256 checksums. No signed release yet.</span>
+          <strong>It boots. That is not a release.</strong>
+          <span class="strip-text">Two testing ISOs with SHA-256 checksums. No signed release, no support policy, no promise that your Wi-Fi works.</span>
           <span class="strip-arrow">Read the download status &gt;</span>
         </a>
       </div>
@@ -174,30 +179,31 @@
         <div class="status-columns">
           <div class="status-col status-now">
             <p class="status-kicker">Now</p>
-            <h3>Pre-alpha test ISOs</h3>
+            <h3>Testing ISOs</h3>
             <p>
-              Both ISO variants are available as development builds. Expect
-              breakage; test them in a disposable VM first.
+              Offline and online builds, refreshed when the tree changes. They
+              are for VMs and disposable disks. Expect breakage.
             </p>
             <a href="download/">Download test ISOs</a>
           </div>
 
           <div class="status-col status-working">
             <p class="status-kicker">Working</p>
-            <h3>The Artix base boots</h3>
+            <h3>The Artix base</h3>
             <p>
-              The live image remasters Artix's OpenRC base, the Kawori repo is
-              signed, and the installer supports full-disk and manual layouts.
+              The live image remounts Artix's OpenRC base, the Kawori repo is
+              signed, and the installer can do full-disk and manual layouts.
             </p>
             <a href="wiki/architecture.html">How it fits together</a>
           </div>
 
           <div class="status-col status-next">
             <p class="status-kicker">Next</p>
-            <h3>Validate the matrix</h3>
+            <h3>Prove the matrix</h3>
             <p>
-              UEFI/BIOS, ext4/XFS/Btrfs, LUKS, every desktop profile and real
-              hardware still need testing.
+              UEFI/BIOS, ext4/XFS/Btrfs, LUKS, every desktop and real hardware.
+              The roadmap is mostly a list of things that need to be executed
+              once.
             </p>
             <a href="wiki/testing.html">Read the test plan</a>
           </div>
@@ -209,20 +215,20 @@
       <div class="container">
         <div class="roadmap-head">
           <p class="eyebrow">What's next</p>
-          <h2 id="roadmap-title">Five things between here and a stable release</h2>
+          <h2 id="roadmap-title">The unglamorous part</h2>
           <p class="more"><a href="wiki/roadmap.html">Full roadmap &gt;</a></p>
         </div>
 
         <ol class="roadmap-list">
-          <li><span class="roadmap-num">01</span><span>Validate UEFI and BIOS installs, including first boot and clean shutdown.</span></li>
-          <li><span class="roadmap-num">02</span><span>Test ext4, XFS, Btrfs, manual layouts and LUKS2 root.</span></li>
-          <li><span class="roadmap-num">03</span><span>Check XFCE, Plasma, Cinnamon, MATE, LXQt and the no-desktop profile.</span></li>
-          <li><span class="roadmap-num">04</span><span>Move to real hardware: Wi-Fi, Bluetooth, audio and graphics.</span></li>
-          <li><span class="roadmap-num">05</span><span>Sign the testing images and publish release notes.</span></li>
+          <li><span class="roadmap-num">01</span><span>Validate UEFI and BIOS installs, including first boot and a clean shutdown.</span></li>
+          <li><span class="roadmap-num">02</span><span>Boot ext4, XFS and Btrfs, with and without LUKS2 root.</span></li>
+          <li><span class="roadmap-num">03</span><span>Run XFCE, Plasma, Cinnamon, MATE, LXQt and Hyprland once each, on purpose.</span></li>
+          <li><span class="roadmap-num">04</span><span>Move to real hardware: Wi-Fi, Bluetooth, audio, suspend, graphics.</span></li>
+          <li><span class="roadmap-num">05</span><span>Sign the images, publish release notes, and stop calling a build a release.</span></li>
         </ol>
 
         <p class="faq-teaser">
-          <a href="faq/">Have a question? The FAQ is honest, occasionally funny. →</a>
+          <a href="faq/">Have a question? The FAQ has opinions. →</a>
         </p>
       </div>
     </section>

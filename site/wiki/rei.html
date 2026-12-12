@@ -62,7 +62,7 @@
       <div class="container">
         <p class="eyebrow">Package tooling</p>
         <h1>rei</h1>
-        <p class="page-lead">The libalpm package manager installed alongside pacman, with an opt-in AUR workflow and a safety review before builds.</p>
+        <p class="page-lead">A libalpm front end installed next to pacman. Same database, same cache, fewer keystrokes, and an AUR workflow that reads the PKGBUILD before it builds it.</p>
       </div>
     </section>
 
@@ -143,7 +143,8 @@ rei aur install example</code></pre>
           Dependencies are marked <code>--asdeps</code>; only the requested
           package stays explicit. AUR packages are community code: they may
           download and execute arbitrary upstream code, may assume systemd, may
-          fail and can take a long time to compile.
+          fail and can take a long time to compile. Read the PKGBUILD. That is
+          what the review step is for.
         </p>
 
         <h2 id="safety">Safety rules</h2>
@@ -153,6 +154,7 @@ rei aur install example</code></pre>
           <li>Do not build AUR packages as root; <code>rei</code> refuses by design.</li>
           <li>Builds run with <code>makepkg</code> as your user; only the final install elevates.</li>
           <li>The AUR sandbox uses bubblewrap when available and <code>sandbox = true</code>.</li>
+          <li>None of this makes an AUR package trusted. It makes the risk visible.</li>
         </ul>
 
         <h2 id="config">Configuration</h2>

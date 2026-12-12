@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Packages — Kawori Linux</title>
-  <meta name="description" content="The signed Kawori pacman repository: URL, public key fingerprint, package versions and caveats. Testing ISOs are public; there is no stable release.">
+  <title>Packages — Kawori's signed pre-alpha repo</title>
+  <meta name="description" content="The signed Kawori pacman repository: key fingerprint, pacman and rei commands, current package versions and the caveats that come with a pre-alpha repo.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
@@ -62,7 +62,7 @@
       <div class="container">
         <p class="eyebrow">Packages</p>
         <h1>Packages</h1>
-        <p class="page-lead">The signed Kawori pacman repository is live, and testing ISOs are public. There is no stable release yet.</p>
+        <p class="page-lead">A signed pacman repo with the bits that make Kawori Kawori. It is small, pre-alpha and signed with a development key. Read the caveats before you trust it with anything important.</p>
       </div>
     </section>
 
@@ -85,7 +85,8 @@
           <p>
             The signed Kawori pacman repository is live. The
             <a href="../download/">testing ISOs</a> are also public, but they are
-            development builds, not a signed release.
+            development builds, not a signed release. The repo is the same deal:
+            useful, signed, and not production trust.
           </p>
         </div>
 
@@ -93,8 +94,9 @@
         <p>
           The repository is at
           <a href="https://kaworilinux.org/repo/">https://kaworilinux.org/repo/</a>.
-          It is a pre-alpha Artix OpenRC repository, currently 13 packages and
-          about 5 MiB.
+          It is a pre-alpha Artix OpenRC repository, currently 17 packages and
+          about 17 MiB. Most of that is the Hyprland profile and the cursor
+          theme.
         </p>
         <pre><code>[kawori]
 SigLevel = Required DatabaseOptional
@@ -127,23 +129,27 @@ rei -i kawori-rice</code></pre>
             <thead><tr><th>Package</th><th>Version</th><th>Role</th></tr></thead>
             <tbody>
               <tr><td><code>kawori-base</code></td><td>0.1.0-2</td><td>Base metapackage</td></tr>
-              <tr><td><code>kawori-branding</code></td><td>0.1.0-1</td><td>Identity and branding</td></tr>
+              <tr><td><code>kawori-branding</code></td><td>0.1.0-2</td><td>Identity and branding</td></tr>
               <tr><td><code>kawori-session</code></td><td>0.1.0-3</td><td>Session and audio wrappers</td></tr>
-              <tr><td><code>kawori-rice</code></td><td>0.1.0-10</td><td>Wallpapers, themes and first-login setup</td></tr>
+              <tr><td><code>kawori-cursors</code></td><td>2.0.7-1</td><td>Bibata Modern Ice cursors</td></tr>
+              <tr><td><code>kawori-rice</code></td><td>0.3.0-1</td><td>Wallpapers, themes and first-login setup</td></tr>
               <tr><td><code>kawori-desktop-common</code></td><td>0.1.0-1</td><td>Shared desktop dependencies</td></tr>
-              <tr><td><code>kawori-desktop-*</code></td><td>0.1.0-1</td><td>XFCE, Plasma, Cinnamon, MATE, LXQt, none</td></tr>
-              <tr><td><code>kawori-installer</code></td><td>0.1.0-12</td><td>Installer and live tools</td></tr>
+              <tr><td><code>kawori-desktop-*</code></td><td>0.1.0-1 / -11</td><td>XFCE, Plasma, Cinnamon, MATE, LXQt, Hyprland and none</td></tr>
+              <tr><td><code>kawori-installer</code></td><td>0.1.0-26</td><td>Installer and live tools</td></tr>
               <tr><td><code>rei</code></td><td>0.2.0-5</td><td>libalpm package manager</td></tr>
+              <tr><td><code>rias</code></td><td>0.1.0-1</td><td>Optional nixpkgs package manager</td></tr>
+              <tr><td><code>yay-bin</code></td><td>13.1.0-1</td><td>AUR helper for the Hyprland shell installers</td></tr>
             </tbody>
           </table>
         </div>
 
         <h2 id="caveats">Caveats</h2>
         <ul>
-          <li>Pre-alpha packages; names and payloads may change.</li>
-          <li>Development signing key; not a production trust anchor.</li>
-          <li>Artix and Arch repositories are separate upstreams; Arch packages that assume systemd are best-effort.</li>
-          <li>Package availability does not mean the desktop or hardware path is validated.</li>
+          <li>Pre-alpha packages. Names and payloads may change.</li>
+          <li>Development signing key. It is not a production trust anchor.</li>
+          <li>Artix and Arch are separate upstreams. Arch packages that assume systemd are best-effort.</li>
+          <li>A package existing in the repo does not mean its desktop or hardware path is validated.</li>
+          <li>The Hyprland package is a base. The shell is installed later by the installer, from upstream code.</li>
         </ul>
 
         <h2 id="more">More</h2>

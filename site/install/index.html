@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Installation overview — Kawori Linux</title>
-  <meta name="description" content="How to install the pre-alpha Kawori GNU/Linux distribution from the live ISO with kawori-install, including ISO variants, requirements and first boot.">
+  <title>Install Kawori — testing images only</title>
+  <meta name="description" content="Install the pre-alpha Kawori Linux distribution from a live ISO with kawori-install: ISO variants, requirements, layouts, encryption and first boot.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
@@ -62,7 +62,7 @@
       <div class="container">
         <p class="eyebrow">Installation guide</p>
         <h1>Install Kawori</h1>
-        <p class="page-lead">The installer is kawori-install. Testing-only ISOs are available; there is no stable release. Test in a disposable VM.</p>
+        <p class="page-lead">The installer is <code>kawori-install</code>. The current ISOs are testing builds; there is no stable release. Use a disposable VM until the validation matrix is done.</p>
       </div>
     </section>
 
@@ -90,15 +90,15 @@
           <p>
             The installer is implemented but still being validated. The current
             <a href="../download/">testing ISOs</a> are development builds, not a
-            release. Test in a disposable VM and do not point the installer at a
-            disk you care about.
+            release. Point it at a disposable VM or a disk you can erase.
           </p>
         </div>
         <p>
           Kawori installs from the live ISO with <code>kawori-install</code>, a
-          prompt-driven pacman bootstrap for Artix OpenRC. The installer supports
-          full-disk GPT layouts and manual partition selection, ext4/XFS/Btrfs,
-          a swapfile and optional LUKS2 root encryption.
+          prompt-driven pacman bootstrap for Artix OpenRC. It handles full-disk
+          GPT layouts and manual partition selection, ext4/XFS/Btrfs, a swapfile
+          and optional LUKS2 root encryption. It also asks before erasing
+          anything. That part is not decorative.
         </p>
 
         <h2 id="requirements">Target and requirements</h2>
@@ -127,27 +127,27 @@
           </table>
         </div>
         <p>
-          Offline mode always installs the <code>none</code> profile. Offline
-          mode without a network is the only no-network installation path.
-          Desktop profiles and the recommended CLI toolkit need the online mode.
+          Offline mode always installs the <code>none</code> profile. It is the
+          only path that installs without a network. Desktop profiles and the
+          recommended CLI toolkit need online mode.
         </p>
 
         <h2 id="live">Boot the live image</h2>
         <p>
-          Write the ISO to a USB device or attach it to a VM, boot it with UEFI or
+          Write the ISO to a USB device or attach it to a VM, boot with UEFI or
           BIOS, and log in at the console. The live image logs in as
-          <code>root</code> with password <code>kawori</code> when prompted; the
+          <code>root</code> with password <code>kawori</code> when prompted. The
           motd tells you to run the installer. If the image is configured with
-          autologin, you land directly in the root shell.
+          autologin, you land in the root shell directly.
         </p>
         <p>
-          The live environment uses NetworkManager. Check the connection with
+          NetworkManager handles networking. Check the connection with
           <code>nmcli device status</code>. If you need Wi-Fi, the installer can
           offer a picker or launch <code>nmtui</code>.
         </p>
 
         <h2 id="guided">Guided install</h2>
-        <p>Run a dry run first. It prints the plan without changing anything.</p>
+        <p>Run the dry run first. It prints the plan and changes nothing.</p>
         <pre><code><span class="dim"># show the plan</span>
 kawori-install --dry-run
 
@@ -158,7 +158,8 @@ sudo kawori-install</code></pre>
           hostname, user, timezone, locale, keymap, disk layout, filesystem,
           LUKS, kernel, lib32/Arch repositories, audio, Bluetooth and the
           recommended CLI toolkit. The target disk is only erased after the
-          confirmation phrase or <code>--yes</code>.
+          confirmation phrase or <code>--yes</code>. If that order ever changes,
+          it is a bug.
         </p>
         <p>
           See the <a href="kawori-install.html">installer reference</a> for every
@@ -172,8 +173,8 @@ sudo kawori-install</code></pre>
             <code>cfdisk</code>/<code>fdisk</code>, <code>mkfs</code>, LUKS2,
             <code>basestrap</code>, <code>artix-chroot</code>, pacman,
             <code>mkinitcpio</code>, GRUB and the OpenRC services. Use it if you
-            want control over every step or are installing next to another
-            system.
+            want control over every step, are installing next to another system,
+            or just want to know what the installer is doing.
           </p>
         </div>
 
@@ -198,7 +199,7 @@ sudo kawori-install</code></pre>
           The installer does not partition anything: it validates the devices,
           formats root and, with LUKS, the unencrypted <code>/boot</code>, and
           keeps the ESP unless <code>--format-esp</code> is given or the ESP is
-          blank. It then installs and configures the system exactly like a
+          blank. Then it installs and configures the system exactly like a
           full-disk install.
         </p>
         <pre><code><span class="dim"># UEFI, unencrypted root</span>
@@ -217,7 +218,8 @@ sudo kawori-install --layout manual --luks \
           <a href="kawori-install.html#manual-layout">installer reference</a>
           lists every validation and edge case, and the
           <a href="manual.html#own-partitions">manual guide</a> shows how to
-          prepare the partitions.
+          prepare the partitions. Read it before you commit. This is the part
+          where a typo costs you a disk.
         </p>
 
         <h2 id="first-boot">First boot</h2>
@@ -231,8 +233,10 @@ sudo -l
 findmnt /</code></pre>
         <p>
           The display manager depends on the profile: LightDM for XFCE,
-          Cinnamon, MATE and LXQt; SDDM for Plasma. The D-Bus session should be
-          non-empty inside the desktop (<code>echo "$DBUS_SESSION_BUS_ADDRESS"</code>).
+          Cinnamon, MATE and LXQt; SDDM for Plasma; greetd/tuigreet for
+          Hyprland. The D-Bus session should be non-empty inside the desktop
+          (<code>echo "$DBUS_SESSION_BUS_ADDRESS"</code>). If it is empty, the
+          desktop bypassed the Kawori session wrapper.
         </p>
 
         <h2 id="limits">Storage and limits</h2>
