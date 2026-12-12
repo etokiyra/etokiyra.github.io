@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Kawori — Artix is the base, Kawori is the first week</title>
+  <meta name="description" content="Why Kawori exists: the installer, OpenRC session layer, ISO build, signed repo and workarounds for Artix sharp edges. More than a rice and an overlay.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("kawori-theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img class="brand-lockup" src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../why/" aria-current="page">Why</a>
+        <a class="nav-link" href="../install/">Install</a>
+        <a class="nav-link" href="../wiki/">Wiki</a>
+        <a class="nav-link" href="../faq/">FAQ</a>
+        <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
+        <a class="nav-link" href="../download/">Download</a>
+        <a class="nav-link" href="../packages/">Packages</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+      </div>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">The long answer</p>
+        <h1>Artix is the base. Kawori is the first week.</h1>
+        <p class="page-lead">Kawori is Artix plus the installer, session glue, desktop profiles, signed overlay and test matrix that Artix leaves to you, and a written record of what still breaks.</p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#base">The base</a></li>
+          <li><a href="#maintain">What we maintain</a></li>
+          <li><a href="#edges">The sharp edges</a></li>
+          <li><a href="#refuse">What we refuse</a></li>
+          <li><a href="#now">What right now looks like</a></li>
+          <li><a href="#bus">The bus factor</a></li>
+        </ul>
+      </aside>
+      <article class="prose">
+
+        <h2 id="base">Artix is the base, not the product</h2>
+        <p>
+          Kawori does not fork Artix, rebuild its package set or replace OpenRC.
+          It boots Artix's OpenRC base, uses pacman and the Artix repositories,
+          and adds a layer on top. If an unmodified Artix binary works, we use
+          it.
+        </p>
+        <p>
+          That layer is not a rice with a package repo glued on. A rice changes
+          the colours and the wallpaper. Kawori changes whether you can get to a
+          desktop, log in, hear sound, and find the service that failed. The
+          wallpaper is the least interesting part.
+        </p>
+
+        <h2 id="maintain">What we actually maintain</h2>
+        <p>
+          The overlay is deliberately small. The project around it is not.
+        </p>
+        <ul>
+          <li><code>kawori-install</code>, the installer, and its storage, bootloader and desktop logic;</li>
+          <li>session wrappers that start a user D-Bus bus and PipeWire without <code>systemd --user</code>;</li>
+          <li>the ISO build, which remasters a pinned Artix image and repacks it;</li>
+          <li>the signed package repository, and the key that goes with it;</li>
+          <li>the desktop profiles and the Hanami rice they share;</li>
+          <li>the test matrix, the documentation, and workarounds for base-system sharp edges.</li>
+        </ul>
+        <p>
+          Every package in the overlay exists because it carries Kawori
+          identity, installer logic or session glue. Everything else comes from
+          upstream.
+        </p>
+
+        <h2 id="edges">The sharp edges we work around</h2>
+        <p>
+          Artix is a good base with real issues. Some are upstream bugs. Some
+          are defaults that assume a different system. We patch around them in
+          the installer and packaging instead of pretending they do not exist.
+        </p>
+        <p>
+          Artix's optional GRUB scripts can abort <code>grub-mkconfig</code>
+          inside a chroot. <code>31_efi_bootnext</code> inspects firmware
+          entries, and it runs after <code>grub-install</code> has already
+          succeeded. The installer disables every GRUB script except the header
+          and the Linux/Xen generators, runs <code>grub-mkconfig</code>, and
+          restores them afterwards.
+        </p>
+        <p>
+          XFS is a second example. Newer <code>mkfs.xfs</code> enables
+          <code>exchange</code>, <code>parent</code> and <code>metadir</code>
+          by default, and GRUB 2.12 cannot read them. The installer turns off
+          the incompatible features it finds so <code>/boot</code> stays
+          readable.
+        </p>
+        <p>
+          Then there is <code>base</code>. It requires the virtual
+          <code>init-logind</code>, and pacman is free to satisfy that with a
+          dinit or runit provider. The installer pins
+          <code>elogind-openrc</code> instead.
+        </p>
+        <p>
+          The rest is less tidy. AUR packages frequently assume systemd. Artix
+          dropped GNOME after GNOME 49 removed the non-systemd path. Artix's
+          package set has gaps, which Arch <code>extra</code> and
+          <code>multilib</code> fill. Kawori's answer is specific: installer
+          workarounds, OpenRC-pinned packages, session wrappers, tested
+          profiles, a signed overlay, and an honest list of what is still
+          broken.
+        </p>
+
+        <h2 id="refuse">What we refuse to become</h2>
+        <p>
+          Kawori will not fork Artix to look larger than it is, and it will not
+          grow a systemd compatibility layer so a desktop can pretend. It will
+          not add telemetry, an account wall or an assistant to the installer.
+          Defaults are a choice. We would rather state ours than hide them
+          behind the word "standard".
+        </p>
+
+        <h2 id="now">What right now looks like</h2>
+        <p>
+          Testing ISOs are public and unsigned. There is no signed release. One
+          online Caelestia install in QEMU is the verified path, and most of the
+          matrix is still an intention. XFCE, Plasma, Cinnamon, MATE, LXQt and
+          Hyprland are installer profiles; they are not all proven. COSMIC,
+          GNOME and a Kawori kernel are post-1.0 tracks, not things you can
+          install today.
+        </p>
+
+        <h2 id="bus">The bus factor</h2>
+        <p>
+          Kawori is a small project, and the bus factor is small enough to be a
+          design constraint rather than a footnote. That is why the overlay
+          stays thin, why the docs say what fails, and why "use a disposable VM"
+          is not a slogan. If you want a finished distribution with a support
+          policy, this is not it yet. Artix is right there, and it is good.
+        </p>
+        <p>
+          If you want the first week handled, read the
+          <a href="../install/">install guide</a> and tell us what broke. The
+          plan is not to grow until the bus factor looks respectable. The plan
+          is to stay small enough to read.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../why/">Why</a>
+        <a href="../install/">Install</a>
+        <a href="../wiki/">Wiki</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../download/">Download</a>
+        <a href="../packages/">Packages</a>
+        <a href="https://github.com/etokiyra/kawori-linux">Source</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
+      <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -42,21 +42,23 @@ usage notes are in `site/assets/logo/README.md`.
 
 1. **Home / Kawori** — what Kawori is, its current status, and links to the
    installation guide, wiki, package repository and ISO status.
-2. **Kawori wiki** — architecture, native OpenRC, pacman and `rei`, desktop
+2. **Why Kawori** — why the project is more than a rice and an overlay, what
+   it maintains, and the Artix sharp edges it works around.
+3. **Kawori wiki** — architecture, native OpenRC, pacman and `rei`, desktop
    profiles and the rice, services, the package repository, building, testing,
    commands and the roadmap.
-3. **Installation guide** — ISO variants, live boot, `kawori-install`, manual
+4. **Installation guide** — ISO variants, live boot, `kawori-install`, manual
    partition layout, storage limits and first boot.
-4. **Manual installation** — the full hand-built path: cfdisk/fdisk, mkfs,
+5. **Manual installation** — the full hand-built path: cfdisk/fdisk, mkfs,
    LUKS2, basestrap, chroot, pacman, mkinitcpio, GRUB, OpenRC services,
    NetworkManager and Bluetooth.
-5. **FAQ** — the Artix base, package management, desktops, storage, licensing,
+6. **FAQ** — the Artix base, package management, desktops, storage, licensing,
    and the project's opinions about all four.
-6. **Troubleshooting** — live boot, installer, pacman, GRUB, LUKS, OpenRC,
+7. **Troubleshooting** — live boot, installer, pacman, GRUB, LUKS, OpenRC,
    D-Bus, audio, Bluetooth and VM problems.
-7. **ISO download** — the current testing images, build dates, sizes and
+8. **ISO download** — the current testing images, build dates, sizes and
    SHA-256 checksums, plus what a signed release still needs.
-8. **Packages** — the public signed pacman repository, key import and current
+9. **Packages** — the public signed pacman repository, key import and current
    package versions.
 
 ## Source of truth
@@ -122,6 +124,8 @@ The site is a set of static pages under `site/`:
 ```text
 site/
 ├── index.html
+├── why/
+│   └── index.html
 ├── install/
 │   ├── index.html
 │   ├── manual.html

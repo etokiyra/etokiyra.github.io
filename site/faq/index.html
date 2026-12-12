@@ -33,6 +33,7 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../why/">Why</a>
         <a class="nav-link" href="../install/">Install</a>
         <a class="nav-link" href="../wiki/">Wiki</a>
         <a class="nav-link" href="../faq/" aria-current="page">FAQ</a>
@@ -115,6 +116,12 @@
           </details>
         </div>
 
+        <p class="faq-intro">
+          The short version of that list is above. The long version, including
+          what we actually maintain and which Artix sharp edges we work around,
+          is on the <a href="../why/">Why Kawori</a> page.
+        </p>
+
         <h2>The basics</h2>
         <div class="faq">
           <details class="faq-item" open>
@@ -146,20 +153,54 @@
           <details class="faq-item">
             <summary>Why Artix?</summary>
             <div class="faq-answer"><p>
-              Because it already ships OpenRC, pacman, <code>*-openrc</code>
-              services and a rolling repository. Building that ourselves would
-              be a second job with worse results. We'd rather spend the time on
-              the installer and the desktop.
+              Because it already ships OpenRC, pacman and a rolling repository.
+              It is also a base with sharp edges: service coverage is uneven,
+              AUR packages assume systemd, some GRUB scripts break in a chroot,
+              XFS defaults are not GRUB-readable, and the package set has gaps
+              we fill from Arch. We use Artix because rebuilding all of that
+              would be a second job with worse results. We do not pretend it is
+              finished.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>So what is wrong with Artix?</summary>
+            <div class="faq-answer"><p>
+              Nothing that a smaller project cannot work around, and nothing we
+              are going to pretend does not exist. The installer disables
+              optional GRUB scripts that abort <code>grub-mkconfig</code> inside
+              a chroot. It formats XFS without the features GRUB 2.12 cannot
+              read. It pins <code>elogind-openrc</code> so pacman does not pull a
+              dinit or runit provider through the virtual <code>init-logind</code>
+              dependency. It adds D-Bus and audio wrappers because OpenRC has no
+              <code>systemd --user</code>. It enables Arch <code>extra</code>
+              and <code>multilib</code> because Artix does not carry everything.
+              It also has to live with the fact that AUR packages are written
+              for a systemd world.
             </p></div>
           </details>
 
           <details class="faq-item">
             <summary>How is this different from plain Artix?</summary>
             <div class="faq-answer"><p>
-              A guided installer with desktop profiles, session wrappers so
-              D-Bus and audio work without <code>systemd --user</code>, the
-              Hanami rice, a consistent ISO and a signed overlay. If you enjoy
-              assembling that yourself, use Artix. It is right there.
+              Plain Artix gives you a base and a wiki. Kawori gives you an
+              installer that works around the base's sharp edges, session
+              wrappers, desktop profiles, an ISO build, a signed repository and
+              a test matrix. The rice is the part you see. The rest is the part
+              that makes it a distribution instead of a screenshot. If you enjoy
+              assembling Artix yourself, use Artix. It is right there. The
+              <a href="../why/">long answer</a> has the details.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is Kawori just a rice?</summary>
+            <div class="faq-answer"><p>
+              No. A rice is a theme and some dotfiles. Kawori has an installer,
+              a live ISO build, an OpenRC session layer, a signed package repo,
+              desktop profiles, a smoke test and a growing list of workarounds
+              for the base. The rice is the least interesting part, even if it
+              is the part that photographs well.
             </p></div>
           </details>
 
@@ -412,8 +453,9 @@
           <details class="faq-item">
             <summary>What is the installer called?</summary>
             <div class="faq-answer"><p>
-              <code>kawori-install</code> in the current tree. There is no
-              <code>kemori-install</code> binary in the repository.
+              <code>kawori-install</code>. It is a prompt-driven pacman
+              bootstrap, not a graphical installer. Run it with a disk selected,
+              or start with <code>--dry-run</code> and read the plan first.
             </p></div>
           </details>
 
@@ -490,7 +532,48 @@
             <div class="faq-answer"><p>
               Because another page of "empowering your digital journey" would be
               a crime against reading. The project is pre-alpha; the sentences
-              don't have to be.
+              don't have to be. The humour is dry on purpose. If you want a
+              support contract and a smiling mascot, there are distributions for
+              that. They will also want your account details.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why should I trust a distro run by one person?</summary>
+            <div class="faq-answer"><p>
+              You shouldn't, blindly. Read the scripts. They are short. Check
+              the signatures. Run it in a VM before it touches a disk. The bus
+              factor is real, the project is pre-alpha, and one bad week can
+              slow it down. Pretending otherwise would be a worse sales pitch
+              and a worse project.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens if you disappear?</summary>
+            <div class="faq-answer"><p>
+              The repository stays public, the build scripts stay in git, and
+              the last ISO still boots. The project would slow down or stop.
+              That is the honest answer. If that risk is unacceptable, use
+              Debian. It has more people and fewer grudges.
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Will it break?</summary>
+            <div class="faq-answer"><p>
+              Yes. It is pre-alpha. That is not a bug in the FAQ; it is the
+              release status. The useful question is whether it breaks in a way
+              you can diagnose and repair. We are trying to make that answer
+              "usually".
+            </p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why is the installer so blunt?</summary>
+            <div class="faq-answer"><p>
+              Because it is about to erase a disk. The time for whimsy is before
+              you type <code>ERASE /dev/nvme0n1</code>, not after.
             </p></div>
           </details>
 
@@ -524,6 +607,7 @@
         <img src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
       </a>
       <nav class="footer-nav" aria-label="Footer">
+        <a href="../why/">Why</a>
         <a href="../install/">Install</a>
         <a href="../wiki/">Wiki</a>
         <a href="../faq/">FAQ</a>
