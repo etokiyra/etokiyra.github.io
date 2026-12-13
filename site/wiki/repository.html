@@ -108,7 +108,7 @@ sudo pacman-key --lsign-key EFFF6BFC0257FE8FC2670FC623D9277E6787F606</code></pre
           band if you are using the repo for anything important.
         </p>
 
-        <h2 id="packages">Current packages</h2>
+        <h2 id="packages">Packages in the published repo</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Package</th><th>Version</th><th>Role</th></tr></thead>
@@ -127,7 +127,12 @@ sudo pacman-key --lsign-key EFFF6BFC0257FE8FC2670FC623D9277E6787F606</code></pre
             </tbody>
           </table>
         </div>
-        <p>The repository currently has 17 packages and is about 17 MiB. The Hyprland package and the cursor theme account for most of it.</p>
+        <p>
+          The repository has 17 packages and is about 17 MiB in the 2026-12-12
+          build. The <a href="../repo/">repository index</a> is generated from
+          the published packages and has the exact versions, sizes and build
+          dates; this table is the same snapshot.
+        </p>
 
         <h2 id="local">Local snapshot</h2>
         <p>
@@ -142,8 +147,10 @@ sudo pacman-key --lsign-key EFFF6BFC0257FE8FC2670FC623D9277E6787F606</code></pre
         <h2 id="signing">Signing</h2>
         <p>
           <code>make packages</code> builds every <code>packages/*/PKGBUILD</code>
-          with <code>makepkg</code> into <code>build/repo</code>. On first use it
-          generates a development GPG key in <code>build/keys/gnupg</code>, signs
+          with <code>makepkg</code> into <code>build/repo.new</code> and swaps the
+          result into <code>build/repo</code> only after signing succeeds. On
+          first use it generates a development GPG key in
+          <code>build/keys/gnupg</code>, signs
           every package, runs <code>repo-add --sign</code> and exports the public
           key as <code>kawori.asc</code> and <code>kawori.gpg</code>.
         </p>

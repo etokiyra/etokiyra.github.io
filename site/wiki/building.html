@@ -89,13 +89,16 @@
           The reference build host is Artix Linux, but any Arch-derived host with
           the same tools works. Install:
         </p>
-        <pre><code>sudo pacman -S --needed base-devel git curl xorriso squashfs-tools erofs-utils \
+        <pre><code>sudo pacman -S --needed base-devel git rust pkgconf curl xorriso squashfs-tools erofs-utils \
   syslinux qemu-desktop edk2-ovmf swtpm libvirt libvirt-openrc virt-manager \
   dnsmasq openbsd-netcat
 sudo rc-update add libvirtd default
 sudo rc-service libvirtd start
 sudo usermod -aG libvirt,kvm "$USER"</code></pre>
         <p>
+          <code>rust</code>, <code>cargo</code> and <code>pkgconf</code> build
+          the Rust <code>rei</code> package; the build script uses
+          <code>makepkg --nodeps</code>, so it will not install them for you.
           <code>syslinux</code> is only needed for BIOS-bootable USB images. Log
           out and back in after the group change. Check the host without changing
           anything with <code>make check</code>. If that reports missing tools,
@@ -110,7 +113,7 @@ sudo usermod -aG libvirt,kvm "$USER"</code></pre>
             <tbody>
               <tr><td><code>make check</code></td><td>Check tools, KVM, OVMF and free space.</td></tr>
               <tr><td><code>make fetch</code></td><td>Download and verify the pinned Artix base image.</td></tr>
-              <tr><td><code>make packages</code></td><td>Build and sign the Kawori overlay into <code>build/repo</code>.</td></tr>
+              <tr><td><code>make packages</code></td><td>Build and sign the Kawori overlay; stages <code>build/repo.new</code> and swaps it into <code>build/repo</code>.</td></tr>
               <tr><td><code>make offline-repo</code></td><td>Build the self-contained no-desktop bundle.</td></tr>
               <tr><td><code>make verify-repo</code></td><td>Check package and repository signatures.</td></tr>
               <tr><td><code>make iso-offline</code></td><td>Build the main offline ISO.</td></tr>
@@ -165,7 +168,8 @@ sudo make iso-online</code></pre>
             <tbody>
               <tr><td><code>KAWORI_ISO_VARIANT</code></td><td><code>offline</code> or <code>online</code>.</td></tr>
               <tr><td><code>KAWORI_OUT</code></td><td>Output ISO path.</td></tr>
-              <tr><td><code>KAWORI_BASE_ISO</code></td><td>Use a different Artix base image.</td></tr>
+              <tr><td><code>KAWORI_BASE_ISO</code></td><td>Use a different Artix base image; its hash is checked like the pinned one.</td></tr>
+              <tr><td><code>KAWORI_ALLOW_UNVERIFIED_ISO</code></td><td><code>1</code> allows a custom <code>KAWORI_BASE_ISO</code> whose hash does not match the pinned value.</td></tr>
               <tr><td><code>KAWORI_SERIAL</code></td><td><code>1</code> adds serial console and enables <code>agetty.ttyS0</code>.</td></tr>
               <tr><td><code>KAWORI_KEEP_BUILD</code></td><td><code>1</code> keeps <code>build/iso-work</code> for debugging.</td></tr>
               <tr><td><code>KAWORI_OFFLINE_FIRMWARE</code></td><td><code>0</code> omits firmware from the offline bundle.</td></tr>

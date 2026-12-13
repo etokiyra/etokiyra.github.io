@@ -103,6 +103,9 @@
               <tr><td><code>cronie</code></td><td><code>default</code></td><td><code>cronie-openrc</code></td></tr>
               <tr><td><code>chrony</code></td><td><code>default</code></td><td><code>chrony-openrc</code></td></tr>
               <tr><td><code>lightdm</code> or <code>sddm</code></td><td><code>default</code></td><td><code>lightdm-openrc</code> / <code>sddm-openrc</code></td></tr>
+              <tr><td><code>greetd</code></td><td><code>default</code></td><td><code>greetd-openrc</code> (Hyprland)</td></tr>
+              <tr><td><code>ydotoold</code></td><td><code>default</code></td><td>shipped by <code>kawori-desktop-hyprland</code> (Hyprland)</td></tr>
+              <tr><td><code>modules</code></td><td><code>boot</code></td><td><code>openrc</code> (Hyprland: <code>i2c-dev</code>, <code>uinput</code>)</td></tr>
               <tr><td><code>spice-vdagentd</code></td><td><code>default</code></td><td><code>spice-vdagent-openrc</code> (VM option)</td></tr>
               <tr><td><code>qemu-guest-agent</code></td><td><code>default</code></td><td><code>qemu-guest-agent-openrc</code> (VM option)</td></tr>
             </tbody>
@@ -115,6 +118,11 @@
           <code>udev-trigger</code>, <code>keymaps</code>, <code>hostname</code>,
           <code>localmount</code>, <code>fsck</code> and the gettys. The installer
           only adds Kawori's services.
+        </p>
+        <p>
+          <code>polkit</code> is installed but no <code>polkitd</code> service is
+          enabled. The desktop profiles bring their own authentication agent;
+          enable the system daemon yourself if you need it.
         </p>
 
         <h2 id="user">User services</h2>

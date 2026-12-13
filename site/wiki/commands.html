@@ -98,11 +98,11 @@ make pkgs         <span class="dim"># list Kawori packages</span></code></pre>
 ./scripts/vm/run-vm.sh --iso out/kawori-offline-x86_64-YYYYMMDD.iso
 ./scripts/vm/run-vm.sh --bios         <span class="dim"># BIOS instead of UEFI</span>
 ./scripts/vm/run-vm.sh --disk-only    <span class="dim"># boot the installed disk</span>
-KAWORI_SERIAL=1 sudo ./iso/build-iso.sh
+sudo KAWORI_SERIAL=1 ./iso/build-iso.sh
 ./scripts/vm/run-vm.sh --serial
 
 ./scripts/vm/create-vm.sh --force   <span class="dim"># recreate the test disk</span>
-KAWORI_KEEP_BUILD=1 sudo ./iso/build-iso.sh</code></pre>
+sudo KAWORI_KEEP_BUILD=1 ./iso/build-iso.sh</code></pre>
         <p>
           The QEMU window grabs the keyboard on hover. If a <code>Super</code>
           shortcut reaches the host, move the pointer into the window or press
@@ -149,8 +149,8 @@ tail -f /var/log/rc.log
 dmesg -w</code></pre>
 
         <h2 id="ssh">SSH into the test VM</h2>
-        <pre><code>ssh -p 2222 user@127.0.0.1
-ssh -t -p 2222 user@127.0.0.1 'bash -s' &lt; scripts/vm/smoke-test.sh</code></pre>
+        <pre><code>ssh -p 2222 test@127.0.0.1
+ssh -t -p 2222 test@127.0.0.1 'bash -s' &lt; scripts/vm/smoke-test.sh</code></pre>
         <p>The second command runs the read-only installed-system smoke test.</p>
         <p>Enable sshd in the guest first:</p>
         <pre><code>sudo rc-update add sshd default

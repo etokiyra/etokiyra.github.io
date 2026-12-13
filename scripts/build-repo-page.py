@@ -64,7 +64,10 @@ def collect(repo_dir: Path) -> list[dict[str, object]]:
         name = info.get("pkgname") or archive.name.split("-")[0]
         packager = info.get("packager", "").strip()
         if not packager or packager.lower() == "unknown packager":
-            packager = MAINTAINER
+            if name.startswith("kawori-") or name in {"rei", "rias"}:
+                packager = MAINTAINER
+            else:
+                packager = "Upstream"
         packages.append(
             {
                 "name": name,
@@ -154,7 +157,7 @@ def render(packages: list[dict[str, object]]) -> str:
         <a class="nav-link" href="../faq/">FAQ</a>
         <a class="nav-link" href="../troubleshooting/">Troubleshooting</a>
         <a class="nav-link" href="../download/">Download</a>
-        <a class="nav-link" href="../packages/" aria-current="page">Packages</a>
+        <a class="nav-link" href="../packages/" aria-current="location">Packages</a>
         <a class="nav-link" href="../donate/">Donate</a>
       </nav>
 
