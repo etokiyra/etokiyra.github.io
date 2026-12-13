@@ -32,15 +32,70 @@
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a class="nav-link" href="index.html" aria-current="page">Home</a>
-        <a class="nav-link" href="why/">Why</a>
-        <a class="nav-link" href="install/">Install</a>
-        <a class="nav-link" href="wiki/">Wiki</a>
-        <a class="nav-link" href="faq/">FAQ</a>
-        <a class="nav-link" href="troubleshooting/">Troubleshooting</a>
+        <a class="nav-link nav-home" href="index.html" aria-current="page">Home</a>
+        <details class="nav-group">
+          <summary class="nav-link nav-trigger">Install <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="nav-panel">
+            <p class="nav-panel-title">Installation</p>
+            <ul class="nav-panel-list">
+              <li><a href="install/index.html">Installation overview</a></li>
+              <li><a href="install/kawori-install.html">The Kawori installer</a></li>
+              <li><a href="install/partitioning.html">Partitioning and manual layout</a></li>
+              <li><a href="install/manual.html">Manual installation</a></li>
+            </ul>
+            <p class="nav-panel-foot"><a href="download/">Download test ISOs →</a></p>
+          </div>
+        </details>
         <a class="nav-link" href="download/">Download</a>
+        <details class="nav-group">
+          <summary class="nav-link nav-trigger">Docs <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="nav-panel nav-panel--wide">
+            <p class="nav-panel-title">Documentation</p>
+            <ul class="nav-panel-list">
+              <li><a href="wiki/">Documentation home</a></li>
+              <li><a href="wiki/architecture.html">Architecture</a></li>
+              <li><a href="wiki/openrc.html">Native OpenRC</a></li>
+              <li><a href="wiki/packages.html">Packages and repositories</a></li>
+              <li><a href="wiki/rei.html">rei</a></li>
+              <li><a href="wiki/desktops.html">Desktops and the Hanami rice</a></li>
+              <li><a href="wiki/services.html">Services</a></li>
+              <li><a href="wiki/repository.html">Package repository</a></li>
+              <li><a href="wiki/building.html">Building Kawori</a></li>
+              <li><a href="wiki/testing.html">Testing</a></li>
+              <li><a href="wiki/commands.html">Command reference</a></li>
+              <li><a href="wiki/roadmap.html">Roadmap</a></li>
+            </ul>
+            <p class="nav-panel-foot"><a href="wiki/">Browse the documentation →</a></p>
+          </div>
+        </details>
         <a class="nav-link" href="packages/">Packages</a>
-        <a class="nav-link" href="donate/">Donate</a>
+        <details class="nav-group">
+          <summary class="nav-link nav-trigger">Project <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="nav-panel nav-panel--right">
+            <p class="nav-panel-title">Project</p>
+            <ul class="nav-panel-list">
+              <li><a href="why/">Why Kawori</a></li>
+              <li><a href="wiki/roadmap.html">Roadmap</a></li>
+              <li><a href="repo/">Package repository</a></li>
+              <li><a href="https://github.com/etokiyra/kawori-linux">Source code</a></li>
+            </ul>
+            <p class="nav-panel-foot"><a href="https://github.com/etokiyra/kawori-linux">Kawori on GitHub →</a></p>
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary class="nav-link nav-trigger">Support <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="nav-panel nav-panel--right">
+            <p class="nav-panel-title">Support</p>
+            <ul class="nav-panel-list">
+              <li><a href="faq/">FAQ</a></li>
+              <li><a href="troubleshooting/">Troubleshooting</a></li>
+              <li><a href="donate/">Donate</a></li>
+              <li><a href="contact/">Contact</a></li>
+            </ul>
+            <p class="nav-panel-foot"><a href="https://github.com/etokiyra/kawori-linux/issues">Report a bug →</a></p>
+          </div>
+        </details>
+        <p class="nav-note">Pre-alpha. Testing images only. <a href="download/">Download status</a>.</p>
       </nav>
 
       <div class="header-actions">
@@ -51,52 +106,81 @@
         <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
         </a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
       </div>
-
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
     </div>
   </header>
 
   <main id="main">
     <section class="masthead">
       <div class="container masthead-grid">
-        <div class="hero-brand">
-          <a href="index.html" aria-label="Kawori Linux home">
-            <img src="assets/logo/kawori-logo.svg" alt="Kawori Linux" width="280" height="280">
-          </a>
-        </div>
-
         <div class="hero-copy">
-          <p class="eyebrow">Pre-alpha</p>
+          <p class="eyebrow">Pre-alpha · Artix + OpenRC</p>
           <h1 class="hero-title">Linux without the middleman.</h1>
           <p class="hero-lead">
-            Kawori is Artix with an installer that does not make you read a wiki
-            first, a desktop that is already themed when you log in, and a small
-            package repo we sign. pacman and OpenRC underneath. No systemd.
+            Kawori is a small x86_64 distribution built on Artix. It adds a
+            guided installer, native OpenRC session glue, the Hanami desktop and
+            a signed overlay. pacman underneath. No systemd, no account, no
+            telemetry.
           </p>
           <div class="hero-actions">
-            <a class="button button-solid" href="install/">Install it in a VM</a>
+            <a class="button button-solid" href="install/">Install in a VM</a>
             <a class="button button-outline" href="download/">Download test ISOs</a>
           </div>
-          <p class="hero-note">Test images only. Read the <a href="download/">download page</a> before you erase anything.</p>
+          <p class="hero-note">
+            Testing images only. Read the <a href="download/">download page</a>
+            before you erase a disk.
+          </p>
         </div>
+
+        <aside class="spec-sheet" aria-label="Kawori at a glance">
+          <div class="spec-head">
+            <p class="spec-title">Kawori / build sheet</p>
+            <span class="spec-status">Pre-alpha</span>
+          </div>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>Base</dt><dd>Artix Linux</dd></div>
+            <div class="spec-row"><dt>Arch</dt><dd>x86_64, glibc</dd></div>
+            <div class="spec-row"><dt>Init</dt><dd>Native OpenRC</dd></div>
+            <div class="spec-row"><dt>Packages</dt><dd>pacman, <span>rei</span></dd></div>
+            <div class="spec-row"><dt>Installer</dt><dd>kawori-install</dd></div>
+            <div class="spec-row"><dt>Desktop</dt><dd>Hanami rice; XFCE default</dd></div>
+            <div class="spec-row"><dt>Repo</dt><dd>Signed overlay, development key</dd></div>
+            <div class="spec-row"><dt>Status</dt><dd>Testing ISOs <span>· no signed release</span></dd></div>
+          </dl>
+          <div class="spec-foot">
+            <span>Source / etokiyra/kawori-linux</span>
+            <a href="https://github.com/etokiyra/kawori-linux">View source →</a>
+          </div>
+        </aside>
       </div>
     </section>
 
+    <div class="status-note">
+      <div class="container status-note-inner">
+        <span class="status-note-label">Current status</span>
+        <p>Testing ISOs are public and unsigned. A signed release does not exist yet.</p>
+        <a href="download/">What is missing →</a>
+      </div>
+    </div>
+
     <section class="intro" aria-labelledby="intro-title">
-      <div class="intro-inner">
-        <p class="intro-kicker">What it is</p>
-        <h2 id="intro-title" class="visually-hidden">What Kawori is</h2>
-        <p class="intro-lede">
-          Kawori is a layer on Artix's OpenRC base. We do not fork Artix,
-          rebuild its packages, or pretend we have a team of fifty. The overlay
-          is small on purpose; the project is the installer, the session glue,
-          the ISO build, the signed repository and the workarounds for the
-          base's sharp edges. The rice is the part that photographs well. No
-          telemetry, no account wall, no age gates, no AI in the base system.
-        </p>
+      <div class="container intro-inner">
+        <div class="intro-head">
+          <div>
+            <p class="intro-kicker">01 / What it is</p>
+            <h2 id="intro-title">What Kawori is</h2>
+          </div>
+          <p class="intro-lede">
+            Kawori does not fork Artix or rebuild its packages. The overlay is
+            small on purpose: the installer, the session layer, the ISO build,
+            the signed repository, the Hanami rice and the workarounds for the
+            base's sharp edges. No telemetry, account wall, age gates or AI in
+            the base system.
+          </p>
+        </div>
         <div class="intro-cols">
           <p>
             It boots. The installer runs. The repo is signed. That is not the
@@ -113,75 +197,143 @@
             better documentation.
           </p>
         </div>
+        <ul class="facts-line">
+          <li>glibc</li>
+          <li>x86_64</li>
+          <li>pacman</li>
+          <li>native OpenRC</li>
+          <li>pre-alpha</li>
+        </ul>
       </div>
     </section>
 
     <section class="feature-section" aria-labelledby="features-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Why Kawori</p>
+          <p class="eyebrow">02 / The work</p>
           <h2 id="features-title">More than a rice.</h2>
           <p class="lead">
-            Artix supplies the base. We supply the installer, the session layer,
-            the ISO build, the signed repo and the workarounds for the base's
-            sharp edges. The rice is the part you see.
+            Artix supplies the base. Kawori supplies the first boot, the first
+            login, the package repo and the workarounds for the base's sharp
+            edges. The wallpaper is the part you see.
             <a href="why/">Read the long version</a>.
           </p>
         </div>
 
-        <div class="feature-grid">
-          <a class="feature feature-large tile-purple" href="install/">
-            <span class="feature-kicker">01 / Install</span>
-            <h3>An installer that asks once.</h3>
-            <p>
-              Pick a disk, a filesystem and a desktop. Check the plan with
-              <code>--dry-run</code>. The installer formats the target and
-              bootstraps it with pacman. It will not touch the disk until you
-              confirm.
-            </p>
-            <span class="feature-more">Read more &gt;</span>
+        <div class="pillar-list">
+          <a class="pillar pillar--install" href="install/">
+            <span class="pillar-num">01</span>
+            <div class="pillar-body">
+              <h3>An installer that asks once.</h3>
+              <p>
+                Pick a disk, a filesystem and a desktop. Check the plan with
+                <code>--dry-run</code>. The installer formats the target and
+                bootstraps it with pacman. It will not touch the disk until you
+                confirm.
+              </p>
+            </div>
+            <div class="pillar-side">
+              <span class="pillar-kicker">Install</span>
+              <span class="pillar-more">Read the install guide →</span>
+            </div>
           </a>
 
-          <a class="feature tile-red" href="wiki/openrc.html">
-            <span class="feature-kicker">02 / Init</span>
-            <h3>OpenRC, not a compatibility layer.</h3>
-            <p>
-              Artix's <code>*-openrc</code> packages, runlevels and service
-              scripts. No systemd shim, no custom init, no wrapper around the
-              daemon you actually want to run.
-            </p>
-            <span class="feature-more">Read more &gt;</span>
+          <a class="pillar pillar--init" href="wiki/openrc.html">
+            <span class="pillar-num">02</span>
+            <div class="pillar-body">
+              <h3>OpenRC, natively.</h3>
+              <p>
+                Artix's <code>*-openrc</code> packages, runlevels and service
+                scripts. No systemd shim, no custom init, no compatibility layer
+                around the daemon you actually want to run.
+              </p>
+            </div>
+            <div class="pillar-side">
+              <span class="pillar-kicker">Init</span>
+              <span class="pillar-more">Read the OpenRC notes →</span>
+            </div>
           </a>
 
-          <a class="feature tile-magenta" href="wiki/desktops.html">
-            <span class="feature-kicker">03 / Desktop</span>
-            <h3>A desktop that is already dressed.</h3>
-            <p>
-              XFCE is the default. Plasma, Cinnamon, MATE, LXQt and Hyprland are
-              installer profiles. First login applies the Hanami wallpaper,
-              colours and fonts. You can change all of it.
-            </p>
-            <span class="feature-more">Read more &gt;</span>
+          <a class="pillar pillar--desktop" href="wiki/desktops.html">
+            <span class="pillar-num">03</span>
+            <div class="pillar-body">
+              <h3>A first login that is already dressed.</h3>
+              <p>
+                XFCE is the default. Plasma, Cinnamon, MATE, LXQt and Hyprland
+                are installer profiles. First login applies the Hanami
+                wallpaper, colours and fonts. You can change all of it.
+              </p>
+            </div>
+            <div class="pillar-side">
+              <span class="pillar-kicker">Desktop</span>
+              <span class="pillar-more">Desktop profiles and the rice →</span>
+            </div>
+          </a>
+
+          <a class="pillar pillar--packages" href="packages/">
+            <span class="pillar-num">04</span>
+            <div class="pillar-body">
+              <h3>A small overlay you can verify.</h3>
+              <p>
+                Branding, session helpers, desktop metapackages, the installer
+                and <code>rei</code>. The repository is signed with a
+                development key. It is not production trust yet.
+              </p>
+            </div>
+            <div class="pillar-side">
+              <span class="pillar-kicker">Packages</span>
+              <span class="pillar-more">Packages and repository →</span>
+            </div>
           </a>
         </div>
+      </div>
+    </section>
 
-        <a class="prealpha-strip" href="download/">
-          <span class="strip-label">04 / Status</span>
-          <strong>It boots. That is not a release.</strong>
-          <span class="strip-text">Two testing ISOs with SHA-256 checksums. No signed release, no support policy, no promise that your Wi-Fi works.</span>
-          <span class="strip-arrow">Read the download status &gt;</span>
-        </a>
+    <section class="hanami-band" aria-labelledby="hanami-title">
+      <div class="container hanami-grid">
+        <div class="hanami-copy">
+          <p class="eyebrow">03 / Hanami</p>
+          <h2 id="hanami-title">A desktop that is already dressed.</h2>
+          <p>
+            The Hanami rice is applied at first login: wallpaper, colours, fonts
+            and cursor. XFCE is the default. Plasma, Cinnamon, MATE, LXQt and
+            Hyprland are installer profiles; Hyprland is online-only. The
+            no-desktop profile leaves a configured base system.
+          </p>
+          <dl class="hanami-facts">
+            <div class="hanami-fact"><dt>Default</dt><dd>XFCE</dd></div>
+            <div class="hanami-fact"><dt>Profiles</dt><dd>Plasma, Cinnamon, MATE, LXQt, Hyprland</dd></div>
+            <div class="hanami-fact"><dt>No desktop</dt><dd>Configured base system, no display manager</dd></div>
+            <div class="hanami-fact"><dt>Rice</dt><dd>Hanami wallpapers, Arc-Dark, Papirus-Dark, Bibata cursors</dd></div>
+          </dl>
+          <div class="hanami-links">
+            <a href="wiki/desktops.html">Desktop profiles and the rice →</a>
+            <a href="wiki/desktops.html#wallpapers">Wallpapers →</a>
+          </div>
+        </div>
+        <figure class="hanami-figure">
+          <img src="assets/wallpapers/kawori-dark-1920x1080.png" alt="Hanami dark wallpaper: a plum background with the three-armed Kawori mark and the word Kawori" width="1920" height="1080" loading="lazy">
+          <figcaption class="hanami-caption">
+            <span>Hanami / dark / 1920×1080</span>
+            <span>Light and 4K variants ship in kawori-rice</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="status-section" aria-labelledby="status-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Project status</p>
-          <h2 id="status-title">Where the work is</h2>
+          <p class="eyebrow">04 / Project status</p>
+          <h2 id="status-title">A booting image is not a release.</h2>
+          <p class="lead">
+            The live image boots, the installer runs and the repository is
+            signed. The validation matrix is not done, so every published image
+            is still a testing build.
+          </p>
         </div>
 
-        <div class="status-columns">
+        <div class="status-grid">
           <div class="status-col status-now">
             <p class="status-kicker">Now</p>
             <h3>Testing ISOs</h3>
@@ -189,7 +341,7 @@
               Offline and online builds, refreshed when the tree changes. They
               are for VMs and disposable disks. Expect breakage.
             </p>
-            <a href="download/">Download test ISOs</a>
+            <a href="download/">Download test ISOs →</a>
           </div>
 
           <div class="status-col status-working">
@@ -199,7 +351,7 @@
               The live image remounts Artix's OpenRC base, the Kawori repo is
               signed, and the installer can do full-disk and manual layouts.
             </p>
-            <a href="wiki/architecture.html">How it fits together</a>
+            <a href="wiki/architecture.html">How it fits together →</a>
           </div>
 
           <div class="status-col status-next">
@@ -210,7 +362,7 @@
               The roadmap is mostly a list of things that need to be executed
               once.
             </p>
-            <a href="wiki/testing.html">Read the test plan</a>
+            <a href="wiki/testing.html">Read the test plan →</a>
           </div>
         </div>
       </div>
@@ -219,9 +371,9 @@
     <section class="roadmap-section" aria-labelledby="roadmap-title">
       <div class="container">
         <div class="roadmap-head">
-          <p class="eyebrow">What's next</p>
+          <p class="eyebrow">05 / What's next</p>
           <h2 id="roadmap-title">The unglamorous part</h2>
-          <p class="more"><a href="wiki/roadmap.html">Full roadmap &gt;</a></p>
+          <p class="more"><a href="wiki/roadmap.html">Full roadmap →</a></p>
         </div>
 
         <ol class="roadmap-list">
@@ -237,22 +389,124 @@
         </p>
       </div>
     </section>
+
+    <section class="docs-section" aria-labelledby="docs-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">06 / Documentation</p>
+          <h2 id="docs-title">Read the part you need.</h2>
+          <p class="lead">
+            The wiki mirrors the Artix-based tree. The files under
+            <code>docs/</code> in the distribution repository are authoritative.
+          </p>
+        </div>
+
+        <div class="docs-grid">
+          <a class="docs-link" href="install/">
+            <span class="docs-link-kicker">Start</span>
+            <h3>Install Kawori</h3>
+            <p>ISO variants, live boot, the guided installer and first boot.</p>
+          </a>
+          <a class="docs-link" href="wiki/architecture.html">
+            <span class="docs-link-kicker">System</span>
+            <h3>Architecture</h3>
+            <p>The Artix base, the Kawori overlay, the ISO build and the installed system.</p>
+          </a>
+          <a class="docs-link" href="wiki/openrc.html">
+            <span class="docs-link-kicker">Init</span>
+            <h3>Native OpenRC</h3>
+            <p>Runlevels, service scripts, D-Bus and user sessions without systemd.</p>
+          </a>
+          <a class="docs-link" href="wiki/packages.html">
+            <span class="docs-link-kicker">Packages</span>
+            <h3>Packages and rei</h3>
+            <p>pacman, the Artix and Arch repositories, the overlay and rei.</p>
+          </a>
+          <a class="docs-link" href="wiki/desktops.html">
+            <span class="docs-link-kicker">Desktop</span>
+            <h3>Desktops and the rice</h3>
+            <p>XFCE, the other installer profiles, Hanami and the session wrappers.</p>
+          </a>
+          <a class="docs-link" href="troubleshooting/">
+            <span class="docs-link-kicker">Support</span>
+            <h3>Troubleshooting</h3>
+            <p>Live boot, installer, pacman, GRUB, OpenRC, audio and VM problems.</p>
+          </a>
+        </div>
+
+        <p class="docs-all"><a href="wiki/">Browse the full documentation →</a></p>
+      </div>
+    </section>
+
+    <section class="closing-band" aria-labelledby="closing-title">
+      <div class="container closing-inner">
+        <div class="closing-copy">
+          <h2 id="closing-title">Test it. Break it. Send the log.</h2>
+          <p>
+            The most useful contribution right now is a reproducible bug report:
+            ISO name, SHA-256, VM or hardware details, and
+            <code>/var/log/kawori-install.log</code>.
+          </p>
+        </div>
+        <div class="closing-actions">
+          <a class="button button-solid" href="download/">Download test ISOs</a>
+          <a class="button" href="troubleshooting/">Read the troubleshooting guide</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="footer-brand" href="index.html" aria-label="Kawori Linux home">
-        <img src="assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
-      </a>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="why/">Why</a>
-        <a href="install/">Install</a>
-        <a href="wiki/">Wiki</a>
-        <a href="faq/">FAQ</a>
-        <a href="download/">Download</a>
-        <a href="packages/">Packages</a>
-        <a href="contact/">Contact</a>
-        <a href="https://github.com/etokiyra/kawori-linux">Source</a>
+    <div class="container footer-main">
+      <div class="footer-brand-block">
+        <a class="footer-brand" href="index.html" aria-label="Kawori Linux home">
+          <img src="assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+        </a>
+        <p class="footer-statement">An independent x86_64 distribution built on Artix Linux, with native OpenRC, the Hanami desktop and a small signed overlay. Pre-alpha; the published images are testing builds.</p>
+        <p class="footer-status">Pre-alpha / testing builds</p>
+      </div>
+      <nav class="footer-directory" aria-label="Footer">
+        <div class="footer-col">
+          <h2 class="footer-heading">Install</h2>
+          <ul>
+            <li><a href="install/">Installation overview</a></li>
+            <li><a href="download/">Download test ISOs</a></li>
+            <li><a href="install/kawori-install.html">The installer</a></li>
+            <li><a href="install/partitioning.html">Partitioning</a></li>
+            <li><a href="install/manual.html">Manual installation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">Documentation</h2>
+          <ul>
+            <li><a href="wiki/">Documentation index</a></li>
+            <li><a href="wiki/architecture.html">Architecture</a></li>
+            <li><a href="wiki/openrc.html">Native OpenRC</a></li>
+            <li><a href="wiki/packages.html">Packages and rei</a></li>
+            <li><a href="wiki/desktops.html">Desktops and the rice</a></li>
+            <li><a href="wiki/testing.html">Testing</a></li>
+            <li><a href="wiki/roadmap.html">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">Project</h2>
+          <ul>
+            <li><a href="why/">Why Kawori</a></li>
+            <li><a href="packages/">Packages</a></li>
+            <li><a href="repo/">Package repository</a></li>
+            <li><a href="contact/">Contact</a></li>
+            <li><a href="https://github.com/etokiyra/kawori-linux">Source code</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">Support</h2>
+          <ul>
+            <li><a href="faq/">FAQ</a></li>
+            <li><a href="troubleshooting/">Troubleshooting</a></li>
+            <li><a href="donate/">Donate</a></li>
+            <li><a href="https://github.com/etokiyra/kawori-linux/issues">Report an issue</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
     <div class="container footer-bottom">

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Package repository — Kawori Linux</title>
+  <meta name="description" content="The signed Kawori pacman repository: {{COUNT}} packages, the current versions, build dates and the public signing key.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var theme = localStorage.getItem("kawori-theme");
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-brand" href="../index.html" aria-label="Kawori Linux home">
+        <img class="brand-lockup" src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link nav-home" href="../index.html">Home</a>
+        <details class="nav-group">
+          <summary class="nav-link nav-trigger">Install <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="nav-panel">
+            <p class="nav-panel-title">Installation</p>
+            <ul class="nav-panel-list">
+              <li><a href="../install/index.html">Installation overview</a></li>
+              <li><a href="../install/kawori-install.html">The Kawori installer</a></li>
+              <li><a href="../install/partitioning.html">Partitioning and manual layout</a></li>
+              <li><a href="../install/manual.html">Manual installation</a></li>
+            </ul>
+            <p class="nav-panel-foot"><a href="../download/">Download test ISOs →</a></p>
+          </div>
+        </details>
+        <a class="nav-link" href="../download/">Download</a>
+        <details class="nav-group">
+          <summary class="nav-link nav-trigger">Docs <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="nav-panel nav-panel--wide">
+            <p class="nav-panel-title">Documentation</p>
+            <ul class="nav-panel-list">
+              <li><a href="../wiki/">Documentation home</a></li>
+              <li><a href="../wiki/architecture.html">Architecture</a></li>
+              <li><a href="../wiki/openrc.html">Native OpenRC</a></li>
+              <li><a href="../wiki/packages.html">Packages and repositories</a></li>
+              <li><a href="../wiki/rei.html">rei</a></li>
+              <li><a href="../wiki/desktops.html">Desktops and the Hanami rice</a></li>
+              <li><a href="../wiki/services.html">Services</a></li>
+              <li><a href="../wiki/repository.html">Package repository</a></li>
+              <li><a href="../wiki/building.html">Building Kawori</a></li>
+              <li><a href="../wiki/testing.html">Testing</a></li>
+              <li><a href="../wiki/commands.html">Command reference</a></li>
+              <li><a href="../wiki/roadmap.html">Roadmap</a></li>
+            </ul>
+            <p class="nav-panel-foot"><a href="../wiki/">Browse the documentation →</a></p>
+          </div>
+        </details>
+        <a class="nav-link" href="../packages/" aria-current="page">Packages</a>
+        <details class="nav-group">
+          <summary class="nav-link nav-trigger">Project <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="nav-panel nav-panel--right">
+            <p class="nav-panel-title">Project</p>
+            <ul class="nav-panel-list">
+              <li><a href="../why/">Why Kawori</a></li>
+              <li><a href="../wiki/roadmap.html">Roadmap</a></li>
+              <li><a href="../repo/">Package repository</a></li>
+              <li><a href="https://github.com/etokiyra/kawori-linux">Source code</a></li>
+            </ul>
+            <p class="nav-panel-foot"><a href="https://github.com/etokiyra/kawori-linux">Kawori on GitHub →</a></p>
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary class="nav-link nav-trigger">Support <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="nav-panel nav-panel--right">
+            <p class="nav-panel-title">Support</p>
+            <ul class="nav-panel-list">
+              <li><a href="../faq/">FAQ</a></li>
+              <li><a href="../troubleshooting/">Troubleshooting</a></li>
+              <li><a href="../donate/">Donate</a></li>
+              <li><a href="../contact/">Contact</a></li>
+            </ul>
+            <p class="nav-panel-foot"><a href="https://github.com/etokiyra/kawori-linux/issues">Report a bug →</a></p>
+          </div>
+        </details>
+        <p class="nav-note">Pre-alpha. Testing images only. <a href="../download/">Download status</a>.</p>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/etokiyra/kawori-linux" aria-label="Kawori Linux on GitHub" title="Kawori Linux on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../packages/">Packages</a></li><li><span aria-current="page">Repository</span></li></ol></nav>
+        <p class="eyebrow">Repository</p>
+        <h1>Kawori package repository</h1>
+        <p class="page-lead">The signed pacman overlay for the Artix OpenRC tree. {{COUNT}} packages, last built {{LATEST}}.</p>
+      </div>
+    </section>
+
+    <div class="container page-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#repository">Repository</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#key">Verify the key</a></li>
+          <li><a href="#install">Install</a></li>
+        </ul>
+      </aside>
+      <article class="prose">
+        <div class="callout info">
+          <span class="callout-title">Pre-alpha repository</span>
+          <p>
+            These packages are development builds for Artix OpenRC systems.
+            They are signed with a development key, not a production release
+            key, and may change without notice.
+          </p>
+        </div>
+
+        <h2 id="repository">Repository</h2>
+        <p>
+          Add this stanza to <code>/etc/pacman.conf</code>. The installer already
+          writes it, plus the local snapshot carried by the ISO.
+        </p>
+        <pre><code>[kawori]
+SigLevel = Required DatabaseOptional
+Server = https://kaworilinux.org/repo</code></pre>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><th scope="row">URL</th><td><a href="https://kaworilinux.org/repo/">https://kaworilinux.org/repo/</a></td></tr>
+              <tr><th scope="row">Packages</th><td>{{COUNT}}</td></tr>
+              <tr><th scope="row">Total size</th><td>{{TOTAL}}</td></tr>
+              <tr><th scope="row">Last build</th><td><time datetime="{{LATEST}}">{{LATEST}}</time></td></tr>
+              <tr><th scope="row">Maintainer</th><td><a href="https://kiyra.dev">Kiyra</a></td></tr>
+              <tr><th scope="row">Signing key</th><td><code>EFFF6BFC0257FE8FC2670FC623D9277E6787F606</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="packages">Packages</h2>
+        <p class="package-summary">{{COUNT}} packages · {{TOTAL}} · built {{LATEST}}</p>
+        <ul class="package-list">
+{{PACKAGES}}
+        </ul>
+
+        <h2 id="key">Verify the key</h2>
+        <pre><code>curl -O https://kaworilinux.org/repo/kawori.asc
+sudo pacman-key --add kawori.asc
+sudo pacman-key --lsign-key EFFF6BFC0257FE8FC2670FC623D9277E6787F606</code></pre>
+        <p>
+          The key fingerprint is <code>EFFF6BFC0257FE8FC2670FC623D9277E6787F606</code>. Check it against
+          an independent source before you trust the repository.
+        </p>
+
+        <h2 id="install">Install</h2>
+        <pre><code>sudo pacman -Syu
+sudo pacman -S kawori-rice</code></pre>
+        <p>
+          The <a href="../packages/">Packages page</a> covers pacman and
+          <code>rei</code>, and the <a href="../wiki/repository.html">repository
+          guide</a> explains signing and publishing. Testing ISOs are public;
+          there is still no signed release.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand-block">
+        <a class="footer-brand" href="../index.html" aria-label="Kawori Linux home">
+          <img src="../assets/logo/kawori-lockup-dark.svg" alt="Kawori Linux" width="1000" height="256">
+        </a>
+        <p class="footer-statement">An independent x86_64 distribution built on Artix Linux, with native OpenRC, the Hanami desktop and a small signed overlay. Pre-alpha; the published images are testing builds.</p>
+        <p class="footer-status">Pre-alpha / testing builds</p>
+      </div>
+      <nav class="footer-directory" aria-label="Footer">
+        <div class="footer-col">
+          <h2 class="footer-heading">Install</h2>
+          <ul>
+            <li><a href="../install/">Installation overview</a></li>
+            <li><a href="../download/">Download test ISOs</a></li>
+            <li><a href="../install/kawori-install.html">The installer</a></li>
+            <li><a href="../install/partitioning.html">Partitioning</a></li>
+            <li><a href="../install/manual.html">Manual installation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">Documentation</h2>
+          <ul>
+            <li><a href="../wiki/">Documentation index</a></li>
+            <li><a href="../wiki/architecture.html">Architecture</a></li>
+            <li><a href="../wiki/openrc.html">Native OpenRC</a></li>
+            <li><a href="../wiki/packages.html">Packages and rei</a></li>
+            <li><a href="../wiki/desktops.html">Desktops and the rice</a></li>
+            <li><a href="../wiki/testing.html">Testing</a></li>
+            <li><a href="../wiki/roadmap.html">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">Project</h2>
+          <ul>
+            <li><a href="../why/">Why Kawori</a></li>
+            <li><a href="../packages/">Packages</a></li>
+            <li><a href="../repo/">Package repository</a></li>
+            <li><a href="../contact/">Contact</a></li>
+            <li><a href="https://github.com/etokiyra/kawori-linux">Source code</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">Support</h2>
+          <ul>
+            <li><a href="../faq/">FAQ</a></li>
+            <li><a href="../troubleshooting/">Troubleshooting</a></li>
+            <li><a href="../donate/">Donate</a></li>
+            <li><a href="https://github.com/etokiyra/kawori-linux/issues">Report an issue</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kawori contributors. Code GPL-2.0 · docs CC-BY-SA-4.0 · branding CC0-1.0.</p>
+      <p>Independent project. Not affiliated with Artix, Arch or Void Linux.</p>
+      <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -7,10 +7,11 @@ archived and removed.
 ## Status
 
 - **The static Kawori site lives in `site/`** and is published by GitHub Pages
-  at `kaworilinux.org`. It uses a flat, block-based layout, the Hanami logo and
-  palette, self-hosted Space Grotesk/Noto Sans fonts, a system-aware light/dark
-  theme, and no analytics. The donate page loads the Ko-fi widget; nothing else
-  pulls in third-party scripts.
+  at `kaworilinux.org`. It uses an editorial, field-manual layout: Hanami
+  branding and palette, self-hosted Space Grotesk/Noto Sans fonts, grouped
+  navigation, a system-aware light/dark theme and no analytics. The design
+  contract is in [`DESIGN.md`](DESIGN.md). The donate page loads the Ko-fi
+  widget; nothing else pulls in third-party scripts.
 - **The signed Kawori package repository is public** at
   <https://kaworilinux.org/repo/>. It is pre-alpha and uses a development
   signing key.
@@ -66,6 +67,13 @@ usage notes are in `site/assets/logo/README.md`.
 11. **Contact** — email, GitHub, bug-report expectations and personal work at
     <https://kiyra.dev>.
 
+## Design
+
+The site's design system is documented in [`DESIGN.md`](DESIGN.md). It records
+the existing palette and typefaces, the navigation and page structure, the
+component rules, the motion budget and the accessibility checks. Read it before
+changing a layout, a token or the shared chrome.
+
 ## Source of truth
 
 - Distribution source: <https://github.com/etokiyra/kawori-linux>
@@ -104,8 +112,9 @@ Core facts the site may state:
 - Donations are optional and should sound optional. No nag screens, no
   countdowns, no "supporters only" features. One donate tab and one FAQ mention
   is enough.
-- Keep `https://kiyra.dev` on the contact page and the maintainer FAQ answer.
-  Do not put it on the homepage or use it as a personal-brand billboard.
+- Keep `https://kiyra.dev` in maintainer metadata, on the contact page and in
+  the maintainer FAQ answer. Do not put it on the homepage, in primary
+  navigation or use it as a personal-brand billboard.
 - Accuracy over hype. Label the project **pre-alpha** and the images
   **testing-only** until the maintainer says otherwise. Say it once, where it
   matters, instead of pasting the same warning on every page.
@@ -132,6 +141,10 @@ Core facts the site may state:
 The site is a set of static pages under `site/`:
 
 ```text
+DESIGN.md                  design system and review rules
+scripts/
+├── build-repo-page.py     repository index generator
+└── repo-index-template.html
 site/
 ├── index.html
 ├── why/
@@ -176,10 +189,11 @@ site/
 ```
 
 `scripts/build-repo-page.py` reads the `.PKGINFO` metadata out of every
-`site/repo/*.pkg.tar.zst` and writes the browsable repository index with the
-normal site chrome. `make publish` in the distribution repository calls it
-when the website checkout is present, so new packages update the page. You can
-also run it by hand:
+`site/repo/*.pkg.tar.zst` and fills `scripts/repo-index-template.html` to write
+the browsable repository index with the normal site chrome. `make publish` in
+the distribution repository calls it when the website checkout is present, so
+new packages update the page. The template is the place to change the repository
+page's chrome or copy. You can also run the generator by hand:
 
 ```sh
 python3 scripts/build-repo-page.py site/repo
@@ -198,6 +212,9 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>. The site follows the system light/dark
 preference by default and remembers an explicit choice from the theme button.
+Grouped navigation, the documentation table of contents, code copy buttons and
+the wiki index filter are progressive enhancements; the content remains
+readable without JavaScript.
 
 ## Deployment
 
