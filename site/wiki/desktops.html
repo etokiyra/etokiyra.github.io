@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Desktops and the Hanami rice — Kawori wiki</title>
-  <meta name="description" content="Kawori desktop profiles: XFCE, Plasma 6, Cinnamon, MATE, LXQt and no desktop; the Hanami rice, wallpapers, D-Bus sessions and audio.">
+  <meta name="description" content="Kawori desktop profiles: XFCE, Plasma 6, Cinnamon, MATE, LXQt, Hyprland, experimental COSMIC and no desktop; the Hanami rice, wallpapers, D-Bus sessions and audio.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#241a24" media="(prefers-color-scheme: dark)">
@@ -119,7 +119,7 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../wiki/">Docs</a></li><li><span aria-current="page">Desktops and the rice</span></li></ol></nav>
         <p class="eyebrow">Desktop stack</p>
         <h1>Desktops and the rice</h1>
-        <p class="page-lead">Six installer profiles, a no-desktop option, the Hanami rice and the session plumbing that makes desktops work without systemd. Pick one; none of them are forced on you.</p>
+        <p class="page-lead">Seven installer profiles, including experimental COSMIC, a no-desktop option, the Hanami rice and the session plumbing that makes desktops work without systemd. Pick one; none of them are forced on you.</p>
       </div>
     </section>
 
@@ -149,6 +149,7 @@
               <tr><td><code>mate</code></td><td>MATE</td><td>X11</td><td>LightDM</td></tr>
               <tr><td><code>lxqt</code></td><td>LXQt + Openbox</td><td>X11</td><td>LightDM</td></tr>
               <tr><td><code>hyprland</code></td><td>Hyprland + Caelestia or end-4</td><td>Wayland</td><td>greetd + tuigreet</td></tr>
+              <tr><td><code>cosmic</code></td><td>COSMIC (experimental)</td><td>Wayland</td><td>greetd + cosmic-greeter</td></tr>
               <tr><td><code>none</code></td><td>No desktop</td><td>—</td><td>—</td></tr>
             </tbody>
           </table>
@@ -158,8 +159,10 @@
           <code>/etc/lightdm/lightdm.conf.d/10-kawori.conf</code>. Plasma uses
           SDDM. Hyprland uses greetd with tuigreet and starts
           <code>start-hyprland</code> through <code>kawori-hyprland-session</code>.
-          The <code>none</code> profile installs the base system with no
-          desktop, window manager or display manager.
+          COSMIC uses greetd with <code>cosmic-greeter</code> and starts
+          <code>/usr/bin/kawori-cosmic-session</code>. The <code>none</code> profile
+          installs the base system with no desktop, window manager or display
+          manager.
         </p>
 
         <h2 id="wms">Window managers</h2>
@@ -176,9 +179,10 @@
         <h2 id="rice">The Hanami rice</h2>
         <p>
           The X11/Plasma profiles depend on <code>kawori-desktop-common</code>,
-          which depends on <code>kawori-rice</code>; Hyprland depends on the rice
-          directly. The rice is not a theme pack you have to assemble. It is a
-          set of defaults that are already in place when the desktop starts.
+          which depends on <code>kawori-rice</code>; Hyprland and COSMIC depend
+          on the rice directly. The rice is not a theme pack you have to
+          assemble. It is a set of defaults that are already in place when the
+          desktop starts.
         </p>
         <ul>
           <li>Hanami wallpapers in light and dark variants at 1920×1080, 2560×1440 and 3840×2160.</li>
@@ -225,7 +229,8 @@ kawori-wallpaper light</code></pre>
           <code>DBUS_SESSION_BUS_ADDRESS</code> is empty, then delegate to the
           normal session. Hyprland goes through
           <code>kawori-hyprland-session</code> and <code>kawori-session</code>,
-          which also starts PipeWire. Check inside the desktop:
+          which also starts PipeWire; COSMIC starts through
+          <code>kawori-cosmic-session</code>. Check inside the desktop:
         </p>
         <pre><code>echo "$DBUS_SESSION_BUS_ADDRESS"
 dbus-send --session --print-reply --dest=org.freedesktop.DBus \

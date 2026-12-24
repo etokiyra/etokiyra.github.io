@@ -147,18 +147,20 @@
           </p>
         </div>
 
-        <h2 id="now">Now: prove the tree works</h2>
+        <h2 id="now">Now: close the record and move to hardware</h2>
         <p>
-          The code exists. Most of it has not been run outside one Caelestia VM.
-          This phase is unglamorous and mandatory.
+          The 2026-12-24 QEMU matrix recorded UEFI and BIOS installs, ext4, XFS
+          and Btrfs, manual layout, LUKS2 root, the alternate kernels, all
+          desktop profiles and the destructive-input rejection suite. The
+          release-named offline and online ISOs were built and
+          checksum-verified. What remains is still unglamorous and mandatory.
         </p>
         <ul>
-          <li>Validate the repacked live rootfs through the full chroot setup.</li>
-          <li>Validate UEFI and BIOS installs in QEMU, including first boot and shutdown.</li>
-          <li>Boot ext4, XFS and Btrfs, with and without LUKS2 root.</li>
-          <li>Validate manual partition layouts.</li>
-          <li>Run XFCE, Plasma, Cinnamon, MATE, LXQt, Hyprland and the no-desktop profile once each, and record the result.</li>
-          <li>Build a test harness so the next person does not do this by hand.</li>
+          <li>Boot and install from the release-named 2026-12-24 ISOs themselves.</li>
+          <li>Run the matrix on physical UEFI and BIOS hardware: Wi-Fi, Bluetooth, audio, suspend and graphics.</li>
+          <li>Finish failure injection: network drop, full disk, interrupted pacman and bad mirror.</li>
+          <li>Rerun the complete non-Hyprland matrix on the final image if a single-image record is required.</li>
+          <li>Keep the test harness and results current so the next person does not do this by hand.</li>
         </ul>
 
         <h2 id="gates">Release gates</h2>
@@ -173,7 +175,7 @@
 
         <h2 id="next">Next: signed release and recovery</h2>
         <ul>
-          <li>Validate the published testing images across the smoke matrix.</li>
+          <li>Boot and validate the release-named testing images across the smoke matrix.</li>
           <li>Sign the images and publish a release key, checksums and release notes.</li>
           <li>Test Wi-Fi, Bluetooth, audio, suspend and shutdown on hardware.</li>
           <li>Add a <code>kawori-install</code> recovery/repair entry point.</li>
@@ -186,7 +188,7 @@
           delay a release that validates what already exists.
         </p>
         <ul>
-          <li><strong>COSMIC:</strong> experimental profile first, supported after two clean cycles.</li>
+          <li><strong>COSMIC:</strong> keep the experimental profile until it survives two release cycles, then decide whether to support it.</li>
           <li><strong>GNOME:</strong> research a patched session for OpenRC, then decide whether the maintenance cost is worth it.</li>
           <li><strong>More Hyprland shells:</strong> HyDE, ML4W and other maintained setups, after the shell adapter exists.</li>
           <li><strong><code>linux-kawori</code>:</strong> fork 7.3 LTS, benchmark it against <code>linux-lts</code> and <code>linux-zen</code>, and ship it only when it is actually better.</li>

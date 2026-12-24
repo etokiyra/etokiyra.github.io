@@ -149,10 +149,10 @@
         </div>
 
         <div class="btn-row">
-          <a class="btn" href="https://dl.kaworilinux.org/kawori-offline-x86_64-20261209.iso">
+          <a class="btn" href="https://dl.kaworilinux.org/kawori-offline-x86_64-20261224.iso">
             Download offline ISO (2.1 GiB)
           </a>
-          <a class="btn btn-secondary" href="https://dl.kaworilinux.org/kawori-online-x86_64-20261209.iso">
+          <a class="btn btn-secondary" href="https://dl.kaworilinux.org/kawori-online-x86_64-20261224.iso">
             Download online ISO (1.2 GiB)
           </a>
         </div>
@@ -168,16 +168,16 @@
             <thead><tr><th>Image</th><th>Size</th><th>Built</th><th>SHA-256</th></tr></thead>
             <tbody>
               <tr>
-                <td><a href="https://dl.kaworilinux.org/kawori-offline-x86_64-20261209.iso"><code>kawori-offline-x86_64-20261209.iso</code></a></td>
+                <td><a href="https://dl.kaworilinux.org/kawori-offline-x86_64-20261224.iso"><code>kawori-offline-x86_64-20261224.iso</code></a></td>
                 <td>2.1 GiB</td>
-                <td>2026-12-09</td>
-                <td><code>d9ac6e3a8d3ad65a9aa4750b840c6b0c510a5038a9f17c84a95d196823556f8b</code></td>
+                <td>2026-12-24</td>
+                <td><code>7514a2f40eef121e9769e490f210045f842698ab83cc5ecf1d65703acc7b311e</code></td>
               </tr>
               <tr>
-                <td><a href="https://dl.kaworilinux.org/kawori-online-x86_64-20261209.iso"><code>kawori-online-x86_64-20261209.iso</code></a></td>
+                <td><a href="https://dl.kaworilinux.org/kawori-online-x86_64-20261224.iso"><code>kawori-online-x86_64-20261224.iso</code></a></td>
                 <td>1.2 GiB</td>
-                <td>2026-12-09</td>
-                <td><code>a8abea1eced010db7b31396624f2c8aea2ff6f011156650cc926bb1d00b867b9</code></td>
+                <td>2026-12-24</td>
+                <td><code>61c56178452529fc406ccc498ceb063d2cf3f65e3b69feef5889a733121186cf</code></td>
               </tr>
             </tbody>
           </table>
@@ -188,10 +188,13 @@
 sha256sum -c SHA256SUMS --ignore-missing</code></pre>
 
         <p>
-          Both variants are test builds dated 2026-12-09. The install,
-          first-boot, service, desktop and release-signing gates are still being
-          worked through. A booting image is not a release; it is a booting
-          image.
+          Both variants are testing builds dated 2026-12-24. The QEMU matrix
+          covers UEFI and BIOS installs, ext4/XFS/Btrfs, manual layout, LUKS2
+          root, the alternate kernels and every desktop profile. The
+          release-named ISOs were checksum-verified and have not yet been booted
+          from these exact files; the serial test images passed the matrix. Real
+          hardware, remaining failure injection and release signing are still
+          open. A booting image is not a release; it is a booting image.
         </p>
 
         <h2 id="variants">ISO variants</h2>
@@ -213,16 +216,16 @@ sha256sum -c SHA256SUMS --ignore-missing</code></pre>
 
         <h2 id="gates">Release gates</h2>
         <ul>
-          <li>Full UEFI and BIOS installs in QEMU, including first boot.</li>
-          <li>ext4, XFS, Btrfs, manual layouts and LUKS2 root validated.</li>
-          <li>Network, audio, Bluetooth and every desktop profile checked.</li>
-          <li>Clean shutdown and reboot.</li>
-          <li>GPG-signed images, release notes and a documented support statement.</li>
+          <li>Boot and install from the release-named offline and online ISOs.</li>
+          <li>Test on physical UEFI and BIOS hardware, including Wi-Fi, Bluetooth, audio, suspend and graphics.</li>
+          <li>Finish the remaining failure injection: network drop, full disk, interrupted pacman and bad mirror.</li>
+          <li>GPG-signed images, a published release key, release notes and a documented support statement.</li>
         </ul>
         <p>
-          SHA-256 checksums are published. Signatures and release notes are not.
-          That is the difference between a test build and something we would ask
-          you to trust.
+          The 2026-12-24 QEMU matrix is recorded for the installer, first boot,
+          storage, kernels and desktops. SHA-256 checksums are published.
+          Signatures and release notes are not. That is the difference between a
+          test build and something we would ask you to trust.
         </p>
 
         <h2 id="packages">Package repository</h2>
@@ -249,13 +252,15 @@ sudo pacman-key --lsign-key EFFF6BFC0257FE8FC2670FC623D9277E6787F606</code></pre
 
         <h2 id="published">What is still missing</h2>
         <ul>
+          <li>A boot and install pass from the release-named 2026-12-24 ISOs themselves.</li>
+          <li>Real-hardware validation and the remaining failure-injection cases.</li>
           <li>GPG signatures for the images and a published release key.</li>
           <li>Release notes and a known-issues list for each build.</li>
           <li>A support policy and a tested hardware baseline.</li>
           <li>A versioned, stable release instead of a testing snapshot.</li>
         </ul>
         <p>
-          There is no release date. A signed release needs the validation matrix
+          There is no release date. A signed release needs the remaining gates
           to pass first. The roadmap is ordered by verification work, not a
           calendar.
         </p>

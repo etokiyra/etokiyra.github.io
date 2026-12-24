@@ -16,7 +16,7 @@ archived and removed.
   <https://kaworilinux.org/repo/>. It is pre-alpha and uses a development
   signing key.
 - **Testing-only Kawori ISOs are public** at <https://dl.kaworilinux.org/>:
-  an offline main image and an online network image. They are unsigned
+  the current offline and online 2026-12-24 images. They are unsigned
   pre-alpha snapshots, not releases. The site lists the current filenames,
   sizes, build date and SHA-256 checksums; do not describe them as a stable
   release.
@@ -78,9 +78,12 @@ changing a layout, a token or the shared chrome.
 
 - Distribution source: <https://github.com/etokiyra/kawori-linux>
 - Architecture and build docs: `docs/` in the distribution repository
-- Current status: **pre-alpha**. Testing ISOs are published, but the
-  installed-system flow is still being validated and there is no signed,
-  supported release.
+- Current status: **pre-alpha**. Testing ISOs and the signed package
+  repository are published, but there is no signed, supported release. The
+  2026-12-24 QEMU matrix covers the installer, UEFI/BIOS, ext4/XFS/Btrfs,
+  manual UEFI layout, LUKS2 root, alternate kernels and all desktop profiles
+  (including experimental COSMIC). Real hardware, remaining failure injection,
+  a boot pass from the release-named ISOs and release signing remain open.
 
 Core facts the site may state:
 
@@ -91,9 +94,9 @@ Core facts the site may state:
   OpenRC.
 - It does not implement telemetry, account walls, age-verification hooks or AI
   features in the base system.
-- It offers a prompt-driven `kawori-install` pacman bootstrap, six installer
-  profiles (XFCE, Plasma, Cinnamon, MATE, LXQt and Hyprland), a no-desktop
-  profile and a Hanami rice.
+- It offers a prompt-driven `kawori-install` pacman bootstrap, seven installer
+  profiles (XFCE, Plasma, Cinnamon, MATE, LXQt, Hyprland and experimental
+  COSMIC), a no-desktop profile and a Hanami rice.
 - It ships a signed Kawori overlay for branding, session helpers, the rice,
   desktop metapackages, the installer and `rei`.
 - It is not affiliated with Artix Linux, Arch Linux or Void Linux.
@@ -123,8 +126,9 @@ Core facts the site may state:
   a testing image as a signed release.
 - The public package repository may be linked; it is pre-alpha and signed with
   a development key. Do not describe it as a stable release repository.
-- LUKS2 root, XFS, Btrfs and manual partition layouts are implemented but still
-  unvalidated. Label them as pre-alpha.
+- LUKS2 root, XFS, Btrfs and manual partition layouts have QEMU coverage in
+  the 2026-12-24 matrix. They remain pre-alpha; do not claim real-hardware
+  validation or a stable release.
 - Do not claim support for LVM, RAID, encrypted `/boot`, TPM/keyfile unlock,
   Secure Boot, musl, aarch64, GNOME or a stable release.
 - Window managers: Hyprland is an online-only installer profile with Caelestia

@@ -187,8 +187,8 @@
         </ul>
         <p>
           All three use the same GPT layout and the same LUKS rules. The
-          filesystem matrix is still pre-alpha; test the exact combination you
-          need.
+          2026-12-24 QEMU matrix covers ext4, XFS and Btrfs roots; the project is
+          still pre-alpha, so test the exact combination you need.
         </p>
 
         <h2 id="manual">Manual partitioning</h2>
@@ -260,16 +260,18 @@ sudo kawori-install --layout manual --luks \
           <li>Single-disk installs only; LVM and RAID are not implemented.</li>
           <li>No separate swap partition; only <code>/swapfile</code>.</li>
           <li>No documented dual-boot procedure. The full-disk path erases the disk.</li>
-          <li>Manual layouts still need validation on UEFI and BIOS.</li>
-          <li>LUKS2, XFS, Btrfs, manual layouts and first boot are pre-alpha.</li>
+          <li>Manual layout is validated on UEFI in QEMU; manual BIOS layouts are not separately tested.</li>
+          <li>LUKS2, XFS, Btrfs, manual layouts and first boot remain pre-alpha.</li>
         </ul>
 
         <h2 id="validation">Validation status</h2>
         <p>
-          The full UEFI/BIOS install matrix is not complete. The project still
-          needs QEMU runs for ext4, XFS, Btrfs, LUKS and manual layouts, then
-          first boot, shutdown and reboot. Do not use Kawori on a disk with data
-          you need.
+          The 2026-12-24 QEMU matrix records UEFI and BIOS installs, ext4, XFS
+          and Btrfs roots, manual UEFI layout, LUKS2 root, the alternate kernels
+          and every desktop profile. Still open: a boot and install pass from the
+          release-named ISOs, physical UEFI and BIOS hardware, and the remaining
+          failure-injection cases. Do not use Kawori on a disk with data you
+          need.
         </p>
 
         <nav class="page-pager" aria-label="Page navigation">

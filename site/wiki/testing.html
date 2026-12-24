@@ -143,9 +143,11 @@
         <div class="callout warn">
           <span class="callout-title">Pre-alpha</span>
           <p>
-            Test in QEMU first and on disposable hardware only. The matrix below
-            is the target, not a claim of completed validation. One Caelestia
-            install in QEMU/UEFI is recorded; everything else is still open.
+            Test in QEMU first and on disposable hardware only. The 2026-12-24
+            QEMU matrix records the installer, storage, kernels and desktop
+            profiles. Real hardware, remaining failure injection and a boot pass
+            from the release-named files are still open. The images remain
+            unsigned and pre-alpha.
           </p>
         </div>
 
@@ -159,9 +161,9 @@
               <tr><td>Encryption</td><td>Unencrypted; LUKS2 root with separate <code>/boot</code></td></tr>
               <tr><td>Layout</td><td>Full disk, manual partitions</td></tr>
               <tr><td>Kernel</td><td><code>linux-lts</code>, <code>linux</code>, <code>linux-zen</code></td></tr>
-              <tr><td>Desktops</td><td>XFCE, Plasma, Cinnamon, MATE, LXQt, Hyprland (Caelestia and end-4), no-desktop</td></tr>
-              <tr><td>Display manager</td><td>LightDM, SDDM, greetd/tuigreet</td></tr>
-              <tr><td>Hardware</td><td>QEMU, one physical UEFI machine, one physical BIOS machine</td></tr>
+              <tr><td>Desktops</td><td>XFCE, Plasma, Cinnamon, MATE, LXQt, Hyprland (Caelestia and end-4), COSMIC (experimental), no-desktop</td></tr>
+              <tr><td>Display manager</td><td>LightDM, SDDM, greetd/tuigreet, greetd/cosmic-greeter</td></tr>
+              <tr><td>Hardware</td><td>QEMU validated; physical UEFI and BIOS machines still open</td></tr>
             </tbody>
           </table>
         </div>
@@ -218,7 +220,8 @@
           <li>Offline mode installs <code>none</code> with the network disconnected.</li>
           <li>The online ISO exposes online mode only.</li>
           <li>An offline install boots to a working NetworkManager/base system.</li>
-          <li>The current testing images are the 2026-12-09 offline and online builds.</li>
+          <li>The current testing images are the 2026-12-24 offline and online builds.</li>
+          <li>Offline mode passed the <code>none</code> profile with the network disconnected; the online-variant image also passed a <code>none</code> online install.</li>
         </ul>
 
         <h2 id="repo">Package and repository</h2>
@@ -229,6 +232,11 @@
           <li>A fresh install can <code>pacman -S</code> from the remote Kawori repo.</li>
           <li><code>rei -i</code>, <code>rei -su</code>, <code>rei -u</code> and <code>rei -ai</code> behave as documented.</li>
         </ul>
+        <p>
+          Exact evidence, build split and open items are in
+          <code>docs/testing/results/20261224/README.md</code> in the
+          distribution repository.
+        </p>
 
         <h2 id="report">Reporting</h2>
         <p>

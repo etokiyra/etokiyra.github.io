@@ -119,7 +119,7 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span aria-current="page">Install</span></li></ol></nav>
         <p class="eyebrow">Installation guide</p>
         <h1>Install Kawori</h1>
-        <p class="page-lead">The installer is <code>kawori-install</code>. The current ISOs are testing builds; there is no stable release. Use a disposable VM until the validation matrix is done.</p>
+        <p class="page-lead">The installer is <code>kawori-install</code>. The current ISOs are testing builds; there is no stable release. Use a disposable VM while the project is pre-alpha.</p>
       </div>
     </section>
 
@@ -145,7 +145,10 @@
         <div class="callout danger">
           <span class="callout-title">Pre-alpha testing images</span>
           <p>
-            The installer is implemented but still being validated. The current
+            The installer is pre-alpha and tested in QEMU across UEFI and BIOS,
+            ext4/XFS/Btrfs, manual layout, LUKS2 root, the alternate kernels and
+            every desktop profile. Real hardware, remaining failure injection and
+            a boot pass from the release-named files are still open. The current
             <a href="../download/">testing ISOs</a> are development builds, not a
             release. Point it at a disposable VM or a disk you can erase.
           </p>
@@ -240,7 +243,7 @@ sudo kawori-install</code></pre>
           <table>
             <thead><tr><th>Choice</th><th>Options</th></tr></thead>
             <tbody>
-              <tr><td>Profile</td><td><code>xfce</code> (default), <code>plasma</code>, <code>cinnamon</code>, <code>mate</code>, <code>lxqt</code>, <code>hyprland</code>, <code>none</code></td></tr>
+              <tr><td>Profile</td><td><code>xfce</code> (default), <code>plasma</code>, <code>cinnamon</code>, <code>mate</code>, <code>lxqt</code>, <code>hyprland</code>, <code>cosmic</code> (experimental), <code>none</code></td></tr>
               <tr><td>Kernel</td><td><code>linux-lts</code> (default), <code>linux</code>, <code>linux-zen</code></td></tr>
               <tr><td>Filesystem</td><td><code>ext4</code> (default), <code>xfs</code>, <code>btrfs</code></td></tr>
               <tr><td>Layout</td><td><code>full</code> whole disk, <code>manual</code> existing partitions</td></tr>
@@ -291,7 +294,8 @@ findmnt /</code></pre>
         <p>
           The display manager depends on the profile: LightDM for XFCE,
           Cinnamon, MATE and LXQt; SDDM for Plasma; greetd/tuigreet for
-          Hyprland. The D-Bus session should be non-empty inside the desktop
+          Hyprland; greetd/cosmic-greeter for COSMIC. The D-Bus session should be
+          non-empty inside the desktop
           (<code>echo "$DBUS_SESSION_BUS_ADDRESS"</code>). If it is empty, the
           desktop bypassed the Kawori session wrapper.
         </p>

@@ -153,10 +153,12 @@
 
         <h2 id="status">Status</h2>
         <p>
-          The backend is implemented but still pre-alpha. It supports ext4, XFS
-          and Btrfs, full-disk or manual layouts, and optional LUKS2 root
-          encryption. LVM and RAID are not implemented. The full UEFI/BIOS,
-          storage and desktop matrix is still being validated.
+          The backend is pre-alpha. It supports ext4, XFS and Btrfs, full-disk or
+          manual layouts, and optional LUKS2 root encryption. LVM and RAID are
+          not implemented. The 2026-12-24 QEMU matrix covers UEFI and BIOS
+          installs, storage, kernels and every desktop profile; real hardware,
+          remaining failure injection and a boot pass from the release-named ISOs
+          are still open.
         </p>
 
         <h2 id="modes">Install modes</h2>
@@ -193,7 +195,7 @@ sudo kawori-install --yes --profile plasma --disk /dev/vda</code></pre>
           <table>
             <thead><tr><th>Option</th><th>Meaning</th></tr></thead>
             <tbody>
-              <tr><td><code>--profile NAME</code></td><td><code>xfce</code> (default), <code>plasma</code>, <code>cinnamon</code>, <code>mate</code>, <code>lxqt</code>, <code>hyprland</code>, <code>none</code></td></tr>
+              <tr><td><code>--profile NAME</code></td><td><code>xfce</code> (default), <code>plasma</code>, <code>cinnamon</code>, <code>mate</code>, <code>lxqt</code>, <code>hyprland</code>, <code>cosmic</code> (experimental), <code>none</code></td></tr>
               <tr><td><code>--hypr-shell NAME</code></td><td><code>caelestia</code> (default) or <code>end4</code>; only with <code>--profile hyprland</code></td></tr>
               <tr><td><code>--online</code> / <code>--offline</code></td><td>Online install or no-network no-desktop install</td></tr>
               <tr><td><code>--disk DEVICE</code></td><td>Target whole disk, e.g. <code>/dev/vda</code> or <code>/dev/nvme0n1</code></td></tr>
@@ -360,7 +362,7 @@ sudo kawori-install --layout manual --root-part /dev/vda2</code></pre>
           <li>Manual mode formats the selected root and <code>/boot</code>; verify the partitions first.</li>
           <li>LUKS2 root is supported; encrypted <code>/boot</code>, LVM, RAID, TPM and keyfile unlock are not.</li>
           <li>Secure Boot is not supported.</li>
-          <li>Real UEFI, BIOS, storage and desktop validation is still open work.</li>
+          <li>Real-hardware validation, remaining failure injection and a boot pass from the release-named ISOs are still open.</li>
         </ul>
 
         <nav class="page-pager" aria-label="Page navigation">
